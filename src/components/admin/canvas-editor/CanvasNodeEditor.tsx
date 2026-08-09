@@ -87,6 +87,7 @@ export default function CanvasNodeEditor(props: Props) {
     if (isEditable) onEditId(node.id);
     else if (node.type === 'image') onPickImage(node.id);
     else if (node.type === 'gallery') onPickGallery(node.id);
+    else if (node.type === 'memory-card') onEditMemoryCard(node.id);
   };
 
   // ---- 5-way drop zone handlers ----
@@ -854,7 +855,6 @@ function MemoryCardPreview({ node, onEditMemoryCard }: { node: CanvasNode; onEdi
       style={{
         background: p.bgColor || '#f8f5f0',
         borderRadius: p.borderRadius || 12,
-        cursor: 'pointer',
         overflow: 'hidden',
         position: 'relative',
         flex: 1,
@@ -862,7 +862,6 @@ function MemoryCardPreview({ node, onEditMemoryCard }: { node: CanvasNode; onEdi
         display: 'flex',
         flexDirection: 'column',
       }}
-      onClick={(e) => { e.stopPropagation(); onEditMemoryCard(node.id); }}
     >
       {/* Cover image - fills available space */}
       <div style={{ flex: 1, minHeight: 0, overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f0ede5' }}>
@@ -877,7 +876,10 @@ function MemoryCardPreview({ node, onEditMemoryCard }: { node: CanvasNode; onEdi
       <div style={{ display: 'flex', alignItems: 'center', gap: 4, padding: '6px 10px', flexShrink: 0, background: 'rgba(255,255,255,0.85)' }}>
         <span style={{ fontSize: 14 }}>{c?.icon || '\u{1F3B4}'}</span>
         <span style={{ fontSize: 12, fontWeight: 600, color: '#2d2a24', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c?.title || '记忆卡片'}</span>
-        <span style={{ fontSize: 10, color: '#d4a574', fontWeight: 500, flexShrink: 0 }}>{'\u270F'} 编辑</span>
+        <button
+          onClick={(e) => { e.stopPropagation(); onEditMemoryCard(node.id); }}
+          style={{ fontSize: 10, color: '#d4a574', fontWeight: 500, flexShrink: 0, background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}
+        >{'\u270F'} 编辑</button>
       </div>
     </div>
   );
