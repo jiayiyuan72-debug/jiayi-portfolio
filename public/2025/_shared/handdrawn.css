@@ -269,7 +269,7 @@ body[data-theme="night"][data-page="cover"]::after{
   transform:rotate(-.6deg);transform-origin:left center;
 }
 .sec-title .torn{line-height:1.5}
-.scene-title .torn{line-height:1.44}
+.scene-title .torn{line-height:1.66}
 .sec-title::after{
   content:"";display:block;width:min(230px,56%);height:9px;margin:20px 0 0;
   background:rgba(255,158,196,.6);
