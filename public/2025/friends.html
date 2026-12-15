@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>03 力量源泉 · 晚开的向日葵</title>
+<meta name="description" content="保存在朋友那里的一部分自己：满分朋友，和那些互相输送能量的时刻。">
+<meta name="theme-color" content="#c95a3e">
+<link rel="stylesheet" href="/2025/_shared/base.css">
+<style>
+  .energy{position:relative;margin:clamp(18px,3.2vw,34px) auto clamp(26px,4vw,44px);width:min(800px,100%);aspect-ratio:860/462}
+  .energy svg{width:100%;height:100%;overflow:visible}
+  .particle{transform-box:view-box;transform-origin:center;animation:flow var(--dur,4s) ease-in infinite;animation-delay:var(--delay,0s);filter:drop-shadow(0 0 7px rgba(255,205,140,.85))}
+  @keyframes flow{
+    0%{transform:translate(var(--x),var(--y)) scale(.3);opacity:0}
+    18%{opacity:.95}72%{opacity:.9}
+    100%{transform:translate(0,0) scale(.15);opacity:0}
+  }
+  .halo{transform-box:view-box;transform-origin:center;animation:halo 3.6s ease-out infinite}
+  @keyframes halo{0%{transform:scale(.55);opacity:.55}100%{transform:scale(1.5);opacity:0}}
+  .stream{fill:none;stroke:rgba(226,150,64,.5);stroke-width:1.5;stroke-dasharray:8 18;stroke-linecap:round;animation:stream 3.4s linear infinite}
+  @keyframes stream{to{stroke-dashoffset:-52}}
+  .crown-path{fill:none;stroke:#f2c063;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:280;stroke-dashoffset:280;transition:stroke-dashoffset 1.6s ease .3s}
+  .crown.in .crown-path{stroke-dashoffset:0}
+  .crown-glow{opacity:0;transition:opacity 1.6s ease 1.2s}
+  .crown.in .crown-glow{opacity:1}
+</style>
+</head>
+<body data-theme="dusk" data-page="friends">
+
+<div class="sky" aria-hidden="true">
+  <div class="sky-layer l-dusk"></div>
+  <div class="sky-layer l-night"></div>
+  <div class="sky-layer l-dawn"></div>
+</div>
+<div class="stars" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<nav class="nav">
+  <a class="brand" href="/2025/">小葵 · 2025</a>
+  <ul class="nav-links">
+    <li><a href="/2025/main">01 主旋律</a></li>
+    <li><a href="/2025/travel">02 旅行</a></li>
+    <li><a href="/2025/friends" class="is-active">03 力量源泉</a></li>
+    <li><a href="/2025/wall">04 留言墙</a></li>
+  </ul>
+</nav>
+
+<main class="wrap page">
+  <div class="page-head">
+    <p class="eyebrow">03 · 力量源泉</p>
+    <h1 class="page-title">保存在朋友那里的一部分自己</h1>
+    <p class="page-sub">满分朋友 · 真实、真诚、知行合一</p>
+  </div>
+
+  <section class="panel" style="margin-top:clamp(24px,4vw,40px)">
+    <div class="energy">
+      <svg viewBox="0 26 860 462" aria-labelledby="energyTitle" role="img">
+        <title id="energyTitle">许多朋友的能量汇聚到中心的女孩身上，为她戴上皇冠</title>
+        <defs>
+          <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(255,206,128,.55)"/><stop offset="60%" stop-color="rgba(255,176,96,.14)"/><stop offset="100%" stop-color="rgba(255,176,96,0)"/>
+          </radialGradient>
+          <linearGradient id="girlFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#8a4b1f"/><stop offset="100%" stop-color="#4a2a12"/>
+          </linearGradient>
+        </defs>
+
+        <circle cx="430" cy="330" r="250" fill="url(#coreGlow)"/>
+        <circle class="halo" cx="430" cy="330" r="120" fill="none" stroke="rgba(242,168,60,.35)" stroke-width="1.4" style="transform-origin:430px 330px"/>
+        <circle class="halo" cx="430" cy="330" r="120" fill="none" stroke="rgba(242,168,60,.25)" stroke-width="1.4" style="transform-origin:430px 330px;animation-delay:1.2s"/>
+        <circle class="halo" cx="430" cy="330" r="120" fill="none" stroke="rgba(242,168,60,.16)" stroke-width="1.4" style="transform-origin:430px 330px;animation-delay:2.4s"/>
+
+        <g id="particles"></g>
+
+        <g stroke-linecap="round" fill="none">
+          <path class="stream" d="M110 452 C 210 410 300 380 352 358"/>
+          <path class="stream" d="M138 118 C 226 178 316 246 370 296" style="animation-delay:.6s"/>
+          <path class="stream" d="M742 126 C 662 186 592 250 492 296" style="animation-delay:1.2s"/>
+          <path class="stream" d="M772 446 C 678 408 610 380 510 358" style="animation-delay:.3s"/>
+          <path class="stream" d="M430 46 C 440 122 436 196 432 248" style="animation-delay:1.8s"/>
+          <path class="stream" d="M52 300 C 152 300 278 312 370 324" style="animation-delay:.9s"/>
+          <path class="stream" d="M808 300 C 708 300 590 312 492 324" style="animation-delay:1.5s"/>
+        </g>
+
+        <ellipse cx="430" cy="456" rx="94" ry="13" fill="rgba(96,54,20,.12)"/>
+
+        <g>
+          <circle cx="430" cy="286" r="34" fill="url(#girlFill)"/>
+          <path d="M400 262 q4 -34 32 -32 q28 2 28 30 q-6 -12 -18 -11 q-14 1 -16 13 q-10 -2 -12 6 q-8 2 -14 -6 Z" fill="#3a1f0c"/>
+          <path d="M430 322 q26 0 34 26 l10 84 q2 14 -12 16 l-64 0 q-14 -2 -12 -16 l10 -84 q8 -26 34 -26 Z" fill="url(#girlFill)"/>
+          <path d="M396 336 q-16 30 -18 62 q-1 10 8 10" stroke="#8a4b1f" stroke-width="11" fill="none" stroke-linecap="round"/>
+          <path d="M464 336 q16 30 18 62 q1 10 -8 10" stroke="#8a4b1f" stroke-width="11" fill="none" stroke-linecap="round"/>
+        </g>
+
+        <g class="crown" id="crown">
+          <ellipse class="crown-glow" cx="430" cy="240" rx="86" ry="52" fill="rgba(255,206,128,.28)"/>
+          <path class="crown-path" d="M392 246 L402 210 L416 234 L430 200 L444 234 L458 210 L468 246 Z"/>
+          <circle class="crown-glow" cx="430" cy="200" r="4.5" fill="#ffd98a"/>
+          <circle class="crown-glow" cx="402" cy="210" r="3" fill="#ffd98a"/>
+          <circle class="crown-glow" cx="458" cy="210" r="3" fill="#ffd98a"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="prose">
+      <p class="reveal">《后会有期》播出之后，我和大家认真聊起一个话题——满分朋友是什么，我的回答是这样的（不完整版）：可以和我一起浪费时间，也可以和我一起走向远方；可以和我一起思考，哪怕是「没有意义的事情」；真实、真诚、知行合一。听起来有些苛刻，所以走着走着，和许多人走散了，和很多人又遇见了。</p>
+      <p class="reveal d1">所以我格外珍惜我爱的、也爱着我的满分朋友，因为我总能在朋友眼中看到更好的自己。我偶尔觉得我是这样懒惰、这样刻薄，但和他们相处时，我就变得这样聪明，这样优秀，连做一只小猪也可爱。我绝不是一个讨喜的人，但看见他们笑着看向我的那一刻，我也开始喜欢我自己。</p>
+      <p class="reveal d2">如果说这一年我坚定了什么，那一定是知道，不论我们隔了多少时间和距离，心中仍然有彼此，仍然会一同向世界表达善意，仍然会在重逢时回到那个年纪的自己。</p>
+    </div>
+
+    <button class="sun-send" data-sun="friends" type="button"><span class="ico">🌻</span><span class="txt">送一朵向日葵</span></button>
+  </section>
+
+  <section class="panel" style="margin-top:clamp(20px,3.4vw,34px)">
+    <p class="eyebrow" style="margin-bottom:6px">我们</p>
+    <h2 style="margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(20px,3vw,28px);letter-spacing:.1em">和你们在一起的我</h2>
+    <div class="gallery">
+      <figure class="shot reveal"><div class="shot-media" data-label="我们"><img src="/2025/photos/09-friends-1.jpg" alt="和朋友们在一起" loading="lazy" onerror="this.remove()"></div><figcaption>和你们在一起的我</figcaption></figure>
+      <figure class="shot reveal d1"><div class="shot-media" data-label="我们"><img src="/2025/photos/10-friends-2.jpg" alt="和朋友们一起浪费时间" loading="lazy" onerror="this.remove()"></div><figcaption>一起浪费的时间</figcaption></figure>
+      <figure class="shot reveal d2"><div class="shot-media" data-label="我们"><img src="/2025/photos/11-friends-3.jpg" alt="重逢" loading="lazy" onerror="this.remove()"></div><figcaption>重逢时，回到那个年纪的自己</figcaption></figure>
+    </div>
+  </section>
+
+  <a class="next-stop reveal" href="/2025/wall">
+    <span>
+      <span class="k">下一站 · 04</span>
+      <span class="t" style="display:block">留言墙 · 写给我，或者写给 2026</span>
+    </span>
+    <span style="font-size:18px">→</span>
+  </a>
+</main>
+
+<footer class="foot">XIAOKUI.ICU / 2025 · <a href="/2025/">回到封面</a></footer>
+<button class="theme-btn" data-theme-toggle type="button" aria-label="切换天色">☀</button>
+<script src="/2025/_shared/app.js"></script>
+<script>
+(function () {
+  var particles = document.getElementById('particles');
+  if (particles) {
+    var CX = 430, CY = 330;
+    for (var k = 0; k < 26; k++) {
+      var ang = (Math.PI * 2 / 26) * k + Math.random() * 0.2;
+      var dist = 210 + Math.random() * 110;
+      var px = Math.cos(ang) * dist, py = Math.sin(ang) * dist * 0.82;
+      var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      c.setAttribute('class', 'particle');
+      c.setAttribute('cx', CX);
+      c.setAttribute('cy', CY);
+      c.setAttribute('r', (2.6 + Math.random() * 4.2).toFixed(1));
+      c.setAttribute('fill', k % 3 === 0 ? '#ffe0a3' : (k % 3 === 1 ? '#f2a83c' : '#ffcf85'));
+      c.style.setProperty('--x', px.toFixed(1) + 'px');
+      c.style.setProperty('--y', py.toFixed(1) + 'px');
+      c.style.setProperty('--dur', (3.4 + Math.random() * 2.6).toFixed(2) + 's');
+      c.style.setProperty('--delay', (Math.random() * 4).toFixed(2) + 's');
+      particles.appendChild(c);
+    }
+  }
+
+  var crown = document.getElementById('crown');
+  if (crown) {
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { crown.classList.add('in'); io.unobserve(crown); }
+        });
+      }, { threshold: 0.4 });
+      io.observe(crown);
+    } else {
+      crown.classList.add('in');
+    }
+  }
+})();
+</script>
+</body>
+</html>

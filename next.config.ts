@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
       beforeFiles: [
         { source: "/2025", destination: "/2025/index.html" },
         { source: "/2025/", destination: "/2025/index.html" },
+        { source: "/2025/main", destination: "/2025/main.html" },
+        { source: "/2025/travel", destination: "/2025/travel.html" },
+        { source: "/2025/friends", destination: "/2025/friends.html" },
+        { source: "/2025/wall", destination: "/2025/wall.html" },
       ],
       afterFiles: [],
       fallback: [],
