@@ -453,8 +453,8 @@
         var p = document.createElementNS(NS, 'path');
         p.setAttribute('d', petalPath(len, wide));
         p.setAttribute('fill', ring.fill);
-        p.setAttribute('stroke', 'rgba(132,62,16,.15)');
-        p.setAttribute('stroke-width', '.7');
+        p.setAttribute('stroke', 'rgba(198,138,88,.34)');
+        p.setAttribute('stroke-width', '1.1');
         p.setAttribute('class', 'sf-petal');
         p.style.transformBox = 'fill-box';
         p.style.transformOrigin = '50% 100%';
@@ -475,7 +475,7 @@
         dot.setAttribute('cx', (cx + Math.cos(t) * r).toFixed(1));
         dot.setAttribute('cy', (cy + Math.sin(t) * r).toFixed(1));
         dot.setAttribute('r', (.9 + (1 - r / 62) * 1.45).toFixed(2));
-        dot.setAttribute('fill', s % 11 === 0 ? '#B27C40' : (s % 4 === 0 ? '#4C2C14' : '#20100A'));
+        dot.setAttribute('fill', s % 11 === 0 ? '#C89A6E' : (s % 4 === 0 ? '#B4815A' : '#A3744A'));
         dot.setAttribute('opacity', '.9');
         seeds.appendChild(dot);
       }
@@ -490,7 +490,7 @@
         l.setAttribute('y1', (cy + Math.sin(rad) * 72).toFixed(1));
         l.setAttribute('x2', (cx + Math.cos(rad) * 80).toFixed(1));
         l.setAttribute('y2', (cy + Math.sin(rad) * 80).toFixed(1));
-        l.setAttribute('stroke', 'rgba(255,198,112,.5)');
+        l.setAttribute('stroke', 'rgba(200,150,100,.55)');
         l.setAttribute('stroke-width', '1.5');
         l.setAttribute('stroke-linecap', 'round');
         rim.appendChild(l);

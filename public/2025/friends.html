@@ -12,21 +12,21 @@
 <link rel="stylesheet" href="/2025/_shared/handdrawn.css">
 <style>
   .band{
-    position:relative;background:#FCEED6;overflow:hidden;isolation:isolate;
+    position:relative;background:#FDF8EC;overflow:hidden;isolation:isolate;
     padding:clamp(22px,4vw,52px) 0 clamp(16px,2.6vw,26px);
-    border-top:2.5px solid var(--line);border-bottom:2.5px solid var(--line);
+    border-top:2.4px solid rgba(147,170,198,.45);border-bottom:2.4px solid rgba(147,170,198,.45);
   }
   .band::before{
     content:"";position:absolute;inset:0;pointer-events:none;
     background:
-      radial-gradient(46% 58% at 50% 64%,rgba(245,185,63,.34),rgba(245,185,63,0) 70%),
-      radial-gradient(66% 46% at 50% 0%,rgba(239,111,78,.1),rgba(239,111,78,0) 72%);
+      radial-gradient(46% 58% at 50% 64%,rgba(251,230,181,.55),rgba(251,230,181,0) 70%),
+      radial-gradient(66% 46% at 50% 0%,rgba(248,198,180,.22),rgba(248,198,180,0) 72%);
   }
   .energy{position:relative;width:min(1020px,100%);margin:0 auto;aspect-ratio:820/372}
   .energy svg{width:100%;height:100%;overflow:visible}
   .band-cap{
     position:relative;text-align:center;margin:clamp(4px,1.4vw,12px) 0 clamp(10px,2vw,18px);
-    font-family:var(--kai);font-size:10.5px;letter-spacing:.24em;color:rgba(59,44,34,.55);
+    font-family:var(--kai);font-size:10.5px;letter-spacing:.24em;color:rgba(90,74,66,.56);
     text-transform:uppercase;
   }
   .friend{transform-box:fill-box;transform-origin:50% 100%;animation:friendPulse 6.4s ease-in-out infinite alternate}
@@ -46,7 +46,7 @@
     100%{transform:scale(1.28);opacity:0}
   }
   .crown-path{
-    fill:none;stroke:#E09C18;stroke-width:3.8;stroke-linejoin:round;stroke-linecap:round;
+    fill:none;stroke:#DFA85E;stroke-width:3.8;stroke-linejoin:round;stroke-linecap:round;
     stroke-dasharray:300;stroke-dashoffset:300;
     transition:stroke-dashoffset 1.9s var(--ease) .25s;
   }
@@ -134,6 +134,9 @@
               <feGaussianBlur stdDeviation="2.4" result="b"/>
               <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
             </filter>
+            <clipPath id="coreDress">
+              <path d="M450 236 C 466 236 474 246 476 262 L 472 290 L 504 388 C 486 398 414 398 396 388 L 428 290 L 424 262 C 426 246 434 236 450 236 Z"/>
+            </clipPath>
           </defs>
 
           <circle cx="450" cy="318" r="290" fill="url(#coreGlow)"/>
@@ -154,7 +157,7 @@
             <g transform="translate(662 265)"><circle r="52" fill="url(#friendGlow)"/></g>
             <g transform="translate(662 335)"><circle r="50" fill="url(#friendGlow)"/></g>
           </g>
-          <g stroke="#3B2C22" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+          <g stroke="#9AAFC6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
             <g transform="translate(238 265) rotate(5) scale(1.24)"><g class="friend" fill="#9DC3D8">
               <circle cx="0" cy="-21" r="13"/><path d="M-5 -10 L5 -10 L5 2 L-5 2 Z"/><path d="M-25 26 C -25 11 -15 4 -7 3 L7 3 C 15 4 25 11 25 26 Z"/>
             </g></g>
@@ -183,41 +186,54 @@
 
           <!-- 中心：她 -->
           <g class="core">
-            <ellipse cx="450" cy="400" rx="86" ry="10" fill="rgba(59,44,34,.16)"/>
-            <path d="M450 180 C 423 180 410 198 413 223 C 415 246 410 270 402 294 C 419 288 430 285 437 285 L 463 285 C 470 285 481 288 498 294 C 490 270 485 246 487 223 C 490 198 477 180 450 180 Z" fill="#7C4A32" stroke="#3B2C22" stroke-width="2.4" stroke-linejoin="round"/>
-            <path d="M484 214 C 505 228 514 254 508 280 C 501 264 491 250 476 241 Z" fill="#7C4A32" stroke="#3B2C22" stroke-width="2.2" stroke-linejoin="round"/>
-            <circle cx="450" cy="175" r="9.6" fill="#EF6F4E" stroke="#3B2C22" stroke-width="2.2"/>
-            <path d="M432 250 Q410 240 396 212" stroke="#3B2C22" stroke-width="17" fill="none" stroke-linecap="round"/>
-            <path d="M468 250 Q490 240 504 212" stroke="#3B2C22" stroke-width="17" fill="none" stroke-linecap="round"/>
-            <path d="M432 250 Q410 240 396 212" stroke="#F0B58F" stroke-width="12.4" fill="none" stroke-linecap="round"/>
-            <path d="M468 250 Q490 240 504 212" stroke="#F0B58F" stroke-width="12.4" fill="none" stroke-linecap="round"/>
-            <circle cx="394" cy="209" r="6.4" fill="#FBE2C9" stroke="#3B2C22" stroke-width="2.2"/>
-            <circle cx="506" cy="209" r="6.4" fill="#FBE2C9" stroke="#3B2C22" stroke-width="2.2"/>
-            <path d="M450 236 C 466 236 474 246 476 262 L 472 290 L 504 388 C 486 398 414 398 396 388 L 428 290 L 424 262 C 426 246 434 236 450 236 Z" fill="#EF8A5B" stroke="#3B2C22" stroke-width="2.6" stroke-linejoin="round"/>
-            <path d="M424 262 L476 262" stroke="rgba(59,44,34,.28)" stroke-width="1.6" fill="none"/>
-            <path d="M450 222 L450 240" stroke="#3B2C22" stroke-width="12" stroke-linecap="round"/>
-            <path d="M450 222 L450 240" stroke="#F0B58F" stroke-width="8.4" stroke-linecap="round"/>
-            <circle cx="450" cy="204" r="19" fill="#FBE2C9" stroke="#3B2C22" stroke-width="2.6"/>
-            <g fill="none" stroke="#3B2C22" stroke-width="2" stroke-linecap="round">
-              <path d="M439 201 q4.4 -4.2 8.8 0"/>
-              <path d="M452.5 201 q4.4 -4.2 8.8 0"/>
+            <ellipse cx="450" cy="400" rx="86" ry="10" fill="#C9A98E" opacity=".26"/>
+            <!-- 后发 -->
+            <path d="M450 180 C 420 180 406 200 410 228 C 412 250 406 272 398 292 C 416 286 430 284 438 284 L 462 284 C 470 284 484 286 502 292 C 494 272 488 250 490 228 C 494 200 480 180 450 180 Z" fill="#C08D6C" stroke="#A4735A" stroke-width="2.6" stroke-linejoin="round"/>
+            <!-- 丸子头 -->
+            <circle cx="450" cy="168" r="19" fill="#C08D6C" stroke="#A4735A" stroke-width="2.6"/>
+            <path d="M439 161 q11 -8 22 -2" fill="none" stroke="#A4735A" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>
+            <path d="M432 186 q18 12 36 3" fill="none" stroke="#E79A8A" stroke-width="4" stroke-linecap="round"/>
+            <!-- 手臂 -->
+            <path d="M432 250 Q410 240 396 212" stroke="#E2A98E" stroke-width="17" fill="none" stroke-linecap="round"/>
+            <path d="M468 250 Q490 240 504 212" stroke="#E2A98E" stroke-width="17" fill="none" stroke-linecap="round"/>
+            <path d="M432 250 Q410 240 396 212" stroke="#FCE3CD" stroke-width="12.4" fill="none" stroke-linecap="round"/>
+            <path d="M468 250 Q490 240 504 212" stroke="#FCE3CD" stroke-width="12.4" fill="none" stroke-linecap="round"/>
+            <circle cx="394" cy="209" r="6.4" fill="#FCE3CD" stroke="#E2A98E" stroke-width="2.2"/>
+            <circle cx="506" cy="209" r="6.4" fill="#FCE3CD" stroke="#E2A98E" stroke-width="2.2"/>
+            <!-- 裙子：奶油底 + 粉彩条纹 -->
+            <path d="M450 236 C 466 236 474 246 476 262 L 472 290 L 504 388 C 486 398 414 398 396 388 L 428 290 L 424 262 C 426 246 434 236 450 236 Z" fill="#F8C6B4" stroke="#E8A894" stroke-width="2.6" stroke-linejoin="round"/>
+            <g clip-path="url(#coreDress)" fill="none" stroke-linecap="round">
+              <path d="M396 302 Q450 312 512 302" stroke="#FFF9EE" stroke-width="9"/>
+              <path d="M388 336 Q450 346 518 336" stroke="#FBE6B5" stroke-width="9"/>
+              <path d="M380 372 Q450 382 526 372" stroke="#FFF9EE" stroke-width="9"/>
+            </g>
+            <path d="M450 236 C 466 236 474 246 476 262 L 472 290 L 504 388 C 486 398 414 398 396 388 L 428 290 L 424 262 C 426 246 434 236 450 236 Z" fill="none" stroke="#E8A894" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M450 222 L450 240" stroke="#E2A98E" stroke-width="12" stroke-linecap="round"/>
+            <path d="M450 222 L450 240" stroke="#FCE3CD" stroke-width="8.4" stroke-linecap="round"/>
+            <!-- 头 -->
+            <circle cx="450" cy="204" r="19" fill="#FCE3CD" stroke="#E2A98E" stroke-width="2.6"/>
+            <path d="M431 200 C 429 186 438 178 450 178 C 462 178 471 186 469 200 C 464 191 457 187 450 191 C 443 195 437 190 431 200 Z" fill="#C08D6C" stroke="#A4735A" stroke-width="2.2" stroke-linejoin="round"/>
+            <g fill="none" stroke="#C08573" stroke-width="2" stroke-linecap="round">
+              <path d="M440 201 q4.4 -4 8.8 0"/>
+              <path d="M452.5 201 q4.4 -4 8.8 0"/>
               <path d="M445.5 209.5 q4.5 4.4 9 0"/>
             </g>
-            <ellipse cx="436" cy="207" rx="3.2" ry="2" fill="#F6A48F" opacity=".6"/>
-            <ellipse cx="464" cy="207" rx="3.2" ry="2" fill="#F6A48F" opacity=".6"/>
+            <ellipse cx="436" cy="207" rx="3.2" ry="2" fill="#F6A48F" opacity=".55"/>
+            <ellipse cx="464" cy="207" rx="3.2" ry="2" fill="#F6A48F" opacity=".55"/>
+            <circle cx="469" cy="190" r="3.2" fill="#E79A8A" stroke="#D2837A" stroke-width="1.2"/>
             <!-- 彩铅高光 -->
-            <g fill="none" stroke="rgba(255,255,255,.5)" stroke-linecap="round">
+            <g fill="none" stroke="rgba(255,255,255,.6)" stroke-linecap="round">
               <path d="M414 218 C 412 198 428 184 446 183" stroke-width="1.7"/>
-              <path d="M428 292 L 398 384" stroke-width="1.5"/>
+              <path d="M432 296 L 404 380" stroke-width="1.6"/>
             </g>
           </g>
 
           <!-- 皇冠 -->
           <g class="crown" data-crown transform="translate(450 184) scale(1.12) translate(-450 -184)">
             <circle class="crown-soft" cx="450" cy="166" r="92" fill="url(#crownGlow)"/>
-            <circle class="crown-burst" cx="450" cy="184" r="52" fill="none" stroke="rgba(224,156,24,.55)" stroke-width="2"/>
+            <circle class="crown-burst" cx="450" cy="184" r="52" fill="none" stroke="rgba(223,168,94,.6)" stroke-width="2"/>
             <path class="crown-path" d="M427 186 L435 154 L446 176 L450 146 L454 176 L465 154 L473 186 Z"/>
-            <g class="crown-soft" fill="#F5C244" stroke="#3B2C22" stroke-width="1.2">
+            <g class="crown-soft" fill="#F9CE72" stroke="#D9A05C" stroke-width="1.2">
               <circle cx="450" cy="146" r="3.2"/>
               <circle cx="435" cy="154" r="2.4"/>
               <circle cx="465" cy="154" r="2.4"/>
