@@ -166,7 +166,7 @@ body[data-theme="night"][data-page="cover"]::after{
 
 /* ---------------- 小葵（IP 形象） ---------------- */
 .kui-stage{
-  position:absolute;right:23%;bottom:-1%;z-index:6;width:min(25vw,250px);
+  position:absolute;right:22%;bottom:-2%;z-index:6;width:min(27vw,286px);
   display:flex;flex-direction:column;align-items:center;pointer-events:auto;
   filter:drop-shadow(4px 6px 0 rgba(180,150,130,.2));
   animation:kuiIn 1s var(--spring) .9s both;
