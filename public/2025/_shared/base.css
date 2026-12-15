@@ -168,9 +168,35 @@ h1.page-title{
 .sf-sway{transform-box:view-box;transform-origin:250px 250px;animation:sway 9s ease-in-out infinite alternate}
 @keyframes sway{from{transform:rotate(-1.4deg)}to{transform:rotate(1.6deg)}}
 
+/* ---------- 照片墙（自动滚动） ---------- */
+.pwall{
+  position:relative;display:flex;gap:clamp(8px,1.1vw,14px);
+  height:clamp(430px,62vw,720px);overflow:hidden;border-radius:16px;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%);
+}
+.pcol{
+  flex:1;min-width:0;display:flex;flex-direction:column;gap:clamp(8px,1.1vw,14px);
+  animation:pScroll linear infinite;will-change:transform;
+}
+.pcol.rev{animation-direction:reverse}
+.pcol:hover{animation-play-state:paused}
+@keyframes pScroll{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.pcol img{
+  width:100%;height:auto;display:block;border-radius:10px;cursor:zoom-in;
+  background:rgba(120,80,60,.18);transition:filter .4s,transform .5s;
+}
+.pcol img:hover{filter:brightness(1.06);transform:scale(1.01)}
+.pwall-loading{
+  display:grid;place-items:center;height:200px;color:#a8836a;font-size:12.5px;letter-spacing:.16em;
+}
+@media (max-width:640px){
+  .pwall{height:clamp(360px,105vw,480px)}
+}
+
 /* ---------- 揭幕 ---------- */
-.reveal{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.25,1)}
-.reveal.in{opacity:1;transform:none}
+html.js .reveal{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.25,1)}
+html.js .reveal.in{opacity:1;transform:none}
 .reveal.d1{transition-delay:.08s}
 .reveal.d2{transition-delay:.16s}
 .reveal.d3{transition-delay:.24s}

@@ -6,6 +6,7 @@
 <title>02 旅行 · 小葵 2025</title>
 <meta name="description" content="踩着月光，打开车窗：这一年走过的连云港、滴水湖、苏州、澳洲、南京、广西、槟城。">
 <meta name="theme-color" content="#c95a3e">
+<script>document.documentElement.classList.add("js");</script>
 <link rel="stylesheet" href="/2025/_shared/base.css">
 <style>
   .scene{
@@ -222,18 +223,10 @@
   </section>
 
   <section class="panel" style="margin-top:clamp(20px,3.4vw,34px)">
-    <p class="eyebrow" style="margin-bottom:6px">这些地方</p>
-    <h2 style="margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(20px,3vw,28px);letter-spacing:.1em">点开照片，放大一点看</h2>
-    <div class="gallery">
-      <figure class="shot reveal"><div class="shot-media" data-label="连云港"><img src="/2025/photos/01-lianyungang.jpg" alt="连云港淡紫色的日出" loading="lazy" onerror="this.remove()"></div><figcaption>连云港 · 淡紫色的日出</figcaption></figure>
-      <figure class="shot reveal d1"><div class="shot-media" data-label="滴水湖"><img src="/2025/photos/02-dishuihu.jpg" alt="滴水湖边晒太阳" loading="lazy" onerror="this.remove()"></div><figcaption>滴水湖 · 风筝飞到了树上</figcaption></figure>
-      <figure class="shot reveal d2"><div class="shot-media" data-label="苏州"><img src="/2025/photos/03-suzhou.jpg" alt="苏州小桥流水" loading="lazy" onerror="this.remove()"></div><figcaption>苏州 · 小桥流水「爱只是爱」</figcaption></figure>
-      <figure class="shot reveal"><div class="shot-media" data-label="澳洲"><img src="/2025/photos/04-australia.jpg" alt="澳洲的彩虹起点到尽头" loading="lazy" onerror="this.remove()"></div><figcaption>澳洲 · 从彩虹的起点到尽头</figcaption></figure>
-      <figure class="shot reveal d1"><div class="shot-media" data-label="小企鹅"><img src="/2025/photos/05-penguin.jpg" alt="月光下等待小企鹅归巢" loading="lazy" onerror="this.remove()"></div><figcaption>澳洲 · 银白月光下等小企鹅</figcaption></figure>
-      <figure class="shot reveal d2"><div class="shot-media" data-label="南京"><img src="/2025/photos/06-nanjing.jpg" alt="南京雨水和枫叶" loading="lazy" onerror="this.remove()"></div><figcaption>南京 · 雨水和枫叶落在伞上</figcaption></figure>
-      <figure class="shot reveal"><div class="shot-media" data-label="广西"><img src="/2025/photos/07-guangxi.jpg" alt="广西千里画廊" loading="lazy" onerror="this.remove()"></div><figcaption>广西 · 千里画廊，烤肠比螺蛳粉香</figcaption></figure>
-      <figure class="shot reveal d1"><div class="shot-media" data-label="槟城"><img src="/2025/photos/08-penang.jpg" alt="槟城复古街巷" loading="lazy" onerror="this.remove()"></div><figcaption>槟城 · 街巷里放飞一只蝴蝶</figcaption></figure>
-    </div>
+    <p class="eyebrow" style="margin-bottom:6px">照片墙</p>
+    <h2 style="margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(20px,3vw,28px);letter-spacing:.1em">一路走来的碎片</h2>
+        <p style="margin:10px 0 0;font-size:11.5px;letter-spacing:.1em;color:#a8836a">随机播放 · 悬停可暂停 · 点开能放大</p>
+    <div class="pwall" data-wall="travel" style="margin-top:16px"></div>
   </section>
 
   <a class="next-stop reveal" href="/2025/friends">
@@ -247,6 +240,7 @@
 
 <footer class="foot">XIAOKUI.ICU / 2025 · <a href="/2025/">回到封面</a></footer>
 <button class="theme-btn" data-theme-toggle type="button" aria-label="切换天色">☀</button>
+<script src="/2025/photos/manifest.js"></script>
 <script src="/2025/_shared/app.js"></script>
 <script>
 (function () {

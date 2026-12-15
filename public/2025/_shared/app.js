@@ -115,11 +115,45 @@
     items.forEach(function (el) { io.observe(el); });
   }
 
+  /* ---------- 照片墙 ---------- */
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function renderWalls() {
+    document.querySelectorAll('[data-wall]').forEach(function (wall) {
+      var key = wall.getAttribute('data-wall');
+      var src = (window.XK_PHOTOS && window.XK_PHOTOS[key]) || [];
+      if (!src.length) {
+        wall.innerHTML = '<div class="pwall-loading">照片正在路上…</div>';
+        return;
+      }
+      src = src.slice();
+      if (wall.getAttribute('data-shuffle') !== 'off') src = shuffle(src);
+
+      var cols = window.innerWidth < 700 ? 2 : 3;
+      wall.innerHTML = '';
+      for (var c = 0; c < cols; c++) {
+        var col = document.createElement('div');
+        col.className = 'pcol' + (c % 2 ? ' rev' : '');
+        var html = '';
+        for (var i = c; i < src.length; i += cols) {
+          html += '<img src="/2025/photos/' + key + '/' + src[i] + '" alt="" loading="lazy" decoding="async">';
+        }
+        if (!html) continue;
+        col.innerHTML = html + html;
+        col.style.animationDuration = (30 + c * 9) + 's';
+        wall.appendChild(col);
+      }
+    });
+  }
+
   /* ---------- 灯箱 ---------- */
   function bindLightbox() {
-    var imgs = Array.prototype.slice.call(document.querySelectorAll('.shot-media img'));
-    if (!imgs.length) return;
-
     var box = document.createElement('div');
     box.className = 'lightbox';
     box.innerHTML =
@@ -131,25 +165,46 @@
 
     var bigImg = box.querySelector('img');
     var cap = box.querySelector('.cap');
+    var list = [];
     var idx = 0;
 
     function show(i) {
-      var target = imgs[i];
-      if (!target) return;
-      idx = i;
-      bigImg.src = target.currentSrc || target.src;
-      bigImg.alt = target.alt || '';
-      var fig = target.closest('figure');
-      var text = fig && fig.querySelector('figcaption') ? fig.querySelector('figcaption').textContent : (target.alt || '');
-      cap.textContent = text + '  ·  ' + (i + 1) + '/' + imgs.length;
+      if (!list.length) return;
+      idx = (i + list.length) % list.length;
+      var t = list[idx];
+      bigImg.src = t.getAttribute('src');
+      bigImg.alt = t.alt || '';
+      var fig = t.closest('figure');
+      var text = fig && fig.querySelector('figcaption') ? fig.querySelector('figcaption').textContent : (t.alt || '');
+      cap.textContent = (text ? text + '  ·  ' : '') + (idx + 1) + '/' + list.length;
     }
-    function open(i) { show(i); box.classList.add('open'); document.body.style.overflow = 'hidden'; }
-    function close() { box.classList.remove('open'); document.body.style.overflow = ''; }
-    function move(d) { show((idx + d + imgs.length) % imgs.length); }
+    function open(nodes, i) {
+      list = nodes;
+      show(i);
+      box.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function close() {
+      box.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function move(d) { if (list.length) show(idx + d); }
 
-    imgs.forEach(function (img, i) {
-      img.parentElement.addEventListener('click', function () { open(i); });
+    document.addEventListener('click', function (e) {
+      var img = e.target.closest ? e.target.closest('.pcol img, .shot-media img') : null;
+      if (!img) return;
+      var scope = img.closest('.pwall') || img.closest('.gallery') || document;
+      var nodes = [], seen = {};
+      Array.prototype.forEach.call(scope.querySelectorAll('img'), function (n) {
+        var s = n.getAttribute('src');
+        if (s && !seen[s]) { seen[s] = 1; nodes.push(n); }
+      });
+      var target = img.getAttribute('src');
+      var i = 0;
+      nodes.forEach(function (n, k) { if (n.getAttribute('src') === target) i = k; });
+      open(nodes, i);
     });
+
     box.querySelector('.lb-close').addEventListener('click', close);
     box.querySelector('.lb-prev').addEventListener('click', function (e) { e.stopPropagation(); move(-1); });
     box.querySelector('.lb-next').addEventListener('click', function (e) { e.stopPropagation(); move(1); });
@@ -352,6 +407,7 @@
     renderNick();
     bindReveal();
     bindLightbox();
+    renderWalls();
     bindSun();
     document.querySelectorAll('[data-sunflower]').forEach(buildSunflower);
 
