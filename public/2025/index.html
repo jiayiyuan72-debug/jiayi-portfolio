@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>晚开的向日葵 · 2025</title>
-<meta name="description" content="2025 年终总结：晚开的向日葵、踩着月光打开车窗的旅行，以及保存在朋友那里的一部分自己。">
+<title>小葵 · 2025</title>
+<meta name="description" content="2025 年终总结：主旋律、旅行与力量源泉，四个抽屉装着这一年。">
 <meta name="theme-color" content="#c95a3e">
-<meta property="og:title" content="晚开的向日葵 · 2025">
-<meta property="og:description" content="希望明年的向日葵晚开一点，这样我才有时间朝着夜追。">
+<meta property="og:title" content="小葵 · 2025">
+<meta property="og:description" content="四个抽屉，装着这一年。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="/2025/_shared/base.css">
 </head>
@@ -33,7 +33,7 @@
 
 <header class="cover">
   <div class="cover-art" aria-hidden="true">
-    <svg id="coverSunflower" viewBox="0 0 500 500" role="img" aria-label="朝着晚霞开放的向日葵">
+    <svg viewBox="0 0 500 500" data-sunflower>
       <defs>
         <radialGradient id="petalOuter" cx="50%" cy="88%" r="80%">
           <stop offset="0%" stop-color="#ffd27a"/><stop offset="52%" stop-color="#f6b13f"/><stop offset="100%" stop-color="#e2622a"/>
@@ -48,27 +48,26 @@
           <stop offset="0%" stop-color="rgba(255,214,138,.5)"/><stop offset="70%" stop-color="rgba(255,178,96,.1)"/><stop offset="100%" stop-color="rgba(255,178,96,0)"/>
         </radialGradient>
       </defs>
-      <circle cx="250" cy="250" r="238" fill="url(#glowG)" id="coverGlow" opacity="0"/>
-      <g class="sway" id="coverSway">
-        <g id="coverPetals"></g>
-        <g>
-          <circle cx="250" cy="250" r="60" fill="url(#discG)"/>
-          <g id="coverSeeds"></g>
-        </g>
+      <circle class="sf-glow" cx="250" cy="250" r="238" fill="url(#glowG)"/>
+      <g class="sf-sway">
+        <g class="sf-petals"></g>
+        <circle cx="250" cy="250" r="60" fill="url(#discG)"/>
+        <g class="sf-seeds"></g>
       </g>
     </svg>
   </div>
 
   <div class="cover-inner">
     <p class="eyebrow">2025 · YEAR IN REVIEW</p>
-    <h1 class="cover-title">晚开的向日葵</h1>
+    <!-- 年终总结标题占位：等你给标题后替换这一行 -->
+    <h1 class="cover-title">2025</h1>
     <p class="cover-sub">12 月 31 日，是入职的第 <em>333</em> 天；也是，人间的第 <em>999</em> 天。<br>四个抽屉，装着这一年。</p>
 
     <div class="entries">
       <a class="entry reveal" href="/2025/main">
         <span class="no">01</span>
         <span class="name">主旋律</span>
-        <span class="desc">333 天，999 天，和一个圆</span>
+        <span class="desc">晚开的向日葵</span>
         <span class="go">进入</span>
       </a>
       <a class="entry reveal d1" href="/2025/travel">
@@ -108,65 +107,9 @@
 <script src="/2025/_shared/app.js"></script>
 <script>
 (function () {
-  var NS = 'http://www.w3.org/2000/svg';
-  var host = document.getElementById('coverPetals');
-  var seeds = document.getElementById('coverSeeds');
-  var sway = document.getElementById('coverSway');
-  var glow = document.getElementById('coverGlow');
-
-  function petalPath(len, wid) {
-    return 'M0 0 C ' + (-wid) + ' ' + (-len * 0.28) + ' ' + (-wid * 0.82) + ' ' + (-len * 0.86) + ' 0 ' + (-len) +
-           ' C ' + (wid * 0.82) + ' ' + (-len * 0.86) + ' ' + wid + ' ' + (-len * 0.28) + ' 0 0 Z';
-  }
-  function addRing(count, len, wid, offset, fill, delayBase, delayStep) {
-    for (var i = 0; i < count; i++) {
-      var deg = offset + (360 / count) * i;
-      var g = document.createElementNS(NS, 'g');
-      g.setAttribute('transform', 'translate(250 250) rotate(' + deg + ')');
-      var p = document.createElementNS(NS, 'path');
-      p.setAttribute('d', petalPath(len, wid));
-      p.setAttribute('fill', fill);
-      p.setAttribute('class', 'petal');
-      p.style.transformBox = 'fill-box';
-      p.style.transformOrigin = '50% 100%';
-      p.style.transform = 'scale(.03)';
-      p.style.transition = 'transform 1.9s cubic-bezier(.18,.92,.32,1.06)';
-      p.style.transitionDelay = (delayBase + i * delayStep) + 's';
-      g.appendChild(p);
-      host.appendChild(g);
-    }
-  }
-  addRing(19, 130, 21, 0, 'url(#petalOuter)', 0, 0.045);
-  addRing(15, 94, 18, 11, 'url(#petalInner)', 0.32, 0.038);
-
-  for (var s = 0; s < 160; s++) {
-    var t = s * 0.61, r = 58 * Math.sqrt(s / 160);
-    var dot = document.createElementNS(NS, 'circle');
-    dot.setAttribute('cx', (250 + Math.cos(t) * r).toFixed(1));
-    dot.setAttribute('cy', (250 + Math.sin(t) * r).toFixed(1));
-    dot.setAttribute('r', (1.1 + (1 - r / 60) * 1.4).toFixed(2));
-    dot.setAttribute('fill', s % 7 === 0 ? '#8a5a2b' : '#1d0e05');
-    dot.setAttribute('opacity', '.85');
-    seeds.appendChild(dot);
-  }
-
-  function bloom() {
-    host.querySelectorAll('.petal').forEach(function (p) { p.style.transform = 'scale(1)'; });
-    if (glow) glow.style.transition = 'opacity 2.4s ease 1s', glow.style.opacity = '1';
-  }
-  setTimeout(bloom, 420);
-  if (sway) {
-    sway.style.transformBox = 'view-box';
-    sway.style.transformOrigin = '250px 250px';
-    sway.style.animation = 'sway 9s ease-in-out infinite alternate';
-  }
-
   var wallBtn = document.getElementById('goWall');
   if (wallBtn) wallBtn.addEventListener('click', function () { location.href = '/2025/wall'; });
 })();
 </script>
-<style>
-@keyframes sway{from{transform:rotate(-1.4deg)}to{transform:rotate(1.6deg)}}
-</style>
 </body>
 </html>

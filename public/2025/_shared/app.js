@@ -296,6 +296,55 @@
     });
   }
 
+  /* ---------- 向日葵绽放 ---------- */
+  function buildSunflower(svg) {
+    if (!svg || svg.getAttribute('data-built')) return;
+    svg.setAttribute('data-built', '1');
+    var NS = 'http://www.w3.org/2000/svg';
+    var host = svg.querySelector('.sf-petals');
+    var seeds = svg.querySelector('.sf-seeds');
+
+    function petalPath(len, wid) {
+      return 'M0 0 C ' + (-wid) + ' ' + (-len * 0.28) + ' ' + (-wid * 0.82) + ' ' + (-len * 0.86) + ' 0 ' + (-len) +
+             ' C ' + (wid * 0.82) + ' ' + (-len * 0.86) + ' ' + wid + ' ' + (-len * 0.28) + ' 0 0 Z';
+    }
+    function ring(count, len, wid, offset, fill, delayBase, delayStep) {
+      for (var i = 0; i < count; i++) {
+        var g = document.createElementNS(NS, 'g');
+        g.setAttribute('transform', 'translate(250 250) rotate(' + (offset + (360 / count) * i) + ')');
+        var p = document.createElementNS(NS, 'path');
+        p.setAttribute('d', petalPath(len, wid));
+        p.setAttribute('fill', fill);
+        p.setAttribute('class', 'sf-petal');
+        p.style.transformBox = 'fill-box';
+        p.style.transformOrigin = '50% 100%';
+        p.style.transform = 'scale(.03)';
+        p.style.transition = 'transform 1.9s cubic-bezier(.18,.92,.32,1.06)';
+        p.style.transitionDelay = (delayBase + i * delayStep) + 's';
+        g.appendChild(p);
+        host.appendChild(g);
+      }
+    }
+    ring(19, 130, 21, 0, 'url(#petalOuter)', 0, 0.045);
+    ring(15, 94, 18, 11, 'url(#petalInner)', 0.32, 0.038);
+
+    for (var s = 0; s < 160; s++) {
+      var t = s * 0.61, r = 58 * Math.sqrt(s / 160);
+      var dot = document.createElementNS(NS, 'circle');
+      dot.setAttribute('cx', (250 + Math.cos(t) * r).toFixed(1));
+      dot.setAttribute('cy', (250 + Math.sin(t) * r).toFixed(1));
+      dot.setAttribute('r', (1.1 + (1 - r / 60) * 1.4).toFixed(2));
+      dot.setAttribute('fill', s % 7 === 0 ? '#8a5a2b' : '#1d0e05');
+      dot.setAttribute('opacity', '.85');
+      seeds.appendChild(dot);
+    }
+
+    setTimeout(function () {
+      host.querySelectorAll('.sf-petal').forEach(function (p) { p.style.transform = 'scale(1)'; });
+      svg.classList.add('sf-bloomed');
+    }, 420);
+  }
+
   /* ---------- 启动 ---------- */
   function boot() {
     applyTheme(get(KEY.theme, 'dusk'), false);
@@ -304,6 +353,7 @@
     bindReveal();
     bindLightbox();
     bindSun();
+    document.querySelectorAll('[data-sunflower]').forEach(buildSunflower);
 
     document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
       btn.addEventListener('click', cycleTheme);
@@ -319,7 +369,8 @@
     setNick: setNick,
     renderNick: renderNick,
     submitMessage: submitMessage,
-    applyTheme: applyTheme
+    applyTheme: applyTheme,
+    buildSunflower: buildSunflower
   };
 
   if (document.readyState === 'loading') {

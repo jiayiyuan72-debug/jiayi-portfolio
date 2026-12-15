@@ -160,6 +160,14 @@ h1.page-title{
 .panel-dark .btn-ghost{border-color:rgba(246,201,138,.4);color:#f6c98a}
 .btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
 
+/* ---------- 向日葵 ---------- */
+.bloom-hero{width:min(330px,58vw);margin:0 auto clamp(4px,1.4vw,12px)}
+.bloom-hero svg{width:100%;height:auto;overflow:visible}
+.sf-glow{opacity:0;transition:opacity 2.2s ease 1s}
+.sf-bloomed .sf-glow{opacity:1}
+.sf-sway{transform-box:view-box;transform-origin:250px 250px;animation:sway 9s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-1.4deg)}to{transform:rotate(1.6deg)}}
+
 /* ---------- 揭幕 ---------- */
 .reveal{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.25,1)}
 .reveal.in{opacity:1;transform:none}
