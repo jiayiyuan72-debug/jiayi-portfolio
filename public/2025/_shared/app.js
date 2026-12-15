@@ -653,6 +653,43 @@
     io.observe(crown);
   }
 
+  /* ---------- 撕纸字：把标题拆成一张张剪下来的纸片 ---------- */
+  function tornJitter(i, salt) {
+    var x = Math.sin(i * 12.9898 + salt * 78.233) * 43758.5453;
+    return (x - Math.floor(x)) * 2 - 1;
+  }
+
+  function splitTorn() {
+    document.querySelectorAll('.cover-title .ct-l2, .sec-title, .scene-title').forEach(function (el) {
+      if (el.getAttribute('data-split')) return;
+      el.setAttribute('data-split', '1');
+      var wrap = document.createElement('span');
+      wrap.className = 'torn';
+      var n = 0;
+      Array.prototype.forEach.call(el.childNodes, function (node) {
+        if (node.nodeType === 3) {
+          var txt = node.nodeValue;
+          for (var i = 0; i < txt.length; i++) {
+            var ch = txt.charAt(i);
+            if (!ch.trim()) continue;
+            var c = document.createElement('span');
+            c.className = 'torn-char';
+            c.setAttribute('data-c', ch);
+            c.textContent = ch;
+            c.style.setProperty('--r', (tornJitter(n, 3) * 4.2).toFixed(2) + 'deg');
+            c.style.setProperty('--t', (tornJitter(n, 7) * 3.4).toFixed(2) + 'px');
+            wrap.appendChild(c);
+            n++;
+          }
+        } else if (node.nodeType === 1) {
+          wrap.appendChild(node.cloneNode(true));
+        }
+      });
+      el.textContent = '';
+      el.appendChild(wrap);
+    });
+  }
+
   /* ---------- 启动 ---------- */
   function boot() {
     var saved = get(KEY.theme, 'dusk');
@@ -661,6 +698,7 @@
     applyTheme(saved, false);
     buildStars();
     renderNick();
+    splitTorn();
     bindRise();
     bindLightbox();
     renderWalls();
