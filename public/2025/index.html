@@ -50,6 +50,15 @@
       <div class="orb"></div>
       <svg viewBox="18 44 484 424" data-sunflower data-cx="260" data-cy="238" focusable="false">
         <defs>
+          <filter id="sfCrayon" filterUnits="userSpaceOnUse" x="0" y="0" width="520" height="520" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="5" result="w"/>
+            <feDisplacementMap in="SourceGraphic" in2="w" scale="4.6" xChannelSelector="R" yChannelSelector="G" result="d"/>
+            <feTurbulence type="fractalNoise" baseFrequency="0.42" numOctaves="3" seed="12" result="g"/>
+            <feComponentTransfer in="g" result="m">
+              <feFuncA type="table" tableValues="0 0 .55 .96 1 1"/>
+            </feComponentTransfer>
+            <feComposite in="d" in2="m" operator="in"/>
+          </filter>
           <linearGradient id="sfPetalBack" x1="50%" y1="100%" x2="50%" y2="0%">
             <stop offset="0%" stop-color="#F3B183"/><stop offset="60%" stop-color="#F4BE90"/>
             <stop offset="100%" stop-color="#F7CFA6"/>
@@ -82,7 +91,14 @@
           </radialGradient>
         </defs>
         <circle class="sf-glow" cx="260" cy="238" r="214" fill="url(#sfGlowA)"/>
-        <g class="sf-head">
+        <g filter="url(#sfCrayon)" fill="none" stroke-linecap="round">
+          <g stroke="#F3BE93" stroke-width="5" opacity=".4">
+            <path d="M264 6 L 262 18"/><path d="M338 -4 L 333 16"/><path d="M410 24 L 399 40"/>
+            <path d="M480 92 L 465 100"/><path d="M492 172 L 474 176"/><path d="M22 96 L 38 100"/>
+            <path d="M2 176 L 20 176"/><path d="M36 268 L 52 272"/><path d="M28 348 L 44 340"/>
+          </g>
+        </g>
+        <g class="sf-head" filter="url(#sfCrayon)">
           <g class="sf-back"></g>
           <g class="sf-petals"></g>
           <circle cx="260" cy="238" r="74" fill="url(#sfDisc)"/>
@@ -98,113 +114,180 @@
     <div class="kui-stage">
       <div class="kui-bubble" role="status" aria-live="polite">嗨，我是小葵</div>
       <div class="kui" role="button" tabindex="0" aria-label="和小葵打招呼">
-        <svg viewBox="0 0 300 380" aria-hidden="true" focusable="false">
+        <svg viewBox="0 0 300 400" aria-hidden="true" focusable="false">
           <defs>
-            <filter id="kuiRough" x="-18%" y="-18%" width="136%" height="136%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="9" result="n"/>
-              <feDisplacementMap in="SourceGraphic" in2="n" scale="3.1" xChannelSelector="R" yChannelSelector="G"/>
+            <!-- 蜡笔：位移抖动 + 细颗粒吃边，做出干涩、断续、掉色的笔触 -->
+            <filter id="kuiCrayon" x="-14%" y="-14%" width="128%" height="128%" color-interpolation-filters="sRGB">
+              <feTurbulence type="fractalNoise" baseFrequency="0.019" numOctaves="2" seed="17" result="warp"/>
+              <feDisplacementMap in="SourceGraphic" in2="warp" scale="3" xChannelSelector="R" yChannelSelector="G" result="wob"/>
+              <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="9" result="grain"/>
+              <feComponentTransfer in="grain" result="mask">
+                <feFuncA type="table" tableValues="0 .68 .95 1 1 1"/>
+              </feComponentTransfer>
+              <feComposite in="wob" in2="mask" operator="in" result="cray"/>
+              <feGaussianBlur in="cray" stdDeviation=".2"/>
             </filter>
             <clipPath id="kuiSweater">
-              <path d="M114 194 C 100 200 93 214 95 234 C 96 250 100 262 104 272 Q 140 282 176 272 C 180 262 184 250 185 234 C 187 214 180 200 166 194 Q 140 186 114 194 Z"/>
+              <path d="M150 196 C 136 196 124 200 116 208 C 108 216 106 232 105 250 C 104 266 105 278 108 286 C 126 292 174 292 192 286 C 195 278 196 266 195 250 C 194 232 192 216 184 208 C 176 200 164 196 150 196 Z"/>
+            </clipPath>
+            <clipPath id="kuiPants">
+              <path d="M147 266 C 145 290 143 316 142 338 L 122 338 C 122 314 125 290 128 266 Z M153 266 C 155 290 157 316 158 338 L 178 338 C 178 314 175 290 172 266 Z"/>
             </clipPath>
           </defs>
-          <g class="kui-body" filter="url(#kuiRough)">
-            <ellipse class="kui-shadow" cx="140" cy="356" rx="70" ry="9" fill="#C9A98E"/>
+          <g class="kui-body">
+            <g filter="url(#kuiCrayon)">
+              <ellipse class="kui-shadow" cx="150" cy="372" rx="58" ry="7" fill="#C9A98E"/>
 
-            <!-- 腿：淡紫长裤 + 奶油袜 + 珊瑚鞋 -->
-            <rect x="112" y="258" width="25" height="54" rx="12" fill="#C9B7DC" stroke="#A692BE" stroke-width="2.8"/>
-            <rect x="143" y="258" width="25" height="54" rx="12" fill="#C9B7DC" stroke="#A692BE" stroke-width="2.8"/>
-            <rect x="115" y="304" width="19" height="28" rx="9" fill="#FFFDF7" stroke="#DCC9AF" stroke-width="2.4"/>
-            <rect x="146" y="304" width="19" height="28" rx="9" fill="#FFFDF7" stroke="#DCC9AF" stroke-width="2.4"/>
-            <ellipse cx="122" cy="340" rx="17" ry="10" fill="#F4AE9A" stroke="#D98D7A" stroke-width="2.6"/>
-            <ellipse cx="159" cy="340" rx="17" ry="10" fill="#F4AE9A" stroke="#D98D7A" stroke-width="2.6"/>
+              <!-- 腿：淡紫阔腿裤 + 奶油袜 + 珊瑚小皮鞋 -->
+              <g fill="#C9B7DC" stroke="#A692BE" stroke-width="3.2" stroke-linejoin="round">
+                <path d="M147 266 C 145 290 143 316 142 338 L 122 338 C 122 314 125 290 128 266 Z"/>
+                <path d="M153 266 C 155 290 157 316 158 338 L 178 338 C 178 314 175 290 172 266 Z"/>
+              </g>
+              <g clip-path="url(#kuiPants)" fill="none" stroke="#B7A4CF" stroke-width="2.2" stroke-linecap="round" opacity=".45">
+                <path d="M131 272 C 129 294 128 316 127 334"/>
+                <path d="M169 272 C 171 294 172 316 173 334"/>
+              </g>
+              <g fill="#FFFDF7" stroke="#DCC9AF" stroke-width="2.8" stroke-linejoin="round">
+                <path d="M124 334 C 123 342 123 347 124 352 L 142 352 C 143 347 143 342 142 334 Z"/>
+                <path d="M176 334 C 177 342 177 347 176 352 L 158 352 C 157 347 157 342 158 334 Z"/>
+              </g>
+              <g fill="#F4AE9A" stroke="#D98D7A" stroke-width="3" stroke-linejoin="round">
+                <path d="M124 350 C 114 351 108 357 109 363 C 110 369 119 371 129 370 C 138 369 144 365 144 360 C 144 353 136 349 124 350 Z"/>
+                <path d="M176 350 C 186 351 192 357 191 363 C 190 369 181 371 171 370 C 162 369 156 365 156 360 C 156 353 164 349 176 350 Z"/>
+              </g>
+              <g fill="none" stroke="#D98D7A" stroke-width="2.2" stroke-linecap="round" opacity=".75">
+                <path d="M120 355 C 126 360 136 360 141 356"/>
+                <path d="M180 355 C 174 360 164 360 159 356"/>
+              </g>
 
-            <rect x="131" y="172" width="18" height="26" rx="9" fill="#FCE3CD" stroke="#E2A98E" stroke-width="2.4"/>
+              <!-- 后发 -->
+              <path d="M150 86 C 122 86 106 106 106 134 C 106 152 102 168 97 182 C 112 176 130 174 150 174 C 170 174 188 176 203 182 C 198 168 194 152 194 134 C 194 106 178 86 150 86 Z" fill="#BC8863" stroke="#9E6F52" stroke-width="3.4" stroke-linejoin="round"/>
 
-            <!-- 毛衣：奶油底 + 粉彩条纹 -->
-            <path d="M114 194 C 100 200 93 214 95 234 C 96 250 100 262 104 272 Q 140 282 176 272 C 180 262 184 250 185 234 C 187 214 180 200 166 194 Q 140 186 114 194 Z" fill="#FFF9EE"/>
-            <g clip-path="url(#kuiSweater)" fill="none" stroke-linecap="round">
-              <path d="M94 214 Q 120 207 140 214 T 188 214" stroke="#F2A98F" stroke-width="9"/>
-              <path d="M94 234 Q 120 227 140 234 T 188 234" stroke="#BEDCC3" stroke-width="9"/>
-              <path d="M94 254 Q 120 247 140 254 T 188 254" stroke="#D9CAEB" stroke-width="9"/>
-            </g>
-            <path d="M114 194 C 100 200 93 214 95 234 C 96 250 100 262 104 272 Q 140 282 176 272 C 180 262 184 250 185 234 C 187 214 180 200 166 194 Q 140 186 114 194 Z" fill="none" stroke="#8FA9C6" stroke-width="3" stroke-linejoin="round"/>
-            <path d="M124 192 Q 140 204 156 192" fill="none" stroke="#8FA9C6" stroke-width="3" stroke-linecap="round"/>
-            <g fill="none" stroke="#8FA9C6" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="8 6" opacity=".32">
-              <path d="M99 244 C 112 250 128 252 140 252"/>
-              <path d="M150 274 C 160 272 170 270 178 266"/>
-            </g>
+              <!-- 脖子 -->
+              <path d="M143 172 L 143 200 L 157 200 L 157 172 Z" fill="#FCE3CD"/>
+              <path d="M143 180 C 143 190 143 196 143 200 M157 180 C 157 190 157 196 157 200" fill="none" stroke="#D9977E" stroke-width="2.4" stroke-linecap="round"/>
 
-            <!-- 举着花的手 -->
-            <path d="M168 204 C 184 208 194 218 198 230" stroke="#8FA9C6" stroke-width="22" fill="none" stroke-linecap="round"/>
-            <path d="M168 204 C 184 208 194 218 198 230" stroke="#FFF9EE" stroke-width="17" fill="none" stroke-linecap="round"/>
-            <path d="M186 216 L 190 211 M 193 222 L 197 217" stroke="#BEDCC3" stroke-width="4.4" stroke-linecap="round"/>
-            <circle cx="201" cy="235" r="10" fill="#FCE3CD" stroke="#E2A98E" stroke-width="2.6"/>
-
-            <g class="kui-sprig">
-              <path d="M201 232 C 210 212 220 198 238 190" stroke="#A6C3A5" stroke-width="3.6" fill="none" stroke-linecap="round"/>
-              <path d="M212 210 C 204 205 200 197 199 189" stroke="#A6C3A5" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-              <path d="M222 200 C 230 196 236 189 238 181" stroke="#A6C3A5" stroke-width="3" fill="none" stroke-linecap="round"/>
-              <g transform="translate(244 184) scale(.9)">
-                <g fill="#FBD184" stroke="#DFA45B" stroke-width="1.5">
-                  <ellipse cx="0" cy="-14" rx="4.6" ry="7"/>
-                  <ellipse cx="0" cy="-14" rx="4.6" ry="7" transform="rotate(45)"/>
-                  <ellipse cx="0" cy="-14" rx="4.6" ry="7" transform="rotate(90)"/>
-                  <ellipse cx="0" cy="-14" rx="4.6" ry="7" transform="rotate(135)"/>
-                  <ellipse cx="0" cy="-14" rx="4.6" ry="7" transform="rotate(180)"/>
-                  <ellipse cx="0" cy="-14" rx="4.6" ry="7" transform="rotate(225)"/>
-                  <ellipse cx="0" cy="-14" rx="4.6" ry="7" transform="rotate(270)"/>
-                  <ellipse cx="0" cy="-14" rx="4.6" ry="7" transform="rotate(315)"/>
+              <!-- 毛衣：奶油底 + 粉彩条纹 + 蜡笔排线 -->
+              <path d="M150 196 C 136 196 124 200 116 208 C 108 216 106 232 105 250 C 104 266 105 278 108 286 C 126 292 174 292 192 286 C 195 278 196 266 195 250 C 194 232 192 216 184 208 C 176 200 164 196 150 196 Z" fill="#FFFAF0"/>
+              <g clip-path="url(#kuiSweater)" fill="none" stroke-linecap="round">
+                <path d="M106 226 Q 150 219 194 226" stroke="#F2A98F" stroke-width="14"/>
+                <path d="M105 250 Q 150 243 195 250" stroke="#BEDCC3" stroke-width="14"/>
+                <path d="M106 274 Q 150 267 194 274" stroke="#D9CAEB" stroke-width="14"/>
+                <g stroke="#C9A98E" stroke-width="2" opacity=".18">
+                  <path d="M112 214 C 128 220 146 218 160 216"/>
+                  <path d="M110 238 C 128 244 148 242 168 239"/>
+                  <path d="M110 262 C 128 268 150 266 170 263"/>
+                  <path d="M116 283 C 134 287 164 286 182 282"/>
                 </g>
-                <circle r="8" fill="#C08D63" stroke="#A4735A" stroke-width="1.6"/>
-                <circle r="2.2" fill="#A4735A"/>
               </g>
-            </g>
-
-            <!-- 挥手的手 -->
-            <g class="kui-arm">
-              <path d="M112 204 C 96 202 84 192 76 174" stroke="#8FA9C6" stroke-width="22" fill="none" stroke-linecap="round"/>
-              <path d="M112 204 C 96 202 84 192 76 174" stroke="#FFF9EE" stroke-width="17" fill="none" stroke-linecap="round"/>
-              <path d="M92 192 L 87 186 M 84 180 L 79 174" stroke="#F2A98F" stroke-width="4.6" stroke-linecap="round"/>
-              <circle cx="72" cy="168" r="10.4" fill="#FCE3CD" stroke="#E2A98E" stroke-width="2.6"/>
-            </g>
-
-            <!-- 头 -->
-            <g class="kui-head">
-              <path d="M84 136 C 82 90 106 64 140 64 C 174 64 198 90 196 136 C 196 158 188 174 176 180 L 104 180 C 92 174 84 158 84 136 Z" fill="#C08D6C" stroke="#A4735A" stroke-width="3" stroke-linejoin="round"/>
-              <circle cx="140" cy="50" r="24" fill="#C08D6C" stroke="#A4735A" stroke-width="3"/>
-              <path d="M124 44 q14 -9 30 -1" fill="none" stroke="#A4735A" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>
-              <path d="M120 60 q10 9 22 5" fill="none" stroke="#E79A8A" stroke-width="4.4" stroke-linecap="round"/>
-              <ellipse cx="140" cy="130" rx="52" ry="54" fill="#FCE3CD" stroke="#E2A98E" stroke-width="3"/>
-              <path d="M88 128 C 86 92 108 72 140 72 C 172 72 194 92 192 128 C 184 110 168 101 153 109 C 140 116 132 104 118 104 C 103 104 95 112 88 128 Z" fill="#C08D6C" stroke="#A4735A" stroke-width="3" stroke-linejoin="round"/>
-              <path d="M92 122 C 84 142 84 158 88 172" stroke="#A4735A" stroke-width="13.6" fill="none" stroke-linecap="round"/>
-              <path d="M92 122 C 84 142 84 158 88 172" stroke="#C08D6C" stroke-width="11" fill="none" stroke-linecap="round"/>
-              <path d="M188 122 C 196 142 196 158 192 172" stroke="#A4735A" stroke-width="13.6" fill="none" stroke-linecap="round"/>
-              <path d="M188 122 C 196 142 196 158 192 172" stroke="#C08D6C" stroke-width="11" fill="none" stroke-linecap="round"/>
-              <ellipse cx="108" cy="148" rx="10" ry="5.6" fill="#F6A48F" opacity=".5"/>
-              <ellipse cx="172" cy="148" rx="10" ry="5.6" fill="#F6A48F" opacity=".5"/>
-              <g class="kui-look">
-                <ellipse class="kui-eye" cx="120" cy="136" rx="5.4" ry="6.6" fill="#6B5C63"/>
-                <ellipse class="kui-eye" cx="160" cy="136" rx="5.4" ry="6.6" fill="#6B5C63"/>
-                <circle cx="121.8" cy="133.4" r="1.9" fill="#FFFDF8"/>
-                <circle cx="161.8" cy="133.4" r="1.9" fill="#FFFDF8"/>
+              <path d="M150 196 C 136 196 124 200 116 208 C 108 216 106 232 105 250 C 104 266 105 278 108 286 C 126 292 174 292 192 286 C 195 278 196 266 195 250 C 194 232 192 216 184 208 C 176 200 164 196 150 196 Z" fill="none" stroke="#8FA9C6" stroke-width="3.4" stroke-linejoin="round"/>
+              <path d="M137 197 C 143 209 157 209 163 197" fill="none" stroke="#8FA9C6" stroke-width="3.2" stroke-linecap="round"/>
+              <g fill="none" stroke="#8FA9C6" stroke-width="2.4" stroke-linecap="round" opacity=".45">
+                <path d="M112 279 C 128 286 172 286 188 279"/>
+                <path d="M117 277 L 117 284"/><path d="M129 281 L 129 288"/>
+                <path d="M141 283 L 141 290"/><path d="M159 283 L 159 290"/>
+                <path d="M171 281 L 171 288"/><path d="M183 277 L 183 284"/>
               </g>
-              <path d="M133 152 q7 7 14 0" fill="none" stroke="#C08573" stroke-width="2.8" stroke-linecap="round"/>
-              <g transform="translate(188 96)">
-                <g fill="#FBD184" stroke="#DFA45B" stroke-width="1.4">
-                  <ellipse cx="0" cy="-7.6" rx="3.8" ry="5"/>
-                  <ellipse cx="0" cy="-7.6" rx="3.8" ry="5" transform="rotate(72)"/>
-                  <ellipse cx="0" cy="-7.6" rx="3.8" ry="5" transform="rotate(144)"/>
-                  <ellipse cx="0" cy="-7.6" rx="3.8" ry="5" transform="rotate(216)"/>
-                  <ellipse cx="0" cy="-7.6" rx="3.8" ry="5" transform="rotate(288)"/>
+
+              <!-- 举花的手臂 -->
+              <g>
+                <path d="M184 208 C 196 208 205 202 211 192" stroke="#8FA9C6" stroke-width="26" fill="none" stroke-linecap="round"/>
+                <path d="M184 208 C 196 208 205 202 211 192" stroke="#FFFAF0" stroke-width="21" fill="none" stroke-linecap="round"/>
+                <path d="M206 198 L 212 191" stroke="#BEDCC3" stroke-width="5" stroke-linecap="round"/>
+                <path d="M211 193 C 214 189 215 186 216 183" stroke="#FCE3CD" stroke-width="15" fill="none" stroke-linecap="round"/>
+                <ellipse cx="219" cy="180" rx="11" ry="11.5" fill="#FCE3CD" stroke="#D9977E" stroke-width="2.8"/>
+              </g>
+
+              <!-- 手里的向日葵枝 -->
+              <g class="kui-sprig">
+                <path d="M222 174 C 231 159 240 147 250 137" stroke="#A6C3A5" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+                <path d="M233 164 C 225 163 219 156 218 147 C 226 147 232 154 233 164 Z" fill="#BEDCC3" stroke="#A6C3A5" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M241 152 C 248 148 250 141 248 134 C 242 138 239 145 241 152 Z" fill="#CFE2D0" stroke="#A6C3A5" stroke-width="2.2" stroke-linejoin="round"/>
+                <g transform="translate(253 129)">
+                  <g fill="#FBD184" stroke="#DFA45B" stroke-width="1.7">
+                    <ellipse cx="0" cy="-14" rx="4.8" ry="8"/>
+                    <ellipse cx="0" cy="-14" rx="4.8" ry="8" transform="rotate(45)"/>
+                    <ellipse cx="0" cy="-14" rx="4.8" ry="8" transform="rotate(90)"/>
+                    <ellipse cx="0" cy="-14" rx="4.8" ry="8" transform="rotate(135)"/>
+                    <ellipse cx="0" cy="-14" rx="4.8" ry="8" transform="rotate(180)"/>
+                    <ellipse cx="0" cy="-14" rx="4.8" ry="8" transform="rotate(225)"/>
+                    <ellipse cx="0" cy="-14" rx="4.8" ry="8" transform="rotate(270)"/>
+                    <ellipse cx="0" cy="-14" rx="4.8" ry="8" transform="rotate(315)"/>
+                  </g>
+                  <circle r="8" fill="#C08D63" stroke="#9E6F52" stroke-width="1.8"/>
+                  <circle cy="-2.6" r="1.7" fill="#9E6F52"/><circle cx="3.2" cy="1.2" r="1.7" fill="#9E6F52"/>
+                  <circle cx="-3.2" cy="1.8" r="1.6" fill="#9E6F52"/>
                 </g>
-                <circle r="4.2" fill="#E9A96A" stroke="#D3905A" stroke-width="1.2"/>
+              </g>
+
+              <!-- 挥手的手臂 -->
+              <g class="kui-arm">
+                <path d="M116 208 C 104 204 94 194 88 178" stroke="#8FA9C6" stroke-width="26" fill="none" stroke-linecap="round"/>
+                <path d="M116 208 C 104 204 94 194 88 178" stroke="#FFFAF0" stroke-width="21" fill="none" stroke-linecap="round"/>
+                <path d="M94 192 L 89 182" stroke="#F2A98F" stroke-width="4.8" stroke-linecap="round"/>
+                <path d="M88 180 C 85 175 83 170 81 166" stroke="#FCE3CD" stroke-width="15" fill="none" stroke-linecap="round"/>
+                <ellipse cx="79" cy="163" rx="11.5" ry="12" fill="#FCE3CD" stroke="#D9977E" stroke-width="2.8"/>
+                <path d="M90 166 C 95 164 98 167 97 171" fill="none" stroke="#D9977E" stroke-width="2.4" stroke-linecap="round"/>
+              </g>
+
+              <!-- 头 -->
+              <g class="kui-head">
+                <ellipse cx="150" cy="138" rx="48" ry="50" fill="#FCE3CD" stroke="#D9977E" stroke-width="3.4"/>
+                <ellipse cx="121" cy="163" rx="10" ry="5.4" fill="#F6A48F" opacity=".38"/>
+                <ellipse cx="179" cy="163" rx="10" ry="5.4" fill="#F6A48F" opacity=".38"/>
+                <g class="kui-look">
+                  <ellipse class="kui-eye" cx="135" cy="145" rx="5.8" ry="6.8" fill="#6B5C63"/>
+                  <ellipse class="kui-eye" cx="165" cy="145" rx="5.8" ry="6.8" fill="#6B5C63"/>
+                  <circle cx="137.4" cy="142" r="2.1" fill="#FFFDF8"/>
+                  <circle cx="167.4" cy="142" r="2.1" fill="#FFFDF8"/>
+                </g>
+                <g fill="none" stroke="#B08063" stroke-width="2.6" stroke-linecap="round" opacity=".85">
+                  <path d="M128 128 C 134 123 143 124 147 128"/>
+                  <path d="M153 128 C 157 124 166 123 172 128"/>
+                </g>
+                <path d="M148 158 q3 3 6 0" fill="none" stroke="#D89A80" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M143 168 q7 6 14 0" fill="none" stroke="#C08573" stroke-width="3" stroke-linecap="round"/>
+
+                <!-- 刘海 -->
+                <path d="M104 132 C 100 102 121 84 150 84 C 179 84 200 102 196 132 C 192 112 180 102 168 105 C 156 108 151 116 144 114 C 132 111 116 116 104 132 Z" fill="#BC8863" stroke="#9E6F52" stroke-width="3.4" stroke-linejoin="round"/>
+                <g fill="none" stroke="#B07E5E" stroke-width="2.2" stroke-linecap="round" opacity=".7">
+                  <path d="M133 96 C 141 90 154 90 163 94"/>
+                  <path d="M118 112 C 126 104 137 101 148 101"/>
+                  <path d="M172 105 C 180 111 186 120 188 130"/>
+                </g>
+                <!-- 两侧鬓发 -->
+                <path d="M106 132 C 100 152 100 168 105 184 C 111 168 113 150 114 134 Z" fill="#BC8863" stroke="#9E6F52" stroke-width="2.8" stroke-linejoin="round"/>
+                <path d="M194 132 C 200 152 200 168 195 184 C 189 168 187 150 186 134 Z" fill="#BC8863" stroke="#9E6F52" stroke-width="2.8" stroke-linejoin="round"/>
+                <!-- 丸子头 -->
+                <circle cx="114" cy="78" r="19.5" fill="#BC8863" stroke="#9E6F52" stroke-width="3.2"/>
+                <path d="M103 74 C 109 66 122 66 127 74" fill="none" stroke="#9E6F52" stroke-width="2.2" stroke-linecap="round" opacity=".6"/>
+                <!-- 发间的小花 -->
+                <g transform="translate(190 110) scale(.92)">
+                  <g fill="#FBD184" stroke="#DFA45B" stroke-width="1.4">
+                    <ellipse cx="0" cy="-7.6" rx="3.8" ry="5"/>
+                    <ellipse cx="0" cy="-7.6" rx="3.8" ry="5" transform="rotate(72)"/>
+                    <ellipse cx="0" cy="-7.6" rx="3.8" ry="5" transform="rotate(144)"/>
+                    <ellipse cx="0" cy="-7.6" rx="3.8" ry="5" transform="rotate(216)"/>
+                    <ellipse cx="0" cy="-7.6" rx="3.8" ry="5" transform="rotate(288)"/>
+                  </g>
+                  <circle r="4.2" fill="#E9A96A" stroke="#D3905A" stroke-width="1.2"/>
+                </g>
+              </g>
+
+              <!-- 旁边的涂鸦 -->
+              <path d="M44 116 C 45.6 126 48 128.4 58 130 C 48 131.6 45.6 134 44 144 C 42.4 134 40 131.6 30 130 C 40 128.4 42.4 126 44 116 Z" fill="#F9CFA7" stroke="#EDBB8B" stroke-width="1.6"/>
+              <path d="M245 236 C 241 230 233 235 237 241 C 240 245 245 249 245 249 C 245 249 250 245 253 241 C 257 235 249 230 245 236 Z" fill="none" stroke="#E8A894" stroke-width="2"/>
+              <g fill="none" stroke="#93AAC6" stroke-width="2.4" stroke-linecap="round" opacity=".5">
+                <path d="M60 160 L 52 158"/><path d="M62 170 L 53 171"/>
+              </g>
+              <g fill="none" stroke="#A6C3A5" stroke-width="2.4" stroke-linecap="round" opacity=".8">
+                <path d="M108 366 C 109 358 111 354 114 351"/>
+                <path d="M113 367 C 113 359 113 355 112 352"/>
+                <path d="M118 366 C 121 359 125 356 129 354"/>
+                <path d="M192 365 C 191 357 189 353 186 350"/>
+                <path d="M197 366 C 197 358 198 354 199 351"/>
               </g>
             </g>
-
-            <!-- 旁边的小星 -->
-            <path d="M38 104 C 39.5 114 42 116.5 52 118 C 42 119.5 39.5 122 38 132 C 36.5 122 34 119.5 24 118 C 34 116.5 36.5 114 38 104 Z" fill="#F9CFA7" stroke="#EDBB8B" stroke-width="1.6"/>
-            <path d="M252 156 C 252.8 161 254 162.2 259 163 C 254 163.8 252.8 165 252 170 C 251.2 165 250 163.8 245 163 C 250 162.2 251.2 161 252 156 Z" fill="#D9CAEB" stroke="#BCAAD4" stroke-width="1.4"/>
           </g>
         </svg>
       </div>

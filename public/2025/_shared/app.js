@@ -420,20 +420,20 @@
     if (!petals) return;
 
     var rings = [
-      { n: 38, len: 152, w: 25.5, rot: 0, fill: 'url(#sfPetalA)', delay: 0, step: .018 },
-      { n: 28, len: 116, w: 21, rot: 4.7, fill: 'url(#sfPetalB)', delay: .13, step: .02 },
-      { n: 19, len: 84, w: 17, rot: 9.4, fill: 'url(#sfPetalC)', delay: .26, step: .024 }
+      { n: 18, len: 152, w: 23, rot: 0, fill: 'url(#sfPetalA)', delay: 0, step: .03 },
+      { n: 13, len: 118, w: 20, rot: 8.6, fill: 'url(#sfPetalB)', delay: .13, step: .034 },
+      { n: 9, len: 86, w: 17, rot: 20.4, fill: 'url(#sfPetalC)', delay: .26, step: .04 }
     ];
 
     var back = svg.querySelector('.sf-back');
     if (back) {
-      for (var b = 0; b < 26; b++) {
+      for (var b = 0; b < 14; b++) {
         var jb = jitter(b, 11);
         var gb = document.createElementNS(NS, 'g');
         gb.setAttribute('transform', 'translate(' + cx + ' ' + cy + ') rotate(' +
-          (7 + 360 / 26 * b + (jb - .5) * 3).toFixed(2) + ')');
+          (12 + 360 / 14 * b + (jb - .5) * 7).toFixed(2) + ')');
         var pb = document.createElementNS(NS, 'path');
-        pb.setAttribute('d', petalPath(162 * (.95 + jb * .1), 24));
+        pb.setAttribute('d', petalPath(164 * (.94 + jb * .12), 27));
         pb.setAttribute('fill', 'url(#sfPetalBack)');
         gb.appendChild(pb);
         back.appendChild(gb);
@@ -444,17 +444,17 @@
     rings.forEach(function (ring, ri) {
       for (var i = 0; i < ring.n; i++) {
         var j = jitter(i, ri + 1);
-        var len = ring.len * (.94 + j * .12);
-        var wide = ring.w * (.9 + jitter(i, ri + 7) * .2);
-        var rot = ring.rot + (360 / ring.n) * i + (j - .5) * 2.6;
+        var len = ring.len * (.9 + j * .18);
+        var wide = ring.w * (.88 + jitter(i, ri + 7) * .24);
+        var rot = ring.rot + (360 / ring.n) * i + (j - .5) * 4.2;
 
         var g = document.createElementNS(NS, 'g');
         g.setAttribute('transform', 'translate(' + cx + ' ' + cy + ') rotate(' + rot.toFixed(2) + ')');
         var p = document.createElementNS(NS, 'path');
         p.setAttribute('d', petalPath(len, wide));
         p.setAttribute('fill', ring.fill);
-        p.setAttribute('stroke', 'rgba(198,138,88,.34)');
-        p.setAttribute('stroke-width', '1.1');
+        p.setAttribute('stroke', 'rgba(198,138,88,.42)');
+        p.setAttribute('stroke-width', '1.7');
         p.setAttribute('class', 'sf-petal');
         p.style.transformBox = 'fill-box';
         p.style.transformOrigin = '50% 100%';
@@ -524,6 +524,33 @@
     } else {
       requestAnimationFrame(function () { setTimeout(bloom, 240); });
     }
+  }
+
+  /* ---------- 朋友：给剪影画上脸 ---------- */
+  function paintFriendFaces() {
+    document.querySelectorAll('.friend').forEach(function (g) {
+      if (g.getAttribute('data-face')) return;
+      g.setAttribute('data-face', '1');
+      var NSVG = 'http://www.w3.org/2000/svg';
+      var eyes = document.createElementNS(NSVG, 'g');
+      eyes.setAttribute('fill', '#6B5C63');
+      eyes.setAttribute('stroke', 'none');
+      [-4.4, 4.4].forEach(function (dx) {
+        var c = document.createElementNS(NSVG, 'circle');
+        c.setAttribute('cx', dx);
+        c.setAttribute('cy', -22);
+        c.setAttribute('r', 1.5);
+        eyes.appendChild(c);
+      });
+      var smile = document.createElementNS(NSVG, 'path');
+      smile.setAttribute('d', 'M-3.6 -17.4 q3.6 3.2 7.2 0');
+      smile.setAttribute('fill', 'none');
+      smile.setAttribute('stroke', '#6B5C63');
+      smile.setAttribute('stroke-width', '1.4');
+      smile.setAttribute('stroke-linecap', 'round');
+      g.appendChild(eyes);
+      g.appendChild(smile);
+    });
   }
 
   /* ---------- 能量汇聚 ---------- */
@@ -635,6 +662,7 @@
     bindSun();
     bindEnergy();
     bindCrown();
+    paintFriendFaces();
     document.querySelectorAll('[data-sunflower]').forEach(buildSunflower);
 
     document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
