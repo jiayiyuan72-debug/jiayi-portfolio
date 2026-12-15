@@ -1,1 +1,9 @@
-window.XK_PHOTOS={travel:["t01.jpg", "t02.jpg", "t03.jpg", "t04.jpg", "t05.jpg", "t06.jpg", "t07.jpg", "t08.jpg", "t09.jpg", "t10.jpg", "t11.jpg", "t12.jpg", "t13.jpg", "t14.jpg", "t15.jpg", "t16.jpg", "t17.jpg", "t18.jpg", "t19.jpg", "t20.jpg", "t21.jpg", "t22.jpg", "t23.jpg", "t24.jpg", "t25.jpg", "t26.jpg", "t27.jpg", "t28.jpg", "t29.jpg", "t30.jpg", "t31.jpg", "t32.jpg", "t33.jpg", "t34.jpg", "t35.jpg", "t36.jpg", "t37.jpg", "t38.jpg", "t39.jpg", "t40.jpg", "t41.jpg", "t42.jpg", "t43.jpg", "t44.jpg", "t45.jpg", "t46.jpg", "t47.jpg", "t48.jpg", "t49.jpg", "t50.jpg", "t51.jpg", "t52.jpg", "t53.jpg", "t54.jpg", "t55.jpg", "t56.jpg", "t57.jpg", "t58.jpg", "t59.jpg", "t60.jpg", "t61.jpg", "t62.jpg", "t63.jpg", "t64.jpg", "t65.jpg", "t66.jpg", "t67.jpg", "t68.jpg", "t69.jpg", "t70.jpg", "t71.jpg", "t72.jpg", "t73.jpg", "t74.jpg", "t75.jpg", "t76.jpg", "t77.jpg", "t78.jpg", "t79.jpg", "t80.jpg", "t81.jpg", "t82.jpg", "t83.jpg", "t84.jpg", "t85.jpg", "t86.jpg", "t87.jpg", "t88.jpg"],friends:["f01.jpg", "f02.jpg", "f03.jpg", "f04.jpg", "f05.jpg", "f06.jpg", "f07.jpg", "f08.jpg", "f09.jpg", "f10.jpg", "f11.jpg", "f12.jpg", "f13.jpg", "f14.jpg", "f15.jpg", "f16.jpg", "f17.jpg", "f18.jpg", "f19.jpg", "f20.jpg", "f21.jpg", "f22.jpg", "f23.jpg", "f24.jpg", "f25.jpg", "f26.jpg", "f27.jpg"]};
+window.XK_PLACES=[
+  {key:"australia",name:"澳洲",en:"AUSTRALIA",note:"从彩虹的起点，走到尽头",count:41},
+  {key:"penang",name:"槟城",en:"PENANG",note:"在复古的色调里穿梭街巷",count:24},
+  {key:"guangxi",name:"广西",en:"GUANGXI",note:"千里画廊，美得很客观",count:11},
+  {key:"nanjing",name:"南京",en:"NANJING",note:"雨水和枫叶一起落在透明伞上",count:9},
+  {key:"lianyungang",name:"连云港",en:"LIANYUNGANG",note:"一场淡紫色的日出",count:7},
+  {key:"suzhou",name:"苏州",en:"SUZHOU",note:"小桥流水上唱「爱只是爱」",count:4}
+];
+window.XK_PHOTOS={friends:["f01.jpg", "f02.jpg", "f03.jpg", "f04.jpg", "f05.jpg", "f06.jpg", "f07.jpg", "f08.jpg", "f09.jpg", "f10.jpg", "f11.jpg", "f12.jpg", "f13.jpg", "f14.jpg", "f15.jpg", "f16.jpg", "f17.jpg", "f18.jpg", "f19.jpg", "f20.jpg", "f21.jpg", "f22.jpg", "f23.jpg", "f24.jpg", "f25.jpg", "f26.jpg", "f27.jpg"]};

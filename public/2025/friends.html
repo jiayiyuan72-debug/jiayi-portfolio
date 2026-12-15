@@ -3,28 +3,66 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>03 力量源泉 · 小葵 2025</title>
+<title>力量源泉 · 保存在朋友那里的一部分自己 · 小葵 2025</title>
 <meta name="description" content="保存在朋友那里的一部分自己：满分朋友，和那些互相输送能量的时刻。">
-<meta name="theme-color" content="#c95a3e">
+<meta name="theme-color" content="#C2714E">
 <script>document.documentElement.classList.add("js");</script>
+<link rel="preload" as="font" type="font/woff2" href="/2025/_shared/wenkai.woff2" crossorigin>
 <link rel="stylesheet" href="/2025/_shared/base.css">
+<link rel="stylesheet" href="/2025/_shared/handdrawn.css">
 <style>
-  .energy{position:relative;margin:clamp(18px,3.2vw,34px) auto clamp(26px,4vw,44px);width:min(800px,100%);aspect-ratio:860/462}
-  .energy svg{width:100%;height:100%;overflow:visible}
-  .particle{transform-box:view-box;transform-origin:center;animation:flow var(--dur,4s) ease-in infinite;animation-delay:var(--delay,0s);filter:drop-shadow(0 0 7px rgba(255,205,140,.85))}
-  @keyframes flow{
-    0%{transform:translate(var(--x),var(--y)) scale(.3);opacity:0}
-    18%{opacity:.95}72%{opacity:.9}
-    100%{transform:translate(0,0) scale(.15);opacity:0}
+  .band{
+    position:relative;background:#FCEED6;overflow:hidden;isolation:isolate;
+    padding:clamp(22px,4vw,52px) 0 clamp(16px,2.6vw,26px);
+    border-top:2.5px solid var(--line);border-bottom:2.5px solid var(--line);
   }
-  .halo{transform-box:view-box;transform-origin:center;animation:halo 3.6s ease-out infinite}
-  @keyframes halo{0%{transform:scale(.55);opacity:.55}100%{transform:scale(1.5);opacity:0}}
-  .stream{fill:none;stroke:rgba(226,150,64,.5);stroke-width:1.5;stroke-dasharray:8 18;stroke-linecap:round;animation:stream 3.4s linear infinite}
-  @keyframes stream{to{stroke-dashoffset:-52}}
-  .crown-path{fill:none;stroke:#f2c063;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:280;stroke-dashoffset:280;transition:stroke-dashoffset 1.6s ease .3s}
-  .crown.in .crown-path{stroke-dashoffset:0}
-  .crown-glow{opacity:0;transition:opacity 1.6s ease 1.2s}
-  .crown.in .crown-glow{opacity:1}
+  .band::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(46% 58% at 50% 64%,rgba(245,185,63,.34),rgba(245,185,63,0) 70%),
+      radial-gradient(66% 46% at 50% 0%,rgba(239,111,78,.1),rgba(239,111,78,0) 72%);
+  }
+  .energy{position:relative;width:min(1020px,100%);margin:0 auto;aspect-ratio:820/372}
+  .energy svg{width:100%;height:100%;overflow:visible}
+  .band-cap{
+    position:relative;text-align:center;margin:clamp(4px,1.4vw,12px) 0 clamp(10px,2vw,18px);
+    font-family:var(--kai);font-size:10.5px;letter-spacing:.24em;color:rgba(59,44,34,.55);
+    text-transform:uppercase;
+  }
+  .friend{transform-box:fill-box;transform-origin:50% 100%;animation:friendPulse 6.4s ease-in-out infinite alternate}
+  @keyframes friendPulse{
+    from{opacity:.72;transform:translateY(2px) scale(.985)}
+    to{opacity:1;transform:translateY(-2px) scale(1.015)}
+  }
+  .core{
+    transform-box:fill-box;transform-origin:50% 100%;
+    animation:coreBreath 7.5s ease-in-out infinite alternate;
+  }
+  @keyframes coreBreath{from{transform:scale(.995)}to{transform:scale(1.008)}}
+  .halo{transform-box:view-box;transform-origin:450px 300px;animation:haloOut 5.6s ease-out infinite;opacity:0}
+  @keyframes haloOut{
+    0%{transform:scale(.62);opacity:.42}
+    70%{opacity:.1}
+    100%{transform:scale(1.28);opacity:0}
+  }
+  .crown-path{
+    fill:none;stroke:#E09C18;stroke-width:3.8;stroke-linejoin:round;stroke-linecap:round;
+    stroke-dasharray:300;stroke-dashoffset:300;
+    transition:stroke-dashoffset 1.9s var(--ease) .25s;
+  }
+  .crown.is-on .crown-path{stroke-dashoffset:0}
+  .crown-soft{opacity:0;transition:opacity 1.6s ease .9s}
+  .crown.is-on .crown-soft{opacity:1}
+  .crown-burst{transform-box:view-box;transform-origin:450px 184px;opacity:0}
+  .crown.is-on .crown-burst{animation:burst 2.4s var(--ease-out) .5s 1 both}
+  @keyframes burst{
+    0%{transform:scale(.4);opacity:.75}
+    100%{transform:scale(2.6);opacity:0}
+  }
+  @media (max-width:640px){
+    .band{padding-top:14px}
+    .energy{aspect-ratio:900/600}
+  }
 </style>
 </head>
 <body data-theme="dusk" data-page="friends">
@@ -37,139 +75,205 @@
 <div class="stars" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 
-<nav class="nav">
-  <a class="brand" href="/2025/">小葵 · 2025</a>
-  <ul class="nav-links">
-    <li><a href="/2025/main">01 主旋律</a></li>
-    <li><a href="/2025/travel">02 旅行</a></li>
-    <li><a href="/2025/friends" class="is-active">03 力量源泉</a></li>
-    <li><a href="/2025/wall">04 留言墙</a></li>
-  </ul>
-</nav>
+<div class="sheet">
 
-<main class="wrap page">
-  <div class="page-head">
-    <p class="eyebrow">03 · 力量源泉</p>
-    <h1 class="page-title">保存在朋友那里的一部分自己</h1>
-    <p class="page-sub">满分朋友 · 真实、真诚、知行合一</p>
-  </div>
+  <nav class="sheet-nav">
+    <a class="brand" href="/2025/">袁小葵 / 2025</a>
+    <ul class="nav-links">
+      <li><a href="/2025/main"><span class="k">A</span>主旋律</a></li>
+      <li><a href="/2025/travel"><span class="k">B</span>旅行</a></li>
+      <li><a href="/2025/friends" class="is-active"><span class="k">C</span>力量源泉</a></li>
+      <li><a href="/2025/wall"><span class="k">D</span>留言墙</a></li>
+    </ul>
+  </nav>
 
-  <section class="panel" style="margin-top:clamp(24px,4vw,40px)">
-    <div class="energy">
-      <svg viewBox="0 26 860 462" aria-labelledby="energyTitle" role="img">
-        <title id="energyTitle">许多朋友的能量汇聚到中心的女孩身上，为她戴上皇冠</title>
-        <defs>
-          <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="rgba(255,206,128,.55)"/><stop offset="60%" stop-color="rgba(255,176,96,.14)"/><stop offset="100%" stop-color="rgba(255,176,96,0)"/>
-          </radialGradient>
-          <linearGradient id="girlFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#8a4b1f"/><stop offset="100%" stop-color="#4a2a12"/>
-          </linearGradient>
-        </defs>
+  <main class="section">
 
-        <circle cx="430" cy="330" r="250" fill="url(#coreGlow)"/>
-        <circle class="halo" cx="430" cy="330" r="120" fill="none" stroke="rgba(242,168,60,.35)" stroke-width="1.4" style="transform-origin:430px 330px"/>
-        <circle class="halo" cx="430" cy="330" r="120" fill="none" stroke="rgba(242,168,60,.25)" stroke-width="1.4" style="transform-origin:430px 330px;animation-delay:1.2s"/>
-        <circle class="halo" cx="430" cy="330" r="120" fill="none" stroke="rgba(242,168,60,.16)" stroke-width="1.4" style="transform-origin:430px 330px;animation-delay:2.4s"/>
-
-        <g id="particles"></g>
-
-        <g stroke-linecap="round" fill="none">
-          <path class="stream" d="M110 452 C 210 410 300 380 352 358"/>
-          <path class="stream" d="M138 118 C 226 178 316 246 370 296" style="animation-delay:.6s"/>
-          <path class="stream" d="M742 126 C 662 186 592 250 492 296" style="animation-delay:1.2s"/>
-          <path class="stream" d="M772 446 C 678 408 610 380 510 358" style="animation-delay:.3s"/>
-          <path class="stream" d="M430 46 C 440 122 436 196 432 248" style="animation-delay:1.8s"/>
-          <path class="stream" d="M52 300 C 152 300 278 312 370 324" style="animation-delay:.9s"/>
-          <path class="stream" d="M808 300 C 708 300 590 312 492 324" style="animation-delay:1.5s"/>
-        </g>
-
-        <ellipse cx="430" cy="456" rx="94" ry="13" fill="rgba(96,54,20,.12)"/>
-
-        <g>
-          <circle cx="430" cy="286" r="34" fill="url(#girlFill)"/>
-          <path d="M400 262 q4 -34 32 -32 q28 2 28 30 q-6 -12 -18 -11 q-14 1 -16 13 q-10 -2 -12 6 q-8 2 -14 -6 Z" fill="#3a1f0c"/>
-          <path d="M430 322 q26 0 34 26 l10 84 q2 14 -12 16 l-64 0 q-14 -2 -12 -16 l10 -84 q8 -26 34 -26 Z" fill="url(#girlFill)"/>
-          <path d="M396 336 q-16 30 -18 62 q-1 10 8 10" stroke="#8a4b1f" stroke-width="11" fill="none" stroke-linecap="round"/>
-          <path d="M464 336 q16 30 18 62 q1 10 -8 10" stroke="#8a4b1f" stroke-width="11" fill="none" stroke-linecap="round"/>
-        </g>
-
-        <g class="crown" id="crown">
-          <ellipse class="crown-glow" cx="430" cy="240" rx="86" ry="52" fill="rgba(255,206,128,.28)"/>
-          <path class="crown-path" d="M392 246 L402 210 L416 234 L430 200 L444 234 L458 210 L468 246 Z"/>
-          <circle class="crown-glow" cx="430" cy="200" r="4.5" fill="#ffd98a"/>
-          <circle class="crown-glow" cx="402" cy="210" r="3" fill="#ffd98a"/>
-          <circle class="crown-glow" cx="458" cy="210" r="3" fill="#ffd98a"/>
-        </g>
-      </svg>
+    <div class="sec-head">
+      <p class="sec-key">C — 力量源泉</p>
+      <div>
+        <h1 class="sec-title">保存在朋友那里的<br>一部分自己</h1>
+        <p class="sec-lede">满分朋友 · 真实、真诚、知行合一。</p>
+      </div>
     </div>
 
-    <div class="prose">
-      <p class="reveal">《后会有期》播出之后，我和大家认真聊起一个话题——满分朋友是什么，我的回答是这样的（不完整版）：可以和我一起浪费时间，也可以和我一起走向远方；可以和我一起思考，哪怕是「没有意义的事情」；真实、真诚、知行合一。听起来有些苛刻，所以走着走着，和许多人走散了，和很多人又遇见了。</p>
-      <p class="reveal d1">所以我格外珍惜我爱的、也爱着我的满分朋友，因为我总能在朋友眼中看到更好的自己。我偶尔觉得我是这样懒惰、这样刻薄，但和他们相处时，我就变得这样聪明，这样优秀，连做一只小猪也可爱。我绝不是一个讨喜的人，但看见他们笑着看向我的那一刻，我也开始喜欢我自己。</p>
-      <p class="reveal d2">如果说这一年我坚定了什么，那一定是知道，不论我们隔了多少时间和距离，心中仍然有彼此，仍然会一同向世界表达善意，仍然会在重逢时回到那个年纪的自己。</p>
+    <div class="hairline"></div>
+
+    <div class="band bleed">
+      <div class="energy">
+        <svg viewBox="40 58 820 372" data-energy data-cx="450" data-cy="300" role="img" aria-labelledby="energyTitle">
+          <title id="energyTitle">许多朋友把光递向中心的女孩，为她戴上一顶皇冠</title>
+          <defs>
+            <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="rgba(255,206,128,.5)"/>
+              <stop offset="46%" stop-color="rgba(255,176,96,.14)"/>
+              <stop offset="100%" stop-color="rgba(255,176,96,0)"/>
+            </radialGradient>
+            <radialGradient id="crownGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="rgba(255,206,128,.32)"/>
+              <stop offset="46%" stop-color="rgba(255,190,110,.1)"/>
+              <stop offset="100%" stop-color="rgba(255,190,110,0)"/>
+            </radialGradient>
+            <radialGradient id="friendGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="rgba(255,252,240,.62)"/>
+              <stop offset="65%" stop-color="rgba(255,252,240,.24)"/>
+              <stop offset="100%" stop-color="rgba(255,252,240,0)"/>
+            </radialGradient>
+            <linearGradient id="girlSkin" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFCE8C"/><stop offset="52%" stop-color="#E3A35D"/>
+              <stop offset="100%" stop-color="#B06E33"/>
+            </linearGradient>
+            <linearGradient id="dressFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#D08B46"/><stop offset="52%" stop-color="#9A5C28"/>
+              <stop offset="100%" stop-color="#5C3117"/>
+            </linearGradient>
+            <linearGradient id="hairFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#8A4F22"/><stop offset="100%" stop-color="#4A2711"/>
+            </linearGradient>
+            <filter id="sfSpark" x="-200%" y="-200%" width="500%" height="500%">
+              <feGaussianBlur stdDeviation="2.4" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <circle cx="450" cy="318" r="290" fill="url(#coreGlow)"/>
+
+          <g fill="none" stroke="rgba(59,44,34,.16)" stroke-width="1.4" stroke-dasharray="5 7">
+            <circle class="halo" cx="450" cy="300" r="112"/>
+            <circle class="halo" cx="450" cy="300" r="112" style="animation-delay:1.9s"/>
+            <circle class="halo" cx="450" cy="300" r="112" style="animation-delay:3.8s"/>
+          </g>
+
+          <!-- 朋友：背光里的剪影 -->
+          <g>
+            <g transform="translate(238 265)"><circle r="52" fill="url(#friendGlow)"/></g>
+            <g transform="translate(294 205)"><circle r="48" fill="url(#friendGlow)"/></g>
+            <g transform="translate(393 170)"><circle r="46" fill="url(#friendGlow)"/></g>
+            <g transform="translate(507 170)"><circle r="46" fill="url(#friendGlow)"/></g>
+            <g transform="translate(606 205)"><circle r="48" fill="url(#friendGlow)"/></g>
+            <g transform="translate(662 265)"><circle r="52" fill="url(#friendGlow)"/></g>
+            <g transform="translate(662 335)"><circle r="50" fill="url(#friendGlow)"/></g>
+          </g>
+          <g stroke="#3B2C22" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+            <g transform="translate(238 265) rotate(5) scale(1.24)"><g class="friend" fill="#9DC3D8">
+              <circle cx="0" cy="-21" r="13"/><path d="M-5 -10 L5 -10 L5 2 L-5 2 Z"/><path d="M-25 26 C -25 11 -15 4 -7 3 L7 3 C 15 4 25 11 25 26 Z"/>
+            </g></g>
+            <g transform="translate(294 205) rotate(3.4) scale(1.16)"><g class="friend" fill="#B7D2A0" style="animation-delay:-1.1s">
+              <circle cx="0" cy="-20" r="12.4"/><path d="M-4.6 -9 L4.6 -9 L4.6 2 L-4.6 2 Z"/><path d="M-24 25 C -24 11 -14 4 -6.6 3 L6.6 3 C 14 4 24 11 24 25 Z"/>
+            </g></g>
+            <g transform="translate(393 170) rotate(1.6) scale(1.08)"><g class="friend" fill="#F2C58C" style="animation-delay:-2.3s">
+              <circle cx="0" cy="-19" r="11.8"/><path d="M-4.4 -9 L4.4 -9 L4.4 2 L-4.4 2 Z"/><path d="M-23 24 C -23 11 -13 4 -6.3 3 L6.3 3 C 13 4 23 11 23 24 Z"/>
+            </g></g>
+            <g transform="translate(507 170) rotate(-1.6) scale(1.08)"><g class="friend" fill="#E7A9A0" style="animation-delay:-3.4s">
+              <circle cx="0" cy="-19" r="11.8"/><path d="M-4.4 -9 L4.4 -9 L4.4 2 L-4.4 2 Z"/><path d="M-23 24 C -23 11 -13 4 -6.3 3 L6.3 3 C 13 4 23 11 23 24 Z"/>
+            </g></g>
+            <g transform="translate(606 205) rotate(-3.4) scale(1.16)"><g class="friend" fill="#C6B3DD" style="animation-delay:-4.2s">
+              <circle cx="0" cy="-20" r="12.4"/><path d="M-4.6 -9 L4.6 -9 L4.6 2 L-4.6 2 Z"/><path d="M-24 25 C -24 11 -14 4 -6.6 3 L6.6 3 C 14 4 24 11 24 25 Z"/>
+            </g></g>
+            <g transform="translate(662 265) rotate(-5) scale(1.24)"><g class="friend" fill="#9DC3D8" style="animation-delay:-.6s">
+              <circle cx="0" cy="-21" r="13"/><path d="M-5 -10 L5 -10 L5 2 L-5 2 Z"/><path d="M-25 26 C -25 11 -15 4 -7 3 L7 3 C 15 4 25 11 25 26 Z"/>
+            </g></g>
+            <g transform="translate(662 335) rotate(-7) scale(1.14)"><g class="friend" fill="#B7D2A0" style="animation-delay:-2.8s">
+              <circle cx="0" cy="-20" r="12.6"/><path d="M-4.8 -9 L4.8 -9 L4.8 2 L-4.8 2 Z"/><path d="M-24.5 25 C -24.5 11 -14.5 4 -6.8 3 L6.8 3 C 14.5 4 24.5 11 24.5 25 Z"/>
+            </g></g>
+          </g>
+
+          <!-- 光点从朋友流向中心 -->
+          <g class="flow-layer" filter="url(#sfSpark)"></g>
+
+          <!-- 中心：她 -->
+          <g class="core">
+            <ellipse cx="450" cy="400" rx="86" ry="10" fill="rgba(59,44,34,.16)"/>
+            <path d="M450 180 C 423 180 410 198 413 223 C 415 246 410 270 402 294 C 419 288 430 285 437 285 L 463 285 C 470 285 481 288 498 294 C 490 270 485 246 487 223 C 490 198 477 180 450 180 Z" fill="#7C4A32" stroke="#3B2C22" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M484 214 C 505 228 514 254 508 280 C 501 264 491 250 476 241 Z" fill="#7C4A32" stroke="#3B2C22" stroke-width="2.2" stroke-linejoin="round"/>
+            <circle cx="450" cy="175" r="9.6" fill="#EF6F4E" stroke="#3B2C22" stroke-width="2.2"/>
+            <path d="M432 250 Q410 240 396 212" stroke="#3B2C22" stroke-width="17" fill="none" stroke-linecap="round"/>
+            <path d="M468 250 Q490 240 504 212" stroke="#3B2C22" stroke-width="17" fill="none" stroke-linecap="round"/>
+            <path d="M432 250 Q410 240 396 212" stroke="#F0B58F" stroke-width="12.4" fill="none" stroke-linecap="round"/>
+            <path d="M468 250 Q490 240 504 212" stroke="#F0B58F" stroke-width="12.4" fill="none" stroke-linecap="round"/>
+            <circle cx="394" cy="209" r="6.4" fill="#FBE2C9" stroke="#3B2C22" stroke-width="2.2"/>
+            <circle cx="506" cy="209" r="6.4" fill="#FBE2C9" stroke="#3B2C22" stroke-width="2.2"/>
+            <path d="M450 236 C 466 236 474 246 476 262 L 472 290 L 504 388 C 486 398 414 398 396 388 L 428 290 L 424 262 C 426 246 434 236 450 236 Z" fill="#EF8A5B" stroke="#3B2C22" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M424 262 L476 262" stroke="rgba(59,44,34,.28)" stroke-width="1.6" fill="none"/>
+            <path d="M450 222 L450 240" stroke="#3B2C22" stroke-width="12" stroke-linecap="round"/>
+            <path d="M450 222 L450 240" stroke="#F0B58F" stroke-width="8.4" stroke-linecap="round"/>
+            <circle cx="450" cy="204" r="19" fill="#FBE2C9" stroke="#3B2C22" stroke-width="2.6"/>
+            <g fill="none" stroke="#3B2C22" stroke-width="2" stroke-linecap="round">
+              <path d="M439 201 q4.4 -4.2 8.8 0"/>
+              <path d="M452.5 201 q4.4 -4.2 8.8 0"/>
+              <path d="M445.5 209.5 q4.5 4.4 9 0"/>
+            </g>
+            <ellipse cx="436" cy="207" rx="3.2" ry="2" fill="#F6A48F" opacity=".6"/>
+            <ellipse cx="464" cy="207" rx="3.2" ry="2" fill="#F6A48F" opacity=".6"/>
+            <!-- 彩铅高光 -->
+            <g fill="none" stroke="rgba(255,255,255,.5)" stroke-linecap="round">
+              <path d="M414 218 C 412 198 428 184 446 183" stroke-width="1.7"/>
+              <path d="M428 292 L 398 384" stroke-width="1.5"/>
+            </g>
+          </g>
+
+          <!-- 皇冠 -->
+          <g class="crown" data-crown transform="translate(450 184) scale(1.12) translate(-450 -184)">
+            <circle class="crown-soft" cx="450" cy="166" r="92" fill="url(#crownGlow)"/>
+            <circle class="crown-burst" cx="450" cy="184" r="52" fill="none" stroke="rgba(224,156,24,.55)" stroke-width="2"/>
+            <path class="crown-path" d="M427 186 L435 154 L446 176 L450 146 L454 176 L465 154 L473 186 Z"/>
+            <g class="crown-soft" fill="#F5C244" stroke="#3B2C22" stroke-width="1.2">
+              <circle cx="450" cy="146" r="3.2"/>
+              <circle cx="435" cy="154" r="2.4"/>
+              <circle cx="465" cy="154" r="2.4"/>
+            </g>
+          </g>
+
+          <g fill="none">
+            <circle data-src cx="209" cy="261" r="0"/>
+            <circle data-src cx="273" cy="194" r="0"/>
+            <circle data-src cx="385" cy="155" r="0"/>
+            <circle data-src cx="515" cy="155" r="0"/>
+            <circle data-src cx="627" cy="194" r="0"/>
+            <circle data-src cx="691" cy="261" r="0"/>
+            <circle data-src cx="691" cy="339" r="0"/>
+          </g>
+        </svg>
+      </div>
+      <p class="band-cap">每一个方向的光，最后都落在她身上</p>
+    </div>
+
+    <div class="hairline"></div>
+
+    <div class="with-margin">
+      <div class="prose">
+        <p>《后会有期》播出之后，我和大家认真聊起一个话题——满分朋友是什么，我的回答是这样的（不完整版）：可以和我一起浪费时间，也可以和我一起走向远方；可以和我一起思考，哪怕是「没有意义的事情」；真实、真诚、知行合一。听起来有些苛刻，所以走着走着，和许多人走散了，和很多人又遇见了。</p>
+        <p>所以我格外珍惜我爱的、也爱着我的满分朋友，因为我总能在朋友眼中看到更好的自己。我偶尔觉得我是这样懒惰、这样刻薄，但和他们相处时，我就变得这样聪明，这样优秀，连做一只小猪也可爱。我绝不是一个讨喜的人，但看见他们笑着看向我的那一刻，我也开始喜欢我自己。</p>
+        <p>如果说这一年我坚定了什么，那一定是知道，不论我们隔了多少时间和距离，心中仍然有彼此，仍然会一同向世界表达善意，仍然会在重逢时回到那个年纪的自己。</p>
+      </div>
     </div>
 
     <button class="sun-send" data-sun="friends" type="button"><span class="ico">🌻</span><span class="txt">送一朵向日葵</span></button>
-  </section>
 
-  <section class="panel" style="margin-top:clamp(20px,3.4vw,34px)">
-    <p class="eyebrow" style="margin-bottom:6px">照片墙</p>
-    <h2 style="margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(20px,3vw,28px);letter-spacing:.1em">和他们在一起</h2>
-        <p style="margin:10px 0 0;font-size:11.5px;letter-spacing:.1em;color:#a8836a">悬停可暂停 · 点开能放大</p>
-    <div class="pwall" data-wall="friends" data-shuffle="off" style="margin-top:16px"></div>
-  </section>
+    <div class="hairline"></div>
 
-  <a class="next-stop reveal" href="/2025/wall">
-    <span>
-      <span class="k">下一站 · 04</span>
-      <span class="t" style="display:block">留言墙 · 写给我，或者写给 2026</span>
-    </span>
-    <span style="font-size:18px">→</span>
-  </a>
-</main>
+    <div class="wall-head">
+      <h2>和他们在一起</h2>
+      <span class="hint">点开可放大</span>
+    </div>
 
-<footer class="foot">XIAOKUI.ICU / 2025 · <a href="/2025/">回到封面</a></footer>
-<button class="theme-btn" data-theme-toggle type="button" aria-label="切换天色">☀</button>
+    <div class="pwall bleed" data-wall="friends" data-shuffle="off"></div>
+
+    <a class="next" href="/2025/wall">
+      <span class="k">NEXT / D</span>
+      <span class="t">写给我，或者写给 2026</span>
+      <span class="bar" aria-hidden="true"></span>
+    </a>
+
+    <footer class="page-foot">
+      <span>C / 力量源泉</span>
+      <a href="/2025/">回到封面</a>
+    </footer>
+  </main>
+</div>
+
+<button class="theme-btn" data-theme-toggle type="button" aria-label="切换天色">◐ 晚霞</button>
 <script src="/2025/photos/manifest.js"></script>
 <script src="/2025/_shared/app.js"></script>
-<script>
-(function () {
-  var particles = document.getElementById('particles');
-  if (particles) {
-    var CX = 430, CY = 330;
-    for (var k = 0; k < 26; k++) {
-      var ang = (Math.PI * 2 / 26) * k + Math.random() * 0.2;
-      var dist = 210 + Math.random() * 110;
-      var px = Math.cos(ang) * dist, py = Math.sin(ang) * dist * 0.82;
-      var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-      c.setAttribute('class', 'particle');
-      c.setAttribute('cx', CX);
-      c.setAttribute('cy', CY);
-      c.setAttribute('r', (2.6 + Math.random() * 4.2).toFixed(1));
-      c.setAttribute('fill', k % 3 === 0 ? '#ffe0a3' : (k % 3 === 1 ? '#f2a83c' : '#ffcf85'));
-      c.style.setProperty('--x', px.toFixed(1) + 'px');
-      c.style.setProperty('--y', py.toFixed(1) + 'px');
-      c.style.setProperty('--dur', (3.4 + Math.random() * 2.6).toFixed(2) + 's');
-      c.style.setProperty('--delay', (Math.random() * 4).toFixed(2) + 's');
-      particles.appendChild(c);
-    }
-  }
-
-  var crown = document.getElementById('crown');
-  if (crown) {
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) { crown.classList.add('in'); io.unobserve(crown); }
-        });
-      }, { threshold: 0.4 });
-      io.observe(crown);
-    } else {
-      crown.classList.add('in');
-    }
-  }
-})();
-</script>
 </body>
 </html>

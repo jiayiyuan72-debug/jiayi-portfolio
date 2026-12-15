@@ -3,23 +3,73 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>04 留言墙 · 小葵 2025</title>
+<title>留言墙 · 写给我，或者写给 2026 · 小葵 2025</title>
 <meta name="description" content="留一句话给袁小葵，或者写给 2026 的自己。">
-<meta name="theme-color" content="#c95a3e">
+<meta name="theme-color" content="#C2714E">
 <script>document.documentElement.classList.add("js");</script>
+<link rel="preload" as="font" type="font/woff2" href="/2025/_shared/wenkai.woff2" crossorigin>
 <link rel="stylesheet" href="/2025/_shared/base.css">
+<link rel="stylesheet" href="/2025/_shared/handdrawn.css">
 <style>
-  .wall-head{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between}
-  .wall-count{font-size:12px;letter-spacing:.16em;color:#a8836a}
-  .type-switch{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
-  .type-switch .tab{display:inline-flex;align-items:center;gap:6px}
-  .wall-form{padding-top:4px}
-  .wall-form .send-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:6px}
-  .wall-form .whoami{font-size:12px;letter-spacing:.08em;color:#8a6244}
-  .wall-form .whoami b{color:#3a2314}
-  .wall-form .whoami button{border:0;background:none;padding:0;font:inherit;color:#b2531f;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-  .wall-loading{padding:28px 6px;text-align:center;color:#a8836a;font-size:12.5px;letter-spacing:.14em}
-  .wall-note{margin-top:clamp(16px,2.4vw,24px);font-size:11.5px;line-height:1.9;letter-spacing:.06em;color:#a8836a}
+  .compose{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(24px,4.4vw,68px);align-items:start}
+  .compose-aside{
+    border-left:1px solid var(--rule);padding-left:clamp(16px,2.4vw,28px);
+    font-size:12.5px;line-height:2.05;color:var(--page-soft);
+  }
+  .compose-aside strong{display:block;font-family:var(--kai);font-weight:400;font-size:18px;letter-spacing:.06em;color:var(--page-ink);margin-bottom:8px}
+  .compose-aside p{margin:0 0 12px}
+
+  .switch{display:flex;gap:22px;margin-bottom:26px;flex-wrap:wrap}
+  .switch button{
+    position:relative;background:none;border:0;padding:0 0 7px;cursor:pointer;
+    font-size:13px;letter-spacing:.1em;color:var(--page-soft);
+    transition:color .35s var(--ease);-webkit-tap-highlight-color:transparent;
+  }
+  .switch button::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--page-ink);
+    transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease);
+  }
+  .switch button:hover{color:var(--page-ink)}
+  .switch button.is-on{color:var(--page-ink)}
+  .switch button.is-on::after{transform:scaleX(1)}
+
+  .filter{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap;margin:0 0 22px}
+  .filter button{
+    background:none;border:0;padding:0;cursor:pointer;font-family:var(--mono);
+    font-size:10.5px;letter-spacing:.18em;color:var(--page-soft);text-transform:uppercase;
+    transition:color .3s var(--ease);
+  }
+  .filter button.is-on{color:var(--accent)}
+  .filter button:hover{color:var(--page-ink)}
+
+  .notes{columns:3;column-gap:clamp(16px,2.2vw,32px)}
+  @media (max-width:980px){.notes{columns:2}}
+  @media (max-width:620px){.notes{columns:1}}
+  .note-item{
+    break-inside:avoid;margin:0 0 clamp(18px,2.6vw,30px);
+    padding-bottom:clamp(14px,2vw,20px);border-bottom:1px solid var(--rule-soft);
+  }
+  .note-item .text{
+    margin:0 0 12px;font-family:var(--sans);font-size:15.5px;line-height:1.95;
+    letter-spacing:.015em;color:var(--page-ink);word-break:break-word;text-wrap:pretty;
+  }
+  .note-item .who{display:flex;align-items:baseline;gap:10px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--page-soft);text-transform:uppercase}
+  .note-item .who b{font-weight:500;letter-spacing:.1em;color:var(--page-ink);text-transform:none;font-family:var(--sans);font-size:11.5px}
+  .note-item .when{margin-left:auto;opacity:.8}
+  .note-item.is-wish{border-left:1px solid var(--accent);padding-left:clamp(12px,1.6vw,18px)}
+  .note-item.is-wish .text{color:var(--ember)}
+  body[data-theme="night"] .note-item.is-wish .text{color:#F5C071}
+  .wish-tag{display:inline-block;margin-left:8px;font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--accent);vertical-align:baseline}
+
+  .wall-empty{padding:38px 0;color:var(--page-soft);font-family:var(--mono);font-size:11px;letter-spacing:.16em}
+  .wall-loading{padding:30px 0;color:var(--page-soft);font-family:var(--mono);font-size:11px;letter-spacing:.16em}
+  .whoami{font-size:12px;letter-spacing:.06em;color:var(--page-soft)}
+  .whoami b{color:var(--page-ink);font-weight:500}
+  .whoami button{border:0;background:none;padding:0;font:inherit;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  @media (max-width:820px){
+    .compose{grid-template-columns:minmax(0,1fr)}
+    .compose-aside{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:16px}
+  }
 </style>
 </head>
 <body data-theme="dusk" data-page="wall">
@@ -32,71 +82,88 @@
 <div class="stars" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 
-<nav class="nav">
-  <a class="brand" href="/2025/">小葵 · 2025</a>
-  <ul class="nav-links">
-    <li><a href="/2025/main">01 主旋律</a></li>
-    <li><a href="/2025/travel">02 旅行</a></li>
-    <li><a href="/2025/friends">03 力量源泉</a></li>
-    <li><a href="/2025/wall" class="is-active">04 留言墙</a></li>
-  </ul>
-</nav>
+<div class="sheet">
 
-<main class="wrap page">
-  <div class="page-head">
-    <p class="eyebrow">04 · 留言墙</p>
-    <h1 class="page-title">写给我，或者写给 2026</h1>
-    <p class="page-sub">你写的每一句，我都会在后台一条一条看完</p>
-  </div>
+  <nav class="sheet-nav">
+    <a class="brand" href="/2025/">袁小葵 / 2025</a>
+    <ul class="nav-links">
+      <li><a href="/2025/main"><span class="k">A</span>主旋律</a></li>
+      <li><a href="/2025/travel"><span class="k">B</span>旅行</a></li>
+      <li><a href="/2025/friends"><span class="k">C</span>力量源泉</a></li>
+      <li><a href="/2025/wall" class="is-active"><span class="k">D</span>留言墙</a></li>
+    </ul>
+  </nav>
 
-  <section class="panel" style="margin-top:clamp(24px,4vw,40px)">
-    <div class="type-switch" role="tablist">
-      <button class="tab is-on" type="button" data-type="msg" role="tab">给 2025 的一句话</button>
-      <button class="tab" type="button" data-type="wish" role="tab">给 2026 的愿望</button>
-    </div>
+  <main class="section">
 
-    <div class="wall-form">
-      <div class="field">
-        <label for="nick">你的昵称</label>
-        <input id="nick" data-nick-input maxlength="30" placeholder="怎么称呼你（会显示在留言墙上）">
-      </div>
-      <div class="field">
-        <label for="msg" id="msgLabel">想说的话</label>
-        <textarea id="msg" rows="4" maxlength="190" placeholder="不用很长，一句话就好"></textarea>
-        <div class="hint"><span id="msgCount">0</span> / 190 字</div>
-      </div>
-      <div class="send-row">
-        <span class="whoami" data-nick-wrap hidden>以 <b data-nick></b> 的身份送出 · <button type="button" id="rename">换个名字</button></span>
-        <span class="whoami" data-anon-wrap>还没留名字，写一个就能送出</span>
-        <button class="btn btn-primary" type="button" id="send">送出</button>
-      </div>
-    </div>
-
-    <p class="wall-note">留言会公开显示在下面；「给 2026 的愿望」会单独标记，也会一起出现在我的后台。</p>
-  </section>
-
-  <section class="panel" style="margin-top:clamp(20px,3.4vw,32px)">
-    <div class="wall-head">
+    <div class="sec-head">
+      <p class="sec-key">D — 留言墙</p>
       <div>
-        <p class="eyebrow" style="margin-bottom:6px">大家写的</p>
-        <h2 style="margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(20px,3vw,28px);letter-spacing:.1em">留言墙</h2>
+        <h1 class="sec-title">写给我，<br>或者写给 2026</h1>
+        <p class="sec-lede">你写的每一句，我都会在后台一条一条看完。</p>
       </div>
-      <span class="wall-count" id="count">正在取回…</span>
     </div>
 
-    <div class="wall-tabs" style="margin-top:18px">
-      <button class="tab is-on" type="button" data-filter="all">全部</button>
-      <button class="tab" type="button" data-filter="msg">留言</button>
-      <button class="tab" type="button" data-filter="wish">2026 愿望</button>
+    <div class="hairline"></div>
+
+    <div class="compose">
+
+      <div class="compose-form">
+        <div class="switch" role="tablist" aria-label="留言类型">
+          <button class="is-on" type="button" data-type="msg" role="tab" aria-selected="true">给 2025 的一句话</button>
+          <button type="button" data-type="wish" role="tab" aria-selected="false">给 2026 的愿望</button>
+        </div>
+
+        <div class="field">
+          <label for="nick">你的昵称</label>
+          <input id="nick" data-nick-input maxlength="30" autocomplete="nickname" placeholder="怎么称呼你，会显示在墙上">
+        </div>
+
+        <div class="field">
+          <label for="msg" id="msgLabel">想说的话</label>
+          <textarea id="msg" rows="3" maxlength="190" placeholder="不用很长，一句话就好"></textarea>
+          <div class="hint"><span id="msgCount">0</span> / 190</div>
+        </div>
+
+        <div class="form-row">
+          <span class="whoami" data-nick-wrap hidden>以 <b data-nick></b> 的身份送出 · <button type="button" id="rename">换个名字</button></span>
+          <span class="whoami" data-anon-wrap>还没留名字，写一个就能送出</span>
+          <button class="btn btn-primary" type="button" id="send">送出</button>
+        </div>
+      </div>
+
+      <aside class="compose-aside">
+        <strong>写在墙上之前</strong>
+        <p>留言会公开显示在下面，昵称也一起。写下真名还是化名，由你决定。</p>
+        <p>「给 2026 的愿望」会单独标记，也会一起出现在我的后台。</p>
+        <p>如果只是想留一句悄悄话，也可以什么都不写，直接关掉页面。</p>
+      </aside>
     </div>
 
-    <div class="wall-loading" id="loading">正在打开留言墙…</div>
-    <div class="wall-grid" id="list"></div>
-  </section>
-</main>
+    <div class="hairline"></div>
 
-<footer class="foot">XIAOKUI.ICU / 2025 · <a href="/2025/">回到封面</a></footer>
-<button class="theme-btn" data-theme-toggle type="button" aria-label="切换天色">☀</button>
+    <div class="wall-head">
+      <h2>大家写的</h2>
+      <span class="hint" id="count">正在取回…</span>
+    </div>
+
+    <div class="filter" role="group" aria-label="筛选留言">
+      <button class="is-on" type="button" data-filter="all">全部</button>
+      <button type="button" data-filter="msg">留言</button>
+      <button type="button" data-filter="wish">2026 愿望</button>
+    </div>
+
+    <div class="wall-loading" id="loading" aria-live="polite">正在打开留言墙…</div>
+    <div class="notes" id="list"></div>
+
+    <footer class="page-foot">
+      <span>D / 留言墙</span>
+      <a href="/2025/">回到封面</a>
+    </footer>
+  </main>
+</div>
+
+<button class="theme-btn" data-theme-toggle type="button" aria-label="切换天色">◐ 晚霞</button>
 <script src="/2025/_shared/app.js"></script>
 <script>
 (function () {
@@ -133,7 +200,7 @@
     var day = Math.floor(hr / 24);
     if (day < 30) return day + ' 天前';
     var d = new Date(t);
-    return (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日';
+    return new Intl.DateTimeFormat('zh-CN', { month: 'long', day: 'numeric' }).format(d);
   }
 
   function render() {
@@ -152,15 +219,14 @@
         '</div>';
       return;
     }
-    listEl.innerHTML = list.map(function (m, i) {
+    listEl.innerHTML = list.map(function (m) {
       var wish = isWish(m);
       var initial = (m.nickname || '?').trim().slice(0, 1);
-      return '<article class="wall-item' + (wish ? ' wish' : '') + '" style="animation-delay:' + Math.min(i * 0.04, 0.4) + 's">' +
-        (wish ? '<span class="badge">2026 愿望</span>' : '') +
-        '<div class="who"><span class="dot">' + esc(initial) + '</span>' +
-        '<span class="nick">' + esc(m.nickname) + '</span>' +
-        '<span class="when">' + timeAgo(m.created_at) + '</span></div>' +
+      return '<article class="note-item' + (wish ? ' is-wish' : '') + '">' +
         '<p class="text">' + esc(bodyOf(m)) + '</p>' +
+        '<div class="who"><b>' + esc(initial) + ' · ' + esc(m.nickname) + '</b>' +
+        (wish ? '<span class="wish-tag">2026</span>' : '') +
+        '<span class="when">' + timeAgo(m.created_at) + '</span></div>' +
         '</article>';
     }).join('');
   }
@@ -179,13 +245,15 @@
 
   document.querySelectorAll('[data-type]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      document.querySelectorAll('[data-type]').forEach(function (b) { b.classList.remove('is-on'); });
+      document.querySelectorAll('[data-type]').forEach(function (b) {
+        b.classList.remove('is-on');
+        b.setAttribute('aria-selected', 'false');
+      });
       btn.classList.add('is-on');
+      btn.setAttribute('aria-selected', 'true');
       type = btn.getAttribute('data-type');
       msgLabel.textContent = type === 'wish' ? '写给 2026 的愿望' : '想说的话';
-      msgEl.placeholder = type === 'wish'
-        ? '希望 2026 年……'
-        : '不用很长，一句话就好';
+      msgEl.placeholder = type === 'wish' ? '希望 2026 年……' : '不用很长，一句话就好';
     });
   });
 
