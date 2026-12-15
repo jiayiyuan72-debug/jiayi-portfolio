@@ -137,17 +137,22 @@
     shots.forEach(function (s) { shotIO.observe(s); });
   }
 
-  /* 全部照片平铺，一张不藏 */
+  /* 缩略图走 thumbs/，原图只在灯箱里取；带尺寸占位，避免瀑布重排 */
   function renderPhotos(host, dir, names) {
     if (!host) return;
     if (!names || !names.length) {
       host.innerHTML = '<div class="pwall-loading">照片正在路上…</div>';
       return;
     }
+    var thumbDir = dir.replace('/photos/', '/photos/thumbs/');
+    var relDir = dir.replace(/^\/2025\/photos\//, '');
+    var meta = window.XK_META || {};
     host.innerHTML = names.map(function (name, i) {
-      return '<figure class="pshot" style="--d:' + Math.min(i, 30) * .035 + 's;--g:' +
-        (-(i * 1.7) % 13).toFixed(2) + 's">' +
-        '<img src="' + dir + name + '" alt="照片" role="button" tabindex="0" ' +
+      var dim = meta[relDir + name] || [1000, 750];
+      return '<figure class="pshot" style="--g:' + (-(i * 1.7) % 13).toFixed(2) + 's">' +
+        '<img src="' + thumbDir + name + '" data-full="' + dir + name + '"' +
+        ' width="' + dim[0] + '" height="' + dim[1] + '"' +
+        ' alt="照片" role="button" tabindex="0" ' +
         'aria-label="放大查看第 ' + (i + 1) + ' 张照片" loading="lazy" decoding="async">' +
         '</figure>';
     }).join('');
@@ -219,7 +224,7 @@
       var scope = img.closest('.pwall') || document;
       var nodes = [], seen = {};
       Array.prototype.forEach.call(scope.querySelectorAll('img'), function (n) {
-        var s = n.getAttribute('src');
+        var s = n.getAttribute('data-full') || n.getAttribute('src');
         if (s && !seen[s]) { seen[s] = 1; nodes.push(s); }
       });
       return nodes;
@@ -227,7 +232,7 @@
 
     function fromImg(img) {
       var nodes = collect(img);
-      var target = img.getAttribute('src');
+      var target = img.getAttribute('data-full') || img.getAttribute('src');
       var i = 0;
       nodes.forEach(function (s, k) { if (s === target) i = k; });
       open(nodes, i);
@@ -420,9 +425,9 @@
     if (!petals) return;
 
     var rings = [
-      { n: 18, len: 152, w: 23, rot: 0, fill: 'url(#sfPetalA)', delay: 0, step: .03 },
-      { n: 13, len: 118, w: 20, rot: 8.6, fill: 'url(#sfPetalB)', delay: .13, step: .034 },
-      { n: 9, len: 86, w: 17, rot: 20.4, fill: 'url(#sfPetalC)', delay: .26, step: .04 }
+      { n: 18, len: 152, w: 23, rot: 0, fill: '#F8C078', delay: 0, step: .03 },
+      { n: 13, len: 118, w: 20, rot: 8.6, fill: '#FBD49A', delay: .13, step: .034 },
+      { n: 9, len: 86, w: 17, rot: 20.4, fill: '#FDE7BE', delay: .26, step: .04 }
     ];
 
     var back = svg.querySelector('.sf-back');
@@ -434,7 +439,7 @@
           (12 + 360 / 14 * b + (jb - .5) * 7).toFixed(2) + ')');
         var pb = document.createElementNS(NS, 'path');
         pb.setAttribute('d', petalPath(164 * (.94 + jb * .12), 27));
-        pb.setAttribute('fill', 'url(#sfPetalBack)');
+        pb.setAttribute('fill', '#F2AE6C');
         gb.appendChild(pb);
         back.appendChild(gb);
       }
@@ -453,8 +458,8 @@
         var p = document.createElementNS(NS, 'path');
         p.setAttribute('d', petalPath(len, wide));
         p.setAttribute('fill', ring.fill);
-        p.setAttribute('stroke', 'rgba(198,138,88,.42)');
-        p.setAttribute('stroke-width', '1.7');
+        p.setAttribute('stroke', 'rgba(190,128,66,.5)');
+        p.setAttribute('stroke-width', '1.6');
         p.setAttribute('class', 'sf-petal');
         p.style.transformBox = 'fill-box';
         p.style.transformOrigin = '50% 100%';
@@ -533,20 +538,20 @@
       g.setAttribute('data-face', '1');
       var NSVG = 'http://www.w3.org/2000/svg';
       var eyes = document.createElementNS(NSVG, 'g');
-      eyes.setAttribute('fill', '#6B5C63');
+      eyes.setAttribute('fill', '#2E2A28');
       eyes.setAttribute('stroke', 'none');
       [-4.4, 4.4].forEach(function (dx) {
         var c = document.createElementNS(NSVG, 'circle');
         c.setAttribute('cx', dx);
         c.setAttribute('cy', -22);
-        c.setAttribute('r', 1.5);
+        c.setAttribute('r', 2);
         eyes.appendChild(c);
       });
       var smile = document.createElementNS(NSVG, 'path');
       smile.setAttribute('d', 'M-3.6 -17.4 q3.6 3.2 7.2 0');
       smile.setAttribute('fill', 'none');
-      smile.setAttribute('stroke', '#6B5C63');
-      smile.setAttribute('stroke-width', '1.4');
+      smile.setAttribute('stroke', '#2E2A28');
+      smile.setAttribute('stroke-width', '1.8');
       smile.setAttribute('stroke-linecap', 'round');
       g.appendChild(eyes);
       g.appendChild(smile);

@@ -401,14 +401,15 @@ body[data-theme="night"] .pullquote{color:#F5C071}
 .pshot{
   position:relative;display:block;break-inside:avoid;
   margin:0 0 clamp(6px,.8vw,10px);overflow:hidden;
-  background:rgba(120,80,60,.12);
-  opacity:0;transform:translateY(14px);
-  transition:opacity .9s var(--ease),transform .9s var(--ease-out);
-  transition-delay:var(--d,0s);
+  background:rgba(120,80,60,.1);
+  opacity:1;transform:none;
 }
-.pshot.in{opacity:1;transform:none}
+/* 进入视口才播一次淡入；万一观察器没触发，照片本身也是可见的 */
+.pshot.in{animation:shotIn .64s var(--ease-out) both}
+@keyframes shotIn{from{opacity:.001;transform:translateY(14px)}to{opacity:1;transform:none}}
 .pshot img{
   width:100%;height:auto;display:block;cursor:zoom-in;
+  background:rgba(120,80,60,.08);
   filter:saturate(.96) contrast(1.02);
   transition:filter .6s var(--ease),transform 1s var(--ease);
 }

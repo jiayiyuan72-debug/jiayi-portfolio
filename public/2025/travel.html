@@ -14,41 +14,44 @@
   /* ---- 场景 ---- */
   .scene{
     position:relative;height:clamp(300px,40vw,470px);overflow:hidden;isolation:isolate;
-    background:#FBF3E4;border-bottom:2.4px solid rgba(147,170,198,.45);
+    background:#FBF3E4;border-bottom:3px solid #2E2A28;
   }
   .scene-sky{
     position:absolute;inset:0;
     background:
-      radial-gradient(46% 34% at 74% 78%,rgba(255,244,208,.78),rgba(255,244,208,0) 72%),
-      linear-gradient(180deg,#CFE5F4 0%,#DEE9ED 26%,#FBEDD6 54%,#FBD8C4 78%,#F8C8B6 100%);
+      radial-gradient(40% 30% at 18% 14%,rgba(255,223,190,.66),rgba(255,223,190,0) 72%),
+      radial-gradient(36% 28% at 84% 20%,rgba(198,224,244,.68),rgba(198,224,244,0) 74%),
+      radial-gradient(50% 34% at 74% 94%,rgba(250,199,180,.6),rgba(250,199,180,0) 72%),
+      linear-gradient(176deg,#F7EFE2 0%,#FCF4E8 48%,#FBEDE3 100%);
   }
-  /* 蜡笔排线 */
-  .scene-sky::after{
-    content:"";position:absolute;inset:0;pointer-events:none;
-    background-image:var(--tex-hatch);background-size:150px 150px;
-    opacity:.55;mix-blend-mode:soft-light;
-  }
-  /* 手绘云 */
+  /* 点缀：四角星与小圆点 */
   .scene-sky::before{
     content:"";position:absolute;inset:0;pointer-events:none;
-    background-image:var(--tex-cloud),var(--tex-cloud),var(--tex-cloud);
+    background-image:var(--sym-star),var(--sym-star),var(--sym-dot),var(--sym-dot-b),var(--sym-dot);
     background-repeat:no-repeat;
-    background-size:190px auto,140px auto,110px auto;
-    background-position:8% 18%,62% 10%,88% 34%;
-    opacity:.8;
+    background-size:18px 18px,12px 12px,8px 8px,10px 10px,7px 7px;
+    background-position:58% 16%,86% 40%,44% 24%,70% 60%,30% 12%;
+    opacity:.75;
+  }
+  .scene-sky::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(24% 20% at 30% 30%,rgba(255,214,186,.3),rgba(255,214,186,0) 70%),
+      radial-gradient(22% 18% at 66% 22%,rgba(190,220,242,.3),rgba(190,220,242,0) 72%);
+    filter:blur(2px);
   }
   .scene-stars{display:none}
   .scene-sun{
     position:absolute;right:23%;bottom:41%;width:clamp(58px,7.2vw,98px);aspect-ratio:1;
     border-radius:50% 48% 52% 50%/50% 52% 48% 50%;
     background:radial-gradient(circle at 42% 38%,#FFF8DE 0%,#FCE4A8 58%,#F8CE8E 100%);
-    border:2.6px solid #E9B778;
-    box-shadow:0 0 0 7px rgba(252,228,168,.42);
+    border:3px solid #2E2A28;
+    box-shadow:0 0 0 7px rgba(252,228,168,.4);
     animation:sunBreath 10s ease-in-out infinite alternate;
   }
   .scene-sun::after{
     content:"";position:absolute;inset:-32%;pointer-events:none;
-    background:repeating-conic-gradient(from 6deg,rgba(233,183,120,.6) 0 1.6deg,transparent 1.6deg 30deg);
+    background:repeating-conic-gradient(from 6deg,rgba(46,42,40,.26) 0 1.6deg,transparent 1.6deg 30deg);
     -webkit-mask:radial-gradient(closest-side,transparent 56%,#000 58% 82%,transparent 84%);
     mask:radial-gradient(closest-side,transparent 56%,#000 58% 82%,transparent 84%);
   }
@@ -63,7 +66,7 @@
 
   /* ---- 奔跑的女孩 ---- */
   .runner{
-    position:absolute;left:43%;bottom:12.2%;width:clamp(94px,10.6vw,142px);
+    position:absolute;left:43%;bottom:12.2%;width:clamp(104px,11.6vw,156px);
     transform:translateX(-50%);z-index:4;
     filter:drop-shadow(2px 3px 0 rgba(180,150,130,.26));
   }
@@ -99,7 +102,7 @@
 
   /* ---- 小狗 ---- */
   .dog{
-    position:absolute;left:calc(43% + clamp(70px,7.8vw,108px));bottom:11.9%;
+    position:absolute;left:calc(43% + clamp(76px,8.4vw,116px));bottom:11.9%;
     width:clamp(62px,7.4vw,96px);z-index:4;
     filter:drop-shadow(2px 3px 0 rgba(180,150,130,.24));
   }
@@ -148,20 +151,20 @@
   /* ---- 场景上的标题 ---- */
   .scene-copy{
     position:absolute;left:var(--pad);top:clamp(24px,3.6vw,46px);z-index:6;
-    color:#5A4A42;max-width:min(560px,80%);
+    color:#322D2A;max-width:min(560px,80%);
   }
   .scene-key{
     margin:0 0 12px;font-family:var(--kai);font-size:11px;letter-spacing:.28em;
-    color:rgba(90,74,66,.62);
+    color:rgba(50,45,42,.6);
   }
   .scene-title{
     margin:0;font-family:var(--kai);font-weight:400;
     font-size:clamp(30px,5.4vw,58px);line-height:1.26;letter-spacing:.05em;
-    color:#5A4A42;text-shadow:3px 4px 0 rgba(233,169,140,.26);
+    color:#322D2A;text-shadow:3px 4px 0 rgba(46,42,40,.08);
   }
   .scene-lede{
     margin:12px 0 0;font-family:var(--kai);font-size:clamp(12px,1.15vw,13.5px);letter-spacing:.08em;
-    color:rgba(90,74,66,.74);
+    color:rgba(50,45,42,.7);
   }
   @media (max-width:640px){
     .scene{height:clamp(300px,92vw,400px)}
@@ -172,6 +175,16 @@
 </style>
 </head>
 <body data-theme="dusk" data-page="travel">
+
+<svg class="ui-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="tornEdge" x="-14%" y="-20%" width="128%" height="146%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.026" numOctaves="2" seed="7" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="13" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+
 
 <div class="sky" aria-hidden="true">
   <div class="sky-layer l-dusk"></div>
@@ -205,9 +218,9 @@
         <defs>
           <g id="l-hills">
             <path d="M0 236 C 150 210 300 244 450 226 C 600 208 750 240 900 224 C 1050 208 1200 240 1350 224 C 1450 213 1540 232 1600 236 L1600 420 L0 420 Z" fill="#CFE0C0"/>
-            <path d="M0 260 C 130 240 244 272 366 254 C 488 236 604 270 726 252 C 848 234 964 268 1086 250 C 1208 232 1324 266 1444 248 C 1520 236 1568 254 1600 260 L1600 420 L0 420 Z" fill="#B4CFA6" stroke="#8FAE90" stroke-width="2"/>
+            <path d="M0 260 C 130 240 244 272 366 254 C 488 236 604 270 726 252 C 848 234 964 268 1086 250 C 1208 232 1324 266 1444 248 C 1520 236 1568 254 1600 260 L1600 420 L0 420 Z" fill="#B4CFA6" stroke="#2E2A28" stroke-width="2"/>
           </g>
-          <g id="l-palms" fill="none" stroke="#7FA383" stroke-linecap="round">
+          <g id="l-palms" fill="none" stroke="#2E2A28" stroke-linecap="round">
             <g stroke-width="5" opacity=".95">
               <path d="M120 420 C 116 356 126 312 118 272"/>
               <path d="M118 272 C 94 258 74 266 60 280"/>
@@ -245,9 +258,9 @@
             </g>
           </g>
           <g id="l-street">
-            <path d="M0 420 L0 372 L1600 372 L1600 420 Z" fill="#EFDAC2" stroke="#C0A48C" stroke-width="2"/>
-            <path d="M20 372 L20 330 L44 330 L44 306 L70 306 L70 288 L96 288 L96 330 L120 330 L120 312 L148 312 L148 344 L170 344 L170 322 L196 322 L196 302 L222 302 L222 332 L248 332 L248 372 Z" fill="#FBE3CE" stroke="#C0A48C" stroke-width="2.4" stroke-linejoin="round"/>
-            <g fill="rgba(160,124,96,.5)">
+            <path d="M0 420 L0 372 L1600 372 L1600 420 Z" fill="#EFDAC2" stroke="#2E2A28" stroke-width="2"/>
+            <path d="M20 372 L20 330 L44 330 L44 306 L70 306 L70 288 L96 288 L96 330 L120 330 L120 312 L148 312 L148 344 L170 344 L170 322 L196 322 L196 302 L222 302 L222 332 L248 332 L248 372 Z" fill="#FBE3CE" stroke="#2E2A28" stroke-width="2.4" stroke-linejoin="round"/>
+            <g fill="rgba(46,42,40,.4)">
               <rect x="49" y="314" width="3" height="4"/><rect x="59" y="314" width="3" height="4"/>
               <rect x="49" y="326" width="3" height="4"/><rect x="59" y="326" width="3" height="4"/>
               <rect x="79" y="298" width="3" height="4"/><rect x="88" y="298" width="3" height="4"/>
@@ -255,26 +268,26 @@
               <rect x="178" y="330" width="3" height="4"/><rect x="188" y="330" width="3" height="4"/>
               <rect x="205" y="312" width="3" height="4"/>
             </g>
-            <path d="M820 372 L820 340 L846 340 L846 316 L872 316 L872 336 L900 336 L900 300 L930 300 L930 330 L952 330 L952 350 L980 350 L980 326 L1006 326 L1006 308 L1030 308 L1030 342 L1056 342 L1056 372 Z" fill="#CFE2EC" stroke="#C0A48C" stroke-width="2.4" stroke-linejoin="round"/>
-            <g fill="rgba(160,124,96,.5)">
+            <path d="M820 372 L820 340 L846 340 L846 316 L872 316 L872 336 L900 336 L900 300 L930 300 L930 330 L952 330 L952 350 L980 350 L980 326 L1006 326 L1006 308 L1030 308 L1030 342 L1056 342 L1056 372 Z" fill="#CFE2EC" stroke="#2E2A28" stroke-width="2.4" stroke-linejoin="round"/>
+            <g fill="rgba(46,42,40,.4)">
               <rect x="852" y="324" width="3" height="4"/><rect x="862" y="324" width="3" height="4"/>
               <rect x="906" y="310" width="3" height="4"/><rect x="917" y="310" width="3" height="4"/>
               <rect x="906" y="322" width="3" height="4"/><rect x="1012" y="316" width="3" height="4"/>
               <rect x="1022" y="316" width="3" height="4"/><rect x="986" y="334" width="3" height="4"/>
             </g>
-            <g stroke="#C0A48C" stroke-width="3.6" stroke-linecap="round" fill="none">
+            <g stroke="#2E2A28" stroke-width="3.6" stroke-linecap="round" fill="none">
               <path d="M540 372 L540 296"/>
               <path d="M532 296 Q 540 288 548 296"/>
             </g>
             <circle cx="540" cy="300" r="6" fill="#F9CE72"/>
             <circle cx="540" cy="300" r="16" fill="rgba(249,206,114,.24)"/>
-            <g stroke="#C0A48C" stroke-width="3.6" stroke-linecap="round" fill="none">
+            <g stroke="#2E2A28" stroke-width="3.6" stroke-linecap="round" fill="none">
               <path d="M1300 372 L1300 300"/>
               <path d="M1292 300 Q 1300 292 1308 300"/>
             </g>
             <circle cx="1300" cy="304" r="5.4" fill="#F9CE72"/>
             <circle cx="1300" cy="304" r="15" fill="rgba(249,206,114,.22)"/>
-            <path d="M0 380 C 240 376 460 384 700 380 C 940 376 1180 384 1400 380 C 1470 379 1560 381 1600 380" stroke="rgba(160,124,96,.26)" stroke-width="2" fill="none"/>
+            <path d="M0 380 C 240 376 460 384 700 380 C 940 376 1180 384 1400 380 C 1470 379 1560 381 1600 380" stroke="rgba(46,42,40,.22)" stroke-width="2" fill="none"/>
             <g stroke="rgba(255,253,244,.8)" stroke-width="3" stroke-linecap="round" fill="none">
               <path d="M40 404 L100 404"/><path d="M200 404 L260 404"/><path d="M360 404 L420 404"/>
               <path d="M520 404 L580 404"/><path d="M680 404 L740 404"/><path d="M840 404 L900 404"/>
@@ -301,46 +314,37 @@
       <div class="runner" role="img" aria-label="小葵在夕光里奔跑">
         <svg viewBox="0 0 130 158" aria-hidden="true" focusable="false">
           <defs>
-            <filter id="runRough" x="-22%" y="-22%" width="144%" height="144%" color-interpolation-filters="sRGB">
-              <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="5" result="n"/>
-              <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="d"/>
-              <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="21" result="g"/>
-              <feComponentTransfer in="g" result="m">
-                <feFuncA type="table" tableValues="0 .7 .95 1 1 1"/>
-              </feComponentTransfer>
-              <feComposite in="d" in2="m" operator="in"/>
-            </filter>
             <clipPath id="runTorso">
               <path d="M60 42 C 75 44 79 58 77 78 L75 86 L49 86 L47 64 C 47 51 51 43 60 42 Z"/>
             </clipPath>
           </defs>
-          <g class="runner-root" filter="url(#runRough)">
+          <g class="runner-root">
             <ellipse cx="64" cy="150" rx="24" ry="3" fill="#C9A98E" opacity=".3"/>
 
             <!-- 后腿：淡紫长裤 + 奶油袜 + 珊瑚鞋 -->
             <g class="seg thigh-b">
-              <path d="M57 84 Q51 100 52 112" stroke="#A692BE" stroke-width="13.4" fill="none" stroke-linecap="round"/>
+              <path d="M57 84 Q51 100 52 112" stroke="#2E2A28" stroke-width="13.4" fill="none" stroke-linecap="round"/>
               <path d="M57 84 Q51 100 52 112" stroke="#C9B7DC" stroke-width="9" fill="none" stroke-linecap="round"/>
               <g class="seg shin-b">
-                <path d="M52 112 Q49 126 49 136" stroke="#DCC9AF" stroke-width="11.4" fill="none" stroke-linecap="round"/>
+                <path d="M52 112 Q49 126 49 136" stroke="#2E2A28" stroke-width="11.4" fill="none" stroke-linecap="round"/>
                 <path d="M52 112 Q49 126 49 136" stroke="#FFFDF7" stroke-width="7.4" fill="none" stroke-linecap="round"/>
-                <ellipse cx="45" cy="140" rx="9" ry="4.2" fill="#F4AE9A" stroke="#D98D7A" stroke-width="2"/>
+                <ellipse cx="45" cy="140" rx="9" ry="4.2" fill="#F4AE9A" stroke="#2E2A28" stroke-width="2"/>
               </g>
             </g>
 
             <!-- 后臂 -->
             <g class="seg arm-b">
-              <path d="M60 48 Q56 59 57 68" stroke="#8FA9C6" stroke-width="11" fill="none" stroke-linecap="round"/>
+              <path d="M60 48 Q56 59 57 68" stroke="#2E2A28" stroke-width="11" fill="none" stroke-linecap="round"/>
               <path d="M60 48 Q56 59 57 68" stroke="#FBEEDA" stroke-width="7.4" fill="none" stroke-linecap="round"/>
               <g class="seg fore-b">
-                <path d="M57 68 Q55 76 54 84" stroke="#E2A98E" stroke-width="9.8" fill="none" stroke-linecap="round"/>
+                <path d="M57 68 Q55 76 54 84" stroke="#2E2A28" stroke-width="9.8" fill="none" stroke-linecap="round"/>
                 <path d="M57 68 Q55 76 54 84" stroke="#FCE3CD" stroke-width="6.4" fill="none" stroke-linecap="round"/>
-                <circle cx="53.6" cy="86" r="3.8" fill="#FCE3CD" stroke="#E2A98E" stroke-width="1.8"/>
+                <circle cx="53.6" cy="86" r="3.8" fill="#FCE3CD" stroke="#2E2A28" stroke-width="1.8"/>
               </g>
             </g>
 
             <!-- 身体：奶油毛衣 + 粉彩条纹 -->
-            <path d="M60 42 C 75 44 79 58 77 78 L75 86 L49 86 L47 64 C 47 51 51 43 60 42 Z" fill="#FFF9EE" stroke="#8FA9C6" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M60 42 C 75 44 79 58 77 78 L75 86 L49 86 L47 64 C 47 51 51 43 60 42 Z" fill="#FFF9EE" stroke="#2E2A28" stroke-width="3.2" stroke-linejoin="round"/>
             <g clip-path="url(#runTorso)" fill="none" stroke-linecap="round">
               <path d="M43 63 Q62 69 81 63" stroke="#F2A98F" stroke-width="8"/>
               <path d="M43 76 Q62 82 81 76" stroke="#BEDCC3" stroke-width="8"/>
@@ -348,45 +352,46 @@
             </g>
 
             <!-- 围巾 -->
-            <path class="scarf" d="M64 40 C 52 42 42 46 33 54" stroke="#F2A98F" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <path class="scarf" d="M64 40 C 52 42 42 46 33 54" stroke="#2E2A28" stroke-width="8" fill="none" stroke-linecap="round"/>
+            <path class="scarf" d="M64 40 C 52 42 42 46 33 54" stroke="#F2A98F" stroke-width="3.6" fill="none" stroke-linecap="round"/>
 
-            <path d="M64 32 L64 44" stroke="#E2A98E" stroke-width="11" stroke-linecap="round"/>
+            <path d="M64 32 L64 44" stroke="#2E2A28" stroke-width="11" stroke-linecap="round"/>
             <path d="M64 32 L64 44" stroke="#FCE3CD" stroke-width="7.6" stroke-linecap="round"/>
 
             <!-- 后发（跑起来往后飘） -->
             <g class="hair">
-              <path d="M55 20 C 46 27 41 37 40 49" stroke="#A4735A" stroke-width="7.4" fill="none" stroke-linecap="round"/>
+              <path d="M55 20 C 46 27 41 37 40 49" stroke="#2E2A28" stroke-width="7.4" fill="none" stroke-linecap="round"/>
               <path d="M55 20 C 46 27 41 37 40 49" stroke="#C08D6C" stroke-width="5" fill="none" stroke-linecap="round"/>
               <path d="M59 16 C 51 24 47 33 46 44" stroke="#C08D6C" stroke-width="3.4" fill="none" stroke-linecap="round" opacity=".85"/>
             </g>
 
             <!-- 头：圆脸 + 丸子头 + 刘海 -->
-            <circle cx="66" cy="24" r="13" fill="#FCE3CD" stroke="#E2A98E" stroke-width="2.4"/>
-            <path d="M53 27 C 50.4 14.4 58.4 7.6 69.4 9.8 C 71.6 13.8 70.6 18 66.2 20.8 C 61.6 23.6 57.2 25.2 53 27 Z" fill="#C08D6C" stroke="#A4735A" stroke-width="2" stroke-linejoin="round"/>
-            <circle cx="50.6" cy="12" r="8.4" fill="#C08D6C" stroke="#A4735A" stroke-width="2"/>
-            <circle cx="71.4" cy="24" r="1.9" fill="#6B5C63"/>
+            <circle cx="66" cy="24" r="13" fill="#FCE3CD" stroke="#2E2A28" stroke-width="3"/>
+            <path d="M53 27 C 50.4 14.4 58.4 7.6 69.4 9.8 C 71.6 13.8 70.6 18 66.2 20.8 C 61.6 23.6 57.2 25.2 53 27 Z" fill="#C08D6C" stroke="#2E2A28" stroke-width="2.8" stroke-linejoin="round"/>
+            <circle cx="50.6" cy="12" r="8.4" fill="#C08D6C" stroke="#2E2A28" stroke-width="2.8"/>
+            <circle cx="71.4" cy="24" r="1.9" fill="#2E2A28"/>
             <ellipse cx="72.6" cy="30.6" rx="3" ry="1.9" fill="#F6A48F" opacity=".6"/>
             <path d="M68.6 29.6 q2.8 2.6 5.4 0" fill="none" stroke="#C08573" stroke-width="1.6" stroke-linecap="round"/>
 
             <!-- 前腿 -->
             <g class="seg thigh-a">
-              <path d="M57 84 Q62 98 64 110" stroke="#A692BE" stroke-width="13.8" fill="none" stroke-linecap="round"/>
+              <path d="M57 84 Q62 98 64 110" stroke="#2E2A28" stroke-width="13.8" fill="none" stroke-linecap="round"/>
               <path d="M57 84 Q62 98 64 110" stroke="#C9B7DC" stroke-width="9.4" fill="none" stroke-linecap="round"/>
               <g class="seg shin-a">
-                <path d="M64 110 Q67 124 68 134" stroke="#DCC9AF" stroke-width="11.8" fill="none" stroke-linecap="round"/>
+                <path d="M64 110 Q67 124 68 134" stroke="#2E2A28" stroke-width="11.8" fill="none" stroke-linecap="round"/>
                 <path d="M64 110 Q67 124 68 134" stroke="#FFFDF7" stroke-width="7.8" fill="none" stroke-linecap="round"/>
-                <ellipse cx="71" cy="138" rx="9.4" ry="4.4" fill="#F4AE9A" stroke="#D98D7A" stroke-width="2"/>
+                <ellipse cx="71" cy="138" rx="9.4" ry="4.4" fill="#F4AE9A" stroke="#2E2A28" stroke-width="2"/>
               </g>
             </g>
 
             <!-- 前臂 -->
             <g class="seg arm-a">
-              <path d="M63 48 Q69 57 71 66" stroke="#8FA9C6" stroke-width="11.2" fill="none" stroke-linecap="round"/>
+              <path d="M63 48 Q69 57 71 66" stroke="#2E2A28" stroke-width="11.2" fill="none" stroke-linecap="round"/>
               <path d="M63 48 Q69 57 71 66" stroke="#FFF9EE" stroke-width="7.6" fill="none" stroke-linecap="round"/>
               <g class="seg fore-a">
-                <path d="M71 66 Q75 73 78 80" stroke="#E2A98E" stroke-width="10.2" fill="none" stroke-linecap="round"/>
+                <path d="M71 66 Q75 73 78 80" stroke="#2E2A28" stroke-width="10.2" fill="none" stroke-linecap="round"/>
                 <path d="M71 66 Q75 73 78 80" stroke="#FCE3CD" stroke-width="6.8" fill="none" stroke-linecap="round"/>
-                <circle cx="79" cy="82" r="4.4" fill="#FCE3CD" stroke="#E2A98E" stroke-width="1.8"/>
+                <circle cx="79" cy="82" r="4.4" fill="#FCE3CD" stroke="#2E2A28" stroke-width="1.8"/>
               </g>
             </g>
           </g>
@@ -399,31 +404,31 @@
             <ellipse cx="52" cy="57" rx="27" ry="2.8" fill="#C9A98E" opacity=".32"/>
             <g fill="#F7E4C8">
               <g class="dleg dleg-b" opacity=".78">
-                <path d="M34 37 Q31 46 31 53" stroke="#C09A7C" stroke-width="5.6" fill="none" stroke-linecap="round"/>
+                <path d="M34 37 Q31 46 31 53" stroke="#2E2A28" stroke-width="5.6" fill="none" stroke-linecap="round"/>
                 <path d="M34 37 Q31 46 31 53" stroke="#EBD8BC" stroke-width="3.4" fill="none" stroke-linecap="round"/>
               </g>
               <g class="dleg dleg-a" opacity=".78">
-                <path d="M58 37 Q61 46 61 53" stroke="#C09A7C" stroke-width="5.6" fill="none" stroke-linecap="round"/>
+                <path d="M58 37 Q61 46 61 53" stroke="#2E2A28" stroke-width="5.6" fill="none" stroke-linecap="round"/>
                 <path d="M58 37 Q61 46 61 53" stroke="#EBD8BC" stroke-width="3.4" fill="none" stroke-linecap="round"/>
               </g>
-              <path class="dtail" d="M26 27 C 15 19 11 24 14 31" stroke="#C09A7C" stroke-width="6.2" fill="none" stroke-linecap="round"/>
+              <path class="dtail" d="M26 27 C 15 19 11 24 14 31" stroke="#2E2A28" stroke-width="6.2" fill="none" stroke-linecap="round"/>
               <path class="dtail" d="M26 27 C 15 19 11 24 14 31" stroke="#F7E4C8" stroke-width="3.6" fill="none" stroke-linecap="round"/>
-              <ellipse cx="46" cy="29" rx="20" ry="9" stroke="#C09A7C" stroke-width="2.2"/>
-              <path d="M58 21 L62 17 L62 41 L56 37 Z" stroke="#C09A7C" stroke-width="2.2"/>
-              <circle cx="69" cy="21" r="8.6" stroke="#C09A7C" stroke-width="2.2"/>
-              <path d="M75 24 q10 2.5 11 6 q-6 2.6 -10.6 -1.4 Z" fill="#EF9A82" stroke="#C09A7C" stroke-width="2"/>
-              <path class="dear" d="M64 13 l-2.6 -8 q7.4 1 9.4 8.4 Z" fill="#D9A98A" stroke="#C09A7C" stroke-width="2"/>
+              <ellipse cx="46" cy="29" rx="20" ry="9" stroke="#2E2A28" stroke-width="2.2"/>
+              <path d="M58 21 L62 17 L62 41 L56 37 Z" stroke="#2E2A28" stroke-width="2.2"/>
+              <circle cx="69" cy="21" r="8.6" stroke="#2E2A28" stroke-width="2.2"/>
+              <path d="M75 24 q10 2.5 11 6 q-6 2.6 -10.6 -1.4 Z" fill="#EF9A82" stroke="#2E2A28" stroke-width="2"/>
+              <path class="dear" d="M64 13 l-2.6 -8 q7.4 1 9.4 8.4 Z" fill="#D9A98A" stroke="#2E2A28" stroke-width="2"/>
               <circle cx="71.5" cy="19.5" r="1.5" fill="#6B5C63"/>
               <g class="dleg dleg-a">
-                <path d="M38 37 Q36 46 37 53" stroke="#C09A7C" stroke-width="6.4" fill="none" stroke-linecap="round"/>
+                <path d="M38 37 Q36 46 37 53" stroke="#2E2A28" stroke-width="6.4" fill="none" stroke-linecap="round"/>
                 <path d="M38 37 Q36 46 37 53" stroke="#F7E4C8" stroke-width="4" fill="none" stroke-linecap="round"/>
               </g>
               <g class="dleg dleg-b">
-                <path d="M56 37 Q59 46 58 53" stroke="#C09A7C" stroke-width="6.4" fill="none" stroke-linecap="round"/>
+                <path d="M56 37 Q59 46 58 53" stroke="#2E2A28" stroke-width="6.4" fill="none" stroke-linecap="round"/>
                 <path d="M56 37 Q59 46 58 53" stroke="#F7E4C8" stroke-width="4" fill="none" stroke-linecap="round"/>
               </g>
             </g>
-            <path d="M62 25 q9 1.5 10 5" stroke="#C09A7C" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <path d="M62 25 q9 1.5 10 5" stroke="#2E2A28" stroke-width="2.4" fill="none" stroke-linecap="round"/>
           </g>
         </svg>
       </div>
@@ -490,6 +495,7 @@
 
 <button class="theme-btn" data-theme-toggle type="button" aria-label="切换天色">◐ 晚霞</button>
 <script src="/2025/photos/manifest.js"></script>
+<script src="/2025/photos/meta.js"></script>
 <script src="/2025/_shared/app.js"></script>
 <script>
 (function () {
