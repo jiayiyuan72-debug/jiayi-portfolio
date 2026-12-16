@@ -899,3 +899,7 @@ body[data-theme="night"] .note-item.is-wish .text{color:#5A3218}
 }
 .dressup__info{margin-top:auto;padding-top:8px;font-size:10px;line-height:1.9;color:#6B4B5A}
 .dressup__info b{color:#2A1E12;letter-spacing:.08em}
+
+/* 关卡卡片：右上角只留小元素，不再放大插图 */
+.px-level-grid a{position:relative}
+.lv-el{position:absolute;right:12px;top:12px;width:22px;height:22px;image-rendering:pixelated;opacity:.95}

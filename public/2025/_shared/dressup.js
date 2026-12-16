@@ -12,7 +12,7 @@
   var CATS = [
     { key: 'head', label: '头饰', items: [['none', '无'], ['headband', '白发箍'], ['cap', '黑帽子'], ['pin', '花花发饰']] },
     { key: 'top', label: '上衣', items: [['tee', '白T'], ['sweater', '条纹毛衣'], ['hoodie', '粉卫衣']] },
-    { key: 'bottom', label: '下装', items: [['skirt', '灰A字裙'], ['pants', '阔腿裤'], ['shorts', '牛仔短裤']] },
+    { key: 'bottom', label: '下装', items: [['skirt', '灰A字裙'], ['pants', '阔腿裤'], ['shorts', '牛仔短裤'], ['overalls', '背带裤']] },
     { key: 'shoes', label: '鞋子', items: [['sneakers', '白球鞋'], ['coral', '珊瑚鞋'], ['boots', '黑靴子']] },
     { key: 'acc', label: '配饰', items: [['none', '无'], ['sunflower', '向日葵'], ['camera', '相机'], ['star', '星星棒']] }
   ];
@@ -48,6 +48,15 @@
     ];
   }
   function bottom(id) {
+    if (id === 'overalls') {
+      var O = '#7FA8E0', o = '#5E86C4';
+      return [
+        R(6, 14, 6, 1, O), R(5, 15, 3, 6, O), R(10, 15, 3, 6, O),
+        R(7, 11, 4, 3, O), R(7, 10, 1, 1, O), R(10, 10, 1, 1, O),
+        R(7, 11, 1, 1, '#F5C04E'), R(10, 11, 1, 1, '#F5C04E'),
+        R(5, 20, 3, 1, o), R(10, 20, 3, 1, o)
+      ];
+    }
     if (id === 'pants') {
       var P = '#C9B8E8', p = '#B09BD6';
       return [R(6, 14, 6, 1, P), R(5, 15, 3, 6, P), R(10, 15, 3, 6, P), R(5, 20, 3, 1, p), R(10, 20, 3, 1, p)];
@@ -121,7 +130,7 @@
 
   function svg(st) {
     var rects = []
-      .concat(hairBack(), body(), bottom(st.bottom), top(st.top), shoes(st.shoes), hairFront(), head(st.head), acc(st.acc));
+      .concat(hairBack(), body(), top(st.top), bottom(st.bottom), shoes(st.shoes), hairFront(), head(st.head), acc(st.acc));
     var inner = rects.map(function (r) {
       return '<rect x="' + r[0] + '" y="' + r[1] + '" width="' + r[2] + '" height="' + r[3] + '" fill="' + r[4] + '"/>';
     }).join('');

@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>留言墙 · 写给我，或者写给 2026 · 小葵 2025</title>
-<meta name="description" content="留一句话给袁小葵，或者写给 2026 的自己。">
+<title>留言墙 · 写给我，或者写给 2027 · 小葵的2026</title>
+<meta name="description" content="留一句话给袁小葵，或者写给 2027 的自己。">
 <meta name="theme-color" content="#FFC93C">
 <script>document.documentElement.classList.add("js");</script>
 <link rel="preload" as="font" type="font/woff2" href="/2025/_shared/fusion-pixel.woff2" crossorigin>
@@ -70,7 +70,7 @@
     <div class="sec-head">
       <p class="sec-key">STAGE D — 留言墙</p>
       <div>
-        <h1 class="sec-title">写给我，<br>或者写给 2026</h1>
+        <h1 class="sec-title">写给我，<br>或者写给 2027</h1>
         <p class="sec-lede">你写的每一句，我都会在后台一条一条看完。</p>
       </div>
     </div>
@@ -81,8 +81,8 @@
 
       <div class="compose-form">
         <div class="switch" role="tablist" aria-label="留言类型">
-          <button class="is-on" type="button" data-type="msg" role="tab" aria-selected="true">给 2026 的一句话</button>
-          <button type="button" data-type="wish" role="tab" aria-selected="false">给 2026 的愿望</button>
+          <button class="is-on" type="button" data-type="msg" role="tab" aria-selected="true">给 2027 的一句话</button>
+          <button type="button" data-type="wish" role="tab" aria-selected="false">给 2027 的愿望</button>
         </div>
 
         <div class="field">
@@ -106,7 +106,7 @@
       <aside class="compose-aside">
         <strong>写在墙上之前</strong>
         <p>留言会公开显示在下面，昵称也一起。写下真名还是化名，由你决定。</p>
-        <p>「给 2026 的愿望」会单独标记，也会一起出现在我的后台。</p>
+        <p>「给 2027 的愿望」会单独标记，也会一起出现在我的后台。</p>
         <p>如果只是想留一句悄悄话，也可以什么都不写，直接关掉页面。</p>
       </aside>
     </div>
@@ -121,7 +121,7 @@
     <div class="filter" role="group" aria-label="筛选留言">
       <button class="is-on" type="button" data-filter="all">全部</button>
       <button type="button" data-filter="msg">留言</button>
-      <button type="button" data-filter="wish">2026 愿望</button>
+      <button type="button" data-filter="wish">2027 愿望</button>
     </div>
 
     <div class="wall-loading" id="loading" aria-live="polite">正在打开留言墙…</div>
@@ -139,7 +139,7 @@
 <script src="/2025/_shared/pixel.js"></script>
 <script>
 (function () {
-  var WISH_PREFIX = '[2026] ';
+  var WISH_PREFIX = '[2027] ';
   var all = [];
   var type = 'msg';
   var filter = 'all';
@@ -200,7 +200,7 @@
       return '<article class="note-item' + (wish ? ' is-wish' : '') + '">' +
         '<p class="text">' + esc(bodyOf(m)) + '</p>' +
         '<div class="who"><b>' + esc(initial) + ' · ' + esc(m.nickname) + '</b>' +
-        (wish ? '<span class="wish-tag">2026</span>' : '') +
+        (wish ? '<span class="wish-tag">2027</span>' : '') +
         '<span class="when">' + timeAgo(m.created_at) + '</span></div>' +
         '</article>';
     }).join('');
@@ -228,8 +228,8 @@
       btn.classList.add('is-on');
       btn.setAttribute('aria-selected', 'true');
       type = btn.getAttribute('data-type');
-      msgLabel.textContent = type === 'wish' ? '写给 2026 的愿望' : '想说的话';
-      msgEl.placeholder = type === 'wish' ? '希望 2026 年……' : '不用很长，一句话就好';
+      msgLabel.textContent = type === 'wish' ? '写给 2027 的愿望' : '想说的话';
+      msgEl.placeholder = type === 'wish' ? '希望 2027 年……' : '不用很长，一句话就好';
     });
   });
 
@@ -271,7 +271,7 @@
       countEl.textContent = '0';
       all.unshift(row || { id: String(Date.now()), nickname: nick, message: payload, created_at: new Date().toISOString() });
       render();
-      xk.toast(type === 'wish' ? '愿望收好了，2026 见 🌻' : '收到了，谢谢你 🌻');
+      xk.toast(type === 'wish' ? '愿望收好了，2027 见 🌻' : '收到了，谢谢你 🌻');
     }).catch(function (err) {
       xk.toast(err.message || '送出失败，稍后再试试', true);
     }).then(function () {
