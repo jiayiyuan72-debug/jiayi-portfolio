@@ -80,7 +80,7 @@
   /* 背景小装饰：两只像素蝴蝶 */
   function buildDeco() {
     var fly = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cg fill='%23F79B3E'%3E%3Crect x='1' y='2' width='2' height='2'/%3E%3Crect x='5' y='2' width='2' height='2'/%3E%3Crect x='2' y='1' width='1' height='1'/%3E%3Crect x='5' y='1' width='1' height='1'/%3E%3Crect x='0' y='4' width='2' height='1'/%3E%3Crect x='6' y='4' width='2' height='1'/%3E%3C/g%3E%3Crect x='3' y='2' width='2' height='4' fill='%233B2717'/%3E%3C/svg%3E\")";
-    var fly = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cg fill='%23F79B3E'%3E%3Crect x='1' y='2' width='2' height='2'/%3E%3Crect x='5' y='2' width='2' height='2'/%3E%3Crect x='2' y='1' width='1' height='1'/%3E%3Crect x='5' y='1' width='1' height='1'/%3E%3Crect x='0' y='4' width='2' height='1'/%3E%3Crect x='6' y='4' width='2' height='1'/%3E%3C/g%3E%3Crect x='3' y='2' width='2' height='4' fill='%233B2717'/%3E%3C/svg%3E\")";
+    var DOG = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 11' shape-rendering='crispEdges'%3E%3Cg fill='%233B2717'%3E%3Crect x='3' y='4' width='8' height='4'/%3E%3Crect x='9' y='2' width='4' height='5'/%3E%3Crect x='1' y='3' width='3' height='2'/%3E%3Crect x='4' y='8' width='2' height='3'/%3E%3Crect x='8' y='8' width='2' height='3'/%3E%3Crect x='10' y='1' width='2' height='2'/%3E%3C/g%3E%3Cg fill='%23E8843C'%3E%3Crect x='4' y='5' width='6' height='2'/%3E%3Crect x='10' y='3' width='3' height='3'/%3E%3C/g%3E%3Crect x='11' y='6' width='2' height='1' fill='%23FFF6DC'/%3E%3Crect x='11' y='4' width='1' height='1' fill='%233B2717'/%3E%3Crect x='1' y='3' width='2' height='1' fill='%23F6C98B'/%3E%3C/svg%3E\")";
     var host = document.createElement('div');
     host.className = 'px-deco';
     host.setAttribute('aria-hidden', 'true');
@@ -90,6 +90,20 @@
     var flies = host.querySelectorAll('.px-fly');
     flies[0].style.backgroundImage = fly;
     flies[1].style.backgroundImage = fly;
+
+    var page = document.body.getAttribute('data-page');
+    if (page === 'travel') {
+      var dog = document.createElement('i');
+      dog.className = 'px-gutter px-dog';
+      dog.style.backgroundImage = DOG;
+      host.appendChild(dog);
+    }
+    if (page === 'main') {
+      var sign = document.createElement('div');
+      sign.className = 'px-sign';
+      sign.innerHTML = '<i>333</i><i>999</i>';
+      host.appendChild(sign);
+    }
   }
 
   function boot() {

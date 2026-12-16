@@ -145,6 +145,34 @@ img{image-rendering:pixelated}
   .px-fly{width:12px;height:12px}
 }
 
+/* 侧边小装饰：小狗、333/999 路牌（都来自正文里的意象） */
+.px-gutter,.px-sign{position:fixed;z-index:1;pointer-events:none}
+.px-gutter{image-rendering:pixelated}
+.px-dog{
+  left:max(10px,calc(50% - 690px));top:40%;
+  width:96px;height:76px;background-repeat:no-repeat;background-size:100% 100%;
+  animation:pxDogHop 3.4s steps(4,end) infinite;
+}
+@keyframes pxDogHop{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.px-sign{
+  right:max(10px,calc(50% - 690px));top:34%;
+  display:flex;flex-direction:column;gap:6px;align-items:flex-start;
+  transform:rotate(-3deg);
+}
+.px-sign i{
+  display:block;padding:4px 10px;font-style:normal;font-size:12px;letter-spacing:.08em;
+  font-family:var(--px-pixel);color:#3B2717;background:var(--px-yellow-2);
+  border:3px solid var(--px-ink);box-shadow:0 3px 0 var(--px-shadow);
+  min-width:58px;text-align:center;
+}
+.px-sign i + i{background:var(--px-paper);margin-left:12px}
+.px-sign::after{
+  content:"";display:block;width:6px;height:78px;background:var(--px-ink);
+  margin:0 0 0 26px;
+}
+@media (max-width:1320px){.px-gutter,.px-sign{display:none}}
+body[data-theme="night"] .px-sign i{color:#2A1707;border-color:#120C06}
+
 /* 扫描线：默认关闭，避免压在小字上像乱码 */
 .px-scan{display:none}
 
@@ -445,10 +473,13 @@ body[data-theme="night"] .cover-title .ct-l2{
     animation:pxFloat 6s steps(14,end) infinite alternate;
   }
   body[data-page="main"] .with-margin::after{
-    background-image:url("/2025/_shared/px/sunflower.png");
-    background-size:168% auto;background-position:52% 26%;
+    background-image:url("/2025/_shared/px/desk-night.png");
+    background-size:cover;background-position:center;
   }
-  body[data-page="travel"] .with-margin::after{background-image:url("/2025/_shared/px/travel-scene.png");background-size:88% auto}
+  body[data-page="travel"] .with-margin::after{
+    background-image:url("/2025/_shared/px/car-night.png");
+    background-size:cover;background-position:center;
+  }
   body[data-page="friends"] .with-margin::after{background-image:url("/2025/_shared/px/friends-scene.png");background-size:90% auto}
   body[data-page="wall"] .with-margin::after{background-image:url("/2025/_shared/px/earth.png");background-size:70% auto}
 }
