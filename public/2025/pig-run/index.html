@@ -28,8 +28,13 @@ h1{font-size:clamp(19px,5vw,28px);font-weight:400;letter-spacing:.08em;color:#FF
 .result-copy{margin-top:8px;font-size:10px;line-height:1.8;color:#FFC6B1}
 #crashScreen{background:rgba(91,34,39,.4)}
 #crashScreen .panel{border-color:#FFC4A4}
-#crashScreen h2{font-size:18px;font-weight:400;color:#FFE0B0;letter-spacing:.04em}
-#crashScreen p{margin-top:9px;font-size:9px;color:#FFC2AD}
+#crashScreen h2,#pauseScreen h2{font-size:18px;font-weight:400;color:#FFE0B0;letter-spacing:.04em}
+#crashScreen p,#pauseScreen p{margin-top:9px;font-size:9px;color:#FFC2AD}
+#gameTools{position:absolute;top:6px;right:6px;z-index:6;display:flex;gap:5px}
+#gameTools[hidden]{display:none}
+.tool-btn{min-width:35px;height:23px;padding:2px 5px;border:2px solid rgba(255,243,214,.82);background:rgba(59,39,43,.68);color:#FFF3D6;font:inherit;font-size:8px;cursor:pointer;touch-action:none}
+.tool-btn:active{background:#FFC85E;color:#442A2C}
+@media (pointer:coarse){.tool-btn{min-width:42px;height:30px;font-size:10px}}
 #touchControls{position:absolute;inset:auto 0 7px;z-index:4;display:none;align-items:flex-end;justify-content:space-between;padding:0 9px;pointer-events:none}
 #touchControls.active{display:flex}
 .touch-left{display:flex;gap:8px}
@@ -44,13 +49,18 @@ h1{font-size:clamp(19px,5vw,28px);font-weight:400;letter-spacing:.08em;color:#FF
 <div id="game">
   <canvas id="c" width="384" height="216" tabindex="0" aria-label="小猪快跑游戏画面"></canvas>
 
+  <div id="gameTools" hidden>
+    <button class="tool-btn" id="pauseBtn" type="button" aria-label="暂停或继续">暂停</button>
+    <button class="tool-btn" id="restartBtn" type="button" aria-label="重新开始">重开</button>
+  </div>
+
   <div class="screen" id="startScreen">
     <div class="panel">
       <p class="eyebrow">18 秒 · 五段风景 · 一次日出</p>
       <h1>小猪快跑</h1>
       <p class="sub">从大海跑到日出<br>支持二段跳 · 空中障碍别跳</p>
       <button class="start-btn" id="startBtn" type="button">出发</button>
-      <p class="keys">← → / A D 移动 · 空格 / W / ↑ 跳跃<br>回车开始 · 磕碰三次自动重来</p>
+      <p class="keys">← → / A D 移动 · 空格 / W / ↑ 二段跳<br>P 暂停 · R 重开 · 回车开始 · 三次磕碰自动重来</p>
     </div>
   </div>
 
@@ -62,6 +72,15 @@ h1{font-size:clamp(19px,5vw,28px);font-weight:400;letter-spacing:.08em;color:#FF
       <p class="result-copy" id="resultCopy">一路顺风，风都在帮你</p>
       <button class="start-btn" id="againBtn" type="button">再跑一次</button>
       <p class="keys">按回车也可以重新出发</p>
+    </div>
+  </div>
+
+  <div class="screen" id="pauseScreen" hidden>
+    <div class="panel">
+      <h2>先歇一下</h2>
+      <p>进度停在这里，准备好再出发</p>
+      <button class="start-btn" id="resumeBtn" type="button">继续跑</button>
+      <p class="keys">P / Esc 继续 · R 重新开始</p>
     </div>
   </div>
 

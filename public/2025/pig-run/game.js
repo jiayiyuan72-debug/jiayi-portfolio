@@ -6,6 +6,9 @@ const startScreen = document.getElementById('startScreen');
 const resultScreen = document.getElementById('resultScreen');
 const crashScreen = document.getElementById('crashScreen');
 const touchControls = document.getElementById('touchControls');
+const pauseScreen = document.getElementById('pauseScreen');
+const gameTools = document.getElementById('gameTools');
+const pauseBtn = document.getElementById('pauseBtn');
 const W = 384;
 const H = 216;
 const GROUND = 158;
@@ -377,7 +380,7 @@ function drawHeart(x, y, filled) {
 function drawHUD() {
   for (let i = 0; i < 3; i++) drawHeart(10 + i * 18, 9, i < 3 - bumps);
   text(time.toFixed(1) + 's', W / 2, 8, 12, '#FFF5DA', 'center');
-  text(`${String(sceneIndex + 1).padStart(2, '0')} / ${scenes[sceneIndex].name}`, W - 10, 11, 8, '#FFF1D2', 'right');
+  text(`${String(sceneIndex + 1).padStart(2, '0')} / ${scenes[sceneIndex].name}`, W - 104, 11, 8, '#FFF1D2', 'right');
   const bx = 12;
   const bw = W - 24;
   const by = H - 9;
@@ -467,6 +470,8 @@ function hitObstacle(o) {
     mode = 'crashed';
     crashTimer = 1;
     crashScreen.hidden = false;
+    gameTools.hidden = true;
+    pauseScreen.hidden = true;
     touchControls.classList.remove('active');
   } else {
     invincible = 1.05;
@@ -488,10 +493,28 @@ function finishGame() {
   mode = 'finished';
   time = DURATION;
   touchControls.classList.remove('active');
+  gameTools.hidden = true;
+  pauseScreen.hidden = true;
   document.getElementById('resultMeta').textContent = `用时 ${time.toFixed(1)}s · 磕碰 ${bumps} 次`;
   document.getElementById('resultCopy').textContent = resultMessage(bumps);
   resultScreen.hidden = false;
   sfx.finish();
+}
+function togglePause() {
+  if (mode === 'running') {
+    mode = 'paused';
+    keys.left = keys.right = false;
+    jumpQueued = false;
+    pauseScreen.hidden = false;
+    pauseBtn.textContent = '继续';
+    touchControls.classList.remove('active');
+  } else if (mode === 'paused') {
+    mode = 'running';
+    pauseScreen.hidden = true;
+    pauseBtn.textContent = '暂停';
+    if (isTouch) touchControls.classList.add('active');
+    canvas.focus({ preventScroll: true });
+  }
 }
 function startGame() {
   initAudio();
@@ -521,6 +544,9 @@ function startGame() {
   startScreen.hidden = true;
   resultScreen.hidden = true;
   crashScreen.hidden = true;
+  pauseScreen.hidden = true;
+  pauseBtn.textContent = '暂停';
+  gameTools.hidden = false;
   if (isTouch) touchControls.classList.add('active');
   sfx.scene();
   canvas.focus({ preventScroll: true });
@@ -535,6 +561,7 @@ function updateParticles(dt) {
   particles = particles.filter(p => p.life > 0);
 }
 function update(dt) {
+  if (mode === 'paused') return;
   runClock += dt;
   flash = Math.max(0, flash - dt);
   shake = Math.max(0, shake - dt);
@@ -619,13 +646,22 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
-const controlledKeys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'Space', 'KeyA', 'KeyD', 'KeyW', 'Enter'];
+const controlledKeys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'Space', 'KeyA', 'KeyD', 'KeyW', 'Enter', 'KeyP', 'KeyR', 'Escape'];
 window.addEventListener('keydown', e => {
   if (controlledKeys.includes(e.code)) e.preventDefault();
   if (e.code === 'Enter') {
     if (!e.repeat && (mode === 'title' || mode === 'finished')) startGame();
     return;
   }
+  if (e.code === 'KeyR') {
+    if (!e.repeat) startGame();
+    return;
+  }
+  if (e.code === 'KeyP' || e.code === 'Escape') {
+    if (!e.repeat) togglePause();
+    return;
+  }
+  if (mode !== 'running') return;
   if (e.code === 'ArrowLeft' || e.code === 'KeyA') keys.left = true;
   if (e.code === 'ArrowRight' || e.code === 'KeyD') keys.right = true;
   if ((e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') && !e.repeat) jumpQueued = true;
@@ -637,6 +673,9 @@ window.addEventListener('keyup', e => {
 window.addEventListener('blur', () => { keys.left = keys.right = false; });
 document.getElementById('startBtn').addEventListener('click', startGame);
 document.getElementById('againBtn').addEventListener('click', startGame);
+document.getElementById('restartBtn').addEventListener('click', startGame);
+document.getElementById('pauseBtn').addEventListener('click', togglePause);
+document.getElementById('resumeBtn').addEventListener('click', togglePause);
 function bindHold(id, key) {
   const btn = document.getElementById(id);
   const down = e => {
@@ -658,7 +697,7 @@ bindHold('rightBtn', 'right');
 const jumpBtn = document.getElementById('jumpBtn');
 jumpBtn.addEventListener('pointerdown', e => {
   e.preventDefault();
-  jumpQueued = true;
+  if (mode === 'running') jumpQueued = true;
   jumpBtn.classList.add('pressed');
 });
 ['pointerup', 'pointercancel', 'pointerleave'].forEach(type => jumpBtn.addEventListener(type, () => jumpBtn.classList.remove('pressed')));
