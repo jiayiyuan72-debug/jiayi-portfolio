@@ -996,3 +996,21 @@ body[data-theme="night"] .note-item.is-wish .text{color:#5A3218}
   #dressup .dressup__stage{min-height:290px}
   #dressup .dressup__doll{width:140px}
 }
+
+/* ===== 精致衣帽间背景 + 去掉人物黑描边 ===== */
+#dressup .dressup__body{grid-template-columns:230px 1fr}
+#dressup .dressup__stage{
+  background:url("/2025/_shared/px/room.png") center 68%/cover no-repeat;
+  min-height:330px;padding:18px 10px 0;
+}
+#dressup .dressup__stage::before,#dressup .dressup__stage::after{display:none}
+#dressup .dressup__doll{width:160px;filter:drop-shadow(4px 6px 0 rgba(59,39,23,.20))}
+#dressup .dressup__doll::after{background:rgba(59,39,23,.18)}
+@media (max-width:900px){
+  #dressup .dressup__body{grid-template-columns:172px 1fr}
+  #dressup .dressup__stage{min-height:300px}
+  #dressup .dressup__doll{width:130px}
+}
+/* 人物背后一圈柔光，和背景拉开层次 */
+#dressup .dressup__doll::before{content:"";position:absolute;inset:-6% -14%;
+  background:radial-gradient(ellipse at center,rgba(255,248,228,.8),rgba(255,248,228,0) 70%);z-index:-1}
