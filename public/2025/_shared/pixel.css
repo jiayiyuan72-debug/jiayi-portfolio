@@ -283,6 +283,8 @@ body[data-theme="night"] .sheet{
   font-family:var(--px-pixel);
 }
 
+.lv-art--mail{width:64px;height:auto;image-rendering:pixelated}
+
 /* 撕纸字 -> 像素字（去掉纸片与抖动） */
 .torn{display:inline;line-height:inherit}
 .torn-char{
@@ -482,23 +484,39 @@ body[data-theme="night"] .cover-title .ct-l2{
   }
   /* 力量源泉只保留一张插图，不再叠加右侧海报 */
   body[data-page="friends"] .with-margin::after{display:none}
-  body[data-page="wall"] .with-margin::after{background-image:url("/2025/_shared/px/earth.png");background-size:70% auto}
+  /* 留言墙不放地球插图 */
+  body[data-page="wall"] .with-margin::after{display:none}
 }
 .prose{
-  position:relative;max-width:40em;padding:clamp(20px,3vw,32px);
+  position:relative;max-width:40em;
+  padding:calc(26px + clamp(18px,2.6vw,28px)) clamp(20px,3vw,32px) clamp(20px,3vw,32px);
   background:var(--px-paper);
-  border:var(--px-bd) solid var(--px-ink);
-  box-shadow:0 8px 0 var(--px-shadow);
+  border:3px solid var(--px-ink);
+  box-shadow:8px 8px 0 var(--px-shadow);
 }
+/* 复古窗口标题栏：三个方点 + 标题 + 右侧关闭 */
 .prose::before{
-  content:"小葵 · LV.999";position:absolute;left:-4px;top:-4px;transform:translateY(-100%);
-  padding:3px 10px;background:var(--px-yellow);border:var(--px-bd) solid var(--px-ink);
-  border-bottom:0;font-size:11px;letter-spacing:.08em;
+  content:"小葵 · LV.999";
+  position:absolute;left:0;right:0;top:0;height:26px;transform:none;
+  display:flex;align-items:center;padding:0 34px 0 58px;
+  background:var(--px-win,#A9C7F0);
+  border:0;border-bottom:3px solid var(--px-ink);
+  font-size:11px;letter-spacing:.08em;color:#2A1E12;
+  background-image:
+    linear-gradient(#E8646F,#E8646F),
+    linear-gradient(#F5C04E,#F5C04E),
+    linear-gradient(#7FC76A,#7FC76A);
+  background-size:9px 9px,9px 9px,9px 9px;
+  background-position:12px 8px,27px 8px,42px 8px;
+  background-repeat:no-repeat;
 }
 .prose::after{
-  content:"▼";position:absolute;right:12px;bottom:6px;font-size:11px;color:var(--px-orange);
-  animation:pxBlink 1.2s steps(2,end) infinite;
+  content:"✕";position:absolute;right:10px;top:3px;bottom:auto;
+  font-size:13px;line-height:20px;color:#2A1E12;animation:none;
 }
+body[data-page="travel"] .prose{--px-win:#F6B8C4}
+body[data-page="friends"] .prose{--px-win:#C7B9EC}
+body[data-page="wall"] .prose{--px-win:#A9C7F0}
 .prose p{font-size:14px;line-height:2.1;margin:0 0 1.4em;letter-spacing:.02em}
 .prose p:first-child{
   font-family:var(--px-font);font-size:14px;line-height:2.1;
