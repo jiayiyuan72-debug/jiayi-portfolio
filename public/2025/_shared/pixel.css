@@ -1043,10 +1043,12 @@ body[data-theme="night"] .note-item.is-wish .text{color:#5A3218}
   border-top:3px solid var(--px-ink);
 }
 @media (min-width:1080px){
-  body[data-page="main"] .with-margin{display:grid;grid-template-columns:minmax(0,40em) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start}
+  body[data-page="main"] .with-margin{display:grid;grid-template-columns:minmax(0,40em) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:stretch}
   body[data-page="main"] .with-margin .prose{max-width:none}
   body[data-page="main"] .with-margin::after{display:none}
-  body[data-page="main"] .px-game{position:sticky;top:96px;margin-top:0}
+  body[data-page="main"] .px-game{position:static;display:flex;flex-direction:column;margin-top:0}
+  body[data-page="main"] .px-game__screen{flex:1;min-height:0;aspect-ratio:auto}
+  body[data-page="main"] .px-game__hint{flex-shrink:0}
 }
 
 /* ---------------- 主旋律：标题右侧向日葵花田插画 ---------------- */
