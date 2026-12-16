@@ -21,11 +21,11 @@ const GRAVITY = 470;
 ctx.imageSmoothingEnabled = false;
 
 const scenes = [
-  { name: '大海', en: 'OCEAN', start: 0, ground: ['buoy'], air: ['gull'] },
-  { name: '沙滩', en: 'BEACH', start: 4.3, ground: ['crab', 'bucket'], air: [] },
-  { name: '雨林', en: 'FOREST', start: 8.5, ground: ['stump'], air: ['vine'] },
-  { name: '城市', en: 'CITY', start: 12.6, ground: ['cone'], air: ['sign'] },
-  { name: '日出', en: 'SUNRISE', start: 16, ground: ['rock'], air: [] }
+  { name: '大海', en: '浪花给你让路', start: 0, ground: ['buoy'], air: ['gull'] },
+  { name: '沙滩', en: '沙子软乎乎', start: 4.3, ground: ['crab', 'bucket'], air: [] },
+  { name: '雨林', en: '叶子在招手', start: 8.5, ground: ['stump'], air: ['vine'] },
+  { name: '城市', en: '穿过小灯火', start: 12.6, ground: ['cone'], air: ['sign'] },
+  { name: '日出', en: '太阳在前面', start: 16, ground: ['rock'], air: [] }
 ];
 const obstacleNames = {
   buoy: '浮标', gull: '海鸥', crab: '螃蟹', bucket: '沙桶', stump: '树桩',
@@ -47,6 +47,7 @@ let shake = 0;
 let slow = 0;
 let crashTimer = 0;
 let jumpQueued = false;
+let oinkTimer = 3.2;
 let lastFrame = performance.now();
 const pig = { x: 42, y: GROUND - PIG_H, vy: 0, onGround: true, jumps: 0 };
 const keys = { left: false, right: false };
@@ -72,9 +73,74 @@ function tone(freq, duration, type = 'square', volume = 0.055, endFreq = freq, d
   osc.start(now);
   osc.stop(now + duration + 0.03);
 }
+function pigGrunt(delay = 0, base = 150, volume = 0.055) {
+  if (!audioCtx) return;
+  const now = audioCtx.currentTime + delay;
+  const osc = audioCtx.createOscillator();
+  const filter = audioCtx.createBiquadFilter();
+  const gain = audioCtx.createGain();
+  osc.type = 'sawtooth';
+  osc.frequency.setValueAtTime(base * 1.3, now);
+  osc.frequency.exponentialRampToValueAtTime(base * 0.68, now + 0.12);
+  filter.type = 'lowpass';
+  filter.frequency.value = 620;
+  filter.Q.value = 3.2;
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(volume, now + 0.012);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.13);
+  osc.connect(filter).connect(gain).connect(audioCtx.destination);
+  osc.start(now);
+  osc.stop(now + 0.15);
+  const length = Math.floor(audioCtx.sampleRate * 0.1);
+  const buffer = audioCtx.createBuffer(1, length, audioCtx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / length);
+  const noise = audioCtx.createBufferSource();
+  const noiseFilter = audioCtx.createBiquadFilter();
+  const noiseGain = audioCtx.createGain();
+  noise.buffer = buffer;
+  noiseFilter.type = 'bandpass';
+  noiseFilter.frequency.value = 430;
+  noiseFilter.Q.value = 1.4;
+  noiseGain.gain.setValueAtTime(volume * 0.55, now);
+  noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.1);
+  noise.connect(noiseFilter).connect(noiseGain).connect(audioCtx.destination);
+  noise.start(now);
+}
+function pigSqueal() {
+  if (!audioCtx) return;
+  const now = audioCtx.currentTime;
+  const osc = audioCtx.createOscillator();
+  const vibrato = audioCtx.createOscillator();
+  const vibratoGain = audioCtx.createGain();
+  const filter = audioCtx.createBiquadFilter();
+  const gain = audioCtx.createGain();
+  osc.type = 'sawtooth';
+  osc.frequency.setValueAtTime(620, now);
+  osc.frequency.exponentialRampToValueAtTime(1380, now + 0.07);
+  osc.frequency.exponentialRampToValueAtTime(910, now + 0.2);
+  osc.frequency.exponentialRampToValueAtTime(390, now + 0.46);
+  vibrato.frequency.value = 27;
+  vibratoGain.gain.value = 85;
+  vibrato.connect(vibratoGain).connect(osc.frequency);
+  filter.type = 'lowpass';
+  filter.frequency.value = 2600;
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(0.105, now + 0.025);
+  gain.gain.exponentialRampToValueAtTime(0.065, now + 0.27);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.5);
+  osc.connect(filter).connect(gain).connect(audioCtx.destination);
+  osc.start(now);
+  vibrato.start(now);
+  osc.stop(now + 0.52);
+  vibrato.stop(now + 0.52);
+  tone(980, 0.3, 'square', 0.025, 410, 0.04);
+  pigGrunt(0.38, 115, 0.065);
+}
 const sfx = {
   jump(second = false) { tone(second ? 610 : 480, 0.1, 'square', 0.045, second ? 960 : 790); },
-  hit() { tone(145, 0.2, 'sawtooth', 0.07, 65); },
+  oink() { pigGrunt(0, 165, 0.05); pigGrunt(0.15, 128, 0.045); },
+  hit() { tone(145, 0.2, 'sawtooth', 0.055, 65); pigSqueal(); },
   scene() { tone(440, 0.18, 'sine', 0.035, 570); tone(660, 0.22, 'sine', 0.025, 720, 0.1); },
   finish() { [523, 659, 784].forEach((f, i) => tone(f, 0.22, 'square', 0.045, f * 1.03, i * 0.15)); }
 };
@@ -205,28 +271,86 @@ function drawCity() {
   }
 }
 function drawSunrise() {
-  sky('#E9846B', '#FFE5A1');
+  sky('#D97878', '#FFE9AC');
   const p = clamp((time - 16) / 2, 0, 1);
   const sy = lerp(GROUND - 8, 78, p);
-  const glow = ctx.createRadialGradient(278, sy, 5, 278, sy, 58);
-  glow.addColorStop(0, 'rgba(255,229,143,.58)');
-  glow.addColorStop(1, 'rgba(255,190,105,0)');
+  ctx.save();
+  ctx.globalAlpha = 0.28;
+  for (let i = -2; i < 8; i++) {
+    const x = wrapX(i * 91 + 12, 0.025, W + 150);
+    const y = 43 + (i % 3) * 27;
+    rect(x, y, 55, 5, '#FFF1D0');
+    rect(x + 12, y - 5, 31, 5, '#FFF1D0');
+    rect(x + 21, y - 9, 16, 4, '#FFF1D0');
+  }
+  ctx.restore();
+  ctx.save();
+  ctx.globalAlpha = 0.075 + p * 0.035;
+  for (let i = 0; i < 12; i++) {
+    const a = i * Math.PI / 6 + runClock * 0.025;
+    const da = 0.055;
+    poly([
+      [278 + Math.cos(a - da) * 34, sy + Math.sin(a - da) * 34],
+      [278 + Math.cos(a) * 145, sy + Math.sin(a) * 145],
+      [278 + Math.cos(a + da) * 34, sy + Math.sin(a + da) * 34]
+    ], '#FFF6C8');
+  }
+  ctx.restore();
+  const glow = ctx.createRadialGradient(278, sy, 5, 278, sy, 76);
+  glow.addColorStop(0, 'rgba(255,241,171,.78)');
+  glow.addColorStop(0.45, 'rgba(255,205,116,.34)');
+  glow.addColorStop(1, 'rgba(255,177,99,0)');
   ctx.fillStyle = glow;
-  ctx.fillRect(215, sy - 62, 126, 124);
-  ctx.fillStyle = '#FFF0A6';
+  ctx.fillRect(196, sy - 80, 164, 160);
+  ctx.fillStyle = '#FFF0A0';
   ctx.beginPath();
-  ctx.arc(278, sy, 25, 0, Math.PI * 2);
+  ctx.arc(278, sy, 28, 0, Math.PI * 2);
   ctx.fill();
+  ctx.fillStyle = '#FFF8C7';
+  ctx.beginPath();
+  ctx.arc(272, sy - 6, 18, 0, Math.PI * 2);
+  ctx.fill();
+  rect(259, sy - 13, 13, 3, 'rgba(255,255,226,.55)');
+  for (let i = -2; i < 10; i++) {
+    const x = wrapX(i * 79, 0.045, W + 140);
+    poly([[x, GROUND], [x + 46, 105 + (i % 3) * 8], [x + 101, GROUND]], i % 2 ? '#D59A77' : '#E0AA80');
+    poly([[x + 34, 119 + (i % 3) * 8], [x + 46, 105 + (i % 3) * 8], [x + 57, 119 + (i % 3) * 8]], '#F0BE8C');
+  }
   for (let i = -2; i < 9; i++) {
-    const x = wrapX(i * 83, 0.06, W + 140);
-    poly([[x, GROUND], [x + 53, 111 + (i % 3) * 9], [x + 112, GROUND]], i % 2 ? '#B68A68' : '#C7986F');
+    const x = wrapX(i * 91 + 28, 0.1, W + 150);
+    poly([[x, GROUND], [x + 52, 126 + (i % 2) * 9], [x + 112, GROUND]], i % 2 ? '#9E755F' : '#AD8062');
   }
-  rect(0, GROUND, W, H - GROUND, '#A96E50');
-  rect(0, GROUND, W, 6, '#E0A166');
-  for (let i = 0; i < 24; i++) {
+  const groundGradient = ctx.createLinearGradient(0, GROUND, 0, H);
+  groundGradient.addColorStop(0, '#C98B5D');
+  groundGradient.addColorStop(1, '#805047');
+  ctx.fillStyle = groundGradient;
+  ctx.fillRect(0, GROUND, W, H - GROUND);
+  rect(0, GROUND, W, 5, '#F2BB74');
+  poly([[265, GROUND], [291, GROUND], [337, H], [188, H]], 'rgba(255,201,115,.2)');
+  for (let i = 0; i < 26; i++) {
     const x = wrapX(i * 31, 0.7, W + 40);
-    rect(x, 171 + (i * 19 % 30), 6, 2, i % 2 ? '#C98B5C' : '#8E604A');
+    const y = 169 + (i * 19 % 32);
+    rect(x, y, 5 + (i % 4) * 3, 2, i % 2 ? '#E3A768' : '#9B654E');
   }
+  for (let i = 0; i < 24; i++) {
+    const x = wrapX(i * 27 + 5, 0.52, W + 40);
+    const h = 5 + (i % 4) * 2;
+    rect(x, GROUND - h, 2, h + 3, '#665345');
+    rect(x - 2, GROUND - h, 3, 3, i % 3 ? '#E9A07C' : '#FFD08A');
+    rect(x + 2, GROUND - h - 2, 3, 3, '#F7BE91');
+  }
+  ctx.save();
+  for (let i = 0; i < 18; i++) {
+    const x = (i * 53 + runClock * (3 + i % 3)) % (W + 20) - 10;
+    const y = 34 + (i * 37 % 112) + Math.sin(runClock * 1.4 + i) * 4;
+    ctx.globalAlpha = 0.28 + (i % 4) * 0.12;
+    rect(x, y, 2, 2, '#FFF4BC');
+    if (i % 5 === 0) {
+      rect(x - 2, y + 1, 6, 1, '#FFF4BC');
+      rect(x + 1, y - 2, 1, 6, '#FFF4BC');
+    }
+  }
+  ctx.restore();
 }
 const sceneDrawers = [drawSea, drawBeach, drawForest, drawCity, drawSunrise];
 function drawScene(index, alpha = 1) {
@@ -403,7 +527,7 @@ function drawBanner() {
   rect(W / 2 - 62, 31, 124, 27, 'rgba(61,38,43,.78)');
   rect(W / 2 - 62, 31, 124, 2, '#FFE0A0');
   text(scenes[sceneIndex].name, W / 2, 35, 12, '#FFF1CD', 'center');
-  text(scenes[sceneIndex].en, W / 2, 50, 6, '#EFC8AA', 'center');
+  text(scenes[sceneIndex].en, W / 2, 49, 7, '#EFC8AA', 'center');
   ctx.restore();
 }
 function nearestObstacle() {
@@ -484,10 +608,10 @@ function sceneForTime(t) {
   return idx;
 }
 function resultMessage(n) {
-  if (n === 0) return '一路顺风，风都在帮你';
-  if (n === 1) return '小磕一下，还是追到了';
-  if (n === 2) return '跌跌撞撞，但没停下';
-  return '摔了好多次，太阳还是等到了你';
+  if (n === 0) return '一路顺风，风都在偷偷推你一把';
+  if (n === 1) return '小磕一下，鼻子还是翘翘的';
+  if (n === 2) return '跌跌撞撞，也没把太阳跟丢';
+  return '摔成小猪饼，太阳还是等到你啦';
 }
 function finishGame() {
   mode = 'finished';
@@ -495,9 +619,13 @@ function finishGame() {
   touchControls.classList.remove('active');
   gameTools.hidden = true;
   pauseScreen.hidden = true;
-  document.getElementById('resultMeta').textContent = `用时 ${time.toFixed(1)}s · 磕碰 ${bumps} 次`;
+  document.getElementById('resultMeta').textContent = `跑了 ${time.toFixed(1)}s · 小猪磕碰 ${bumps} 次`;
   document.getElementById('resultCopy').textContent = resultMessage(bumps);
   resultScreen.hidden = false;
+  for (let i = 0; i < 38; i++) particles.push({
+    x: rand(90, 340), y: rand(28, 92), vx: rand(-55, 55), vy: rand(-85, -20),
+    life: rand(0.9, 1.8), size: 2 + (i % 2), color: ['#FFF0A5', '#FFC58E', '#F59AA5'][i % 3]
+  });
   sfx.finish();
 }
 function togglePause() {
@@ -533,6 +661,7 @@ function startGame() {
   slow = 0;
   crashTimer = 0;
   jumpQueued = false;
+  oinkTimer = rand(2.8, 4.4);
   pig.x = 42;
   pig.y = GROUND - PIG_H;
   pig.vy = 0;
@@ -580,6 +709,11 @@ function update(dt) {
   if (nextScene !== sceneIndex) {
     sceneIndex = nextScene;
     sfx.scene();
+  }
+  oinkTimer -= dt;
+  if (oinkTimer <= 0) {
+    sfx.oink();
+    oinkTimer = rand(4.2, 6.8);
   }
   invincible = Math.max(0, invincible - dt);
   slow = Math.max(0, slow - dt);
