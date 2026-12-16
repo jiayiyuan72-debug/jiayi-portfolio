@@ -654,7 +654,7 @@ function startGame() {
   sceneIndex = 0;
   obstacles = [];
   particles = [];
-  spawnTimer = 1.4;
+  spawnTimer = isTouch ? 1.75 : 1.4;
   invincible = 0;
   flash = 0;
   shake = 0;
@@ -668,8 +668,8 @@ function startGame() {
   pig.onGround = true;
   pig.jumps = 0;
   keys.left = keys.right = false;
-  spawnObstacle(245);
-  spawnObstacle(395);
+  spawnObstacle(isTouch ? 265 : 245);
+  spawnObstacle(isTouch ? 440 : 395);
   startScreen.hidden = true;
   resultScreen.hidden = true;
   crashScreen.hidden = true;
@@ -740,7 +740,7 @@ function update(dt) {
   spawnTimer -= dt;
   if (spawnTimer <= 0) {
     spawnObstacle();
-    spawnTimer = lerp(1.15, 0.78, progress);
+    spawnTimer = lerp(1.15, 0.78, progress) * (isTouch ? 1.3 : 1);
   }
   obstacles.forEach(o => { o.x -= speed * dt; });
   obstacles = obstacles.filter(o => o.x + o.w > -35);
