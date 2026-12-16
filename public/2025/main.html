@@ -7,21 +7,12 @@
 <meta name="description" content="主旋律：晚开的向日葵。333 天，999 天，和一个圆。">
 <meta name="theme-color" content="#C2714E">
 <script>document.documentElement.classList.add("js");</script>
-<link rel="preload" as="font" type="font/woff2" href="/2025/_shared/wenkai.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/2025/_shared/fusion-pixel.woff2" crossorigin>
 <link rel="stylesheet" href="/2025/_shared/base.css">
 <link rel="stylesheet" href="/2025/_shared/handdrawn.css">
+<link rel="stylesheet" href="/2025/_shared/pixel.css">
 </head>
 <body data-theme="dusk" data-page="main">
-
-<svg class="ui-defs" width="0" height="0" aria-hidden="true" focusable="false">
-  <defs>
-    <filter id="tornEdge" x="-14%" y="-20%" width="128%" height="146%" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency="0.026" numOctaves="2" seed="7" result="t"/>
-      <feDisplacementMap in="SourceGraphic" in2="t" scale="13" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-  </defs>
-</svg>
-
 
 <div class="sky" aria-hidden="true">
   <div class="sky-layer l-dusk"></div>
@@ -46,74 +37,13 @@
   <main class="section">
 
     <div class="sec-head has-art">
-      <p class="sec-key">A — 主旋律</p>
+      <p class="sec-key">STAGE A — 主旋律</p>
       <div>
         <h1 class="sec-title">晚开的<br>向日葵</h1>
         <p class="sec-lede">向日葵迎着晚霞开放。333 天，999 天，和一个圆。</p>
       </div>
       <div class="sec-art" aria-hidden="true">
-        <svg viewBox="6 -8 508 474" data-sunflower data-lazy="1" data-cx="258" data-cy="188" focusable="false">
-          <defs>
-            <linearGradient id="sfPetalBack" x1="50%" y1="100%" x2="50%" y2="0%">
-              <stop offset="0%" stop-color="#F3B183"/><stop offset="60%" stop-color="#F4BE90"/>
-              <stop offset="100%" stop-color="#F7CFA6"/>
-            </linearGradient>
-            <linearGradient id="sfPetalA" x1="50%" y1="100%" x2="50%" y2="0%">
-              <stop offset="0%" stop-color="#F9C88F"/><stop offset="40%" stop-color="#FBD198"/>
-              <stop offset="76%" stop-color="#FDE0AC"/><stop offset="100%" stop-color="#FFF0CE"/>
-            </linearGradient>
-            <linearGradient id="sfPetalB" x1="50%" y1="100%" x2="50%" y2="0%">
-              <stop offset="0%" stop-color="#F8C88C"/><stop offset="48%" stop-color="#FBD9A2"/>
-              <stop offset="100%" stop-color="#FFEBC4"/>
-            </linearGradient>
-            <linearGradient id="sfPetalC" x1="50%" y1="100%" x2="50%" y2="0%">
-              <stop offset="0%" stop-color="#FAD7A6"/><stop offset="52%" stop-color="#FCE2B4"/>
-              <stop offset="100%" stop-color="#FFF3D8"/>
-            </linearGradient>
-            <radialGradient id="sfDisc" cx="38%" cy="30%" r="80%">
-              <stop offset="0%" stop-color="#E3B78B"/><stop offset="38%" stop-color="#CB9A6D"/>
-              <stop offset="76%" stop-color="#B48257"/><stop offset="100%" stop-color="#A3744A"/>
-            </radialGradient>
-            <radialGradient id="sfDiscLight" cx="34%" cy="26%" r="62%">
-              <stop offset="0%" stop-color="rgba(255,252,240,.4)"/>
-              <stop offset="62%" stop-color="rgba(255,240,214,0)"/>
-              <stop offset="100%" stop-color="rgba(255,240,214,0)"/>
-            </radialGradient>
-            <radialGradient id="sfGlowA" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="rgba(250,208,144,.4)"/>
-              <stop offset="55%" stop-color="rgba(246,190,124,.12)"/>
-              <stop offset="100%" stop-color="rgba(246,190,124,0)"/>
-            </radialGradient>
-            <linearGradient id="sfStem" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#A8C6A2"/><stop offset="100%" stop-color="#7FA383"/>
-            </linearGradient>
-            <linearGradient id="sfLeaf" x1="0" y1="1" x2="1" y2="0">
-              <stop offset="0%" stop-color="#7FA383"/><stop offset="100%" stop-color="#A8C6A2"/>
-            </linearGradient>
-          </defs>
-
-          <circle class="sf-glow" cx="258" cy="188" r="250" fill="url(#sfGlowA)"/>
-
-          <g class="sf-stem">
-            <path class="sf-stem-line" d="M256 598 C 244 512 262 412 254 296"/>
-            <path class="sf-stem-glow" d="M252 596 C 240 512 258 412 250 296"/>
-            <path class="sf-leaf sf-leaf-l" d="M254 470 C 206 436 160 440 134 462 C 162 494 212 496 254 470 Z" fill="url(#sfLeaf)"/>
-            <path class="sf-leaf sf-leaf-l" d="M248 468 C 214 456 182 456 158 462" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.8" stroke-linecap="round"/>
-            <path class="sf-leaf sf-leaf-r" d="M255 532 C 300 500 344 504 370 526 C 340 552 296 556 255 532 Z" fill="url(#sfLeaf)"/>
-            <path class="sf-leaf sf-leaf-r" d="M259 530 C 292 518 324 518 348 524" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.8" stroke-linecap="round"/>
-          </g>
-
-          <g class="sf-head">
-            <g class="sf-back"></g>
-            <g class="sf-petals"></g>
-            <circle cx="258" cy="188" r="74" fill="url(#sfDisc)"/>
-            <g class="sf-seeds"></g>
-            <circle cx="258" cy="188" r="74" fill="url(#sfDiscLight)"/>
-            <g class="sf-rim"></g>
-            <circle cx="258" cy="188" r="74" fill="none" stroke="#2E2A28" stroke-width="3.6"/>
-            <path d="M195 152 A 74 74 0 0 1 314 140" fill="none" stroke="rgba(255,252,240,.6)" stroke-width="2.2" stroke-linecap="round"/>
-          </g>
-        </svg>
+        <img src="/2025/_shared/px/sunflower.png" alt="" width="75" height="104">
       </div>
     </div>
 
@@ -149,5 +79,6 @@
 
 <button class="theme-btn" data-theme-toggle type="button" aria-label="切换天色">◐ 晚霞</button>
 <script src="/2025/_shared/app.js"></script>
+<script src="/2025/_shared/pixel.js"></script>
 </body>
 </html>
