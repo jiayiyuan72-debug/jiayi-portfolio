@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#3B2717">
+<title>小猪快跑 · 18 秒追日出</title>
+<style>
+@font-face{font-family:PixelCN;src:url('/2025/_shared/fusion-pixel.woff2') format('woff2');font-display:block}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#2E1D28}
+body{font-family:PixelCN,ui-monospace,monospace;color:#FFF3D6;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center}
+#game{position:relative;width:100%;height:100%;max-width:177.7778vh;max-height:56.25vw;aspect-ratio:16/9;overflow:hidden;background:#8FC7D1;flex:none}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated;image-rendering:crisp-edges;outline:none}
+.screen{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(43,27,38,.28)}
+.screen[hidden]{display:none}
+.panel{width:min(88%,330px);padding:15px 18px 16px;text-align:center;background:rgba(55,34,43,.94);border:3px solid #FFF0C8;box-shadow:5px 5px 0 rgba(94,48,44,.62)}
+.eyebrow{font-size:8px;letter-spacing:.2em;color:#FFC77A;margin-bottom:7px}
+h1{font-size:clamp(19px,5vw,28px);font-weight:400;letter-spacing:.08em;color:#FFF0C8;text-shadow:3px 3px 0 #B75D5D;margin-bottom:8px}
+.sub{font-size:9px;line-height:1.8;color:#FFD9B0;letter-spacing:.04em}
+.start-btn{margin-top:12px;padding:8px 24px;border:3px solid #5B3035;background:#FFC85E;color:#4A292B;box-shadow:4px 4px 0 #B9634F;font:inherit;font-size:12px;cursor:pointer}
+.start-btn:hover{background:#FFE08A;transform:translateY(-1px)}
+.start-btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #B9634F}
+.start-btn:focus-visible{outline:3px solid #FFF6DC;outline-offset:3px}
+.keys{margin-top:10px;font-size:8px;line-height:1.8;color:#DDBFB0}
+.result-title{color:#FFE084;font-size:clamp(20px,5vw,28px);text-shadow:3px 3px 0 #B75D5D}
+.result-meta{margin-top:9px;font-size:11px;color:#FFF0D0}
+.result-copy{margin-top:8px;font-size:10px;line-height:1.8;color:#FFC6B1}
+#crashScreen{background:rgba(91,34,39,.4)}
+#crashScreen .panel{border-color:#FFC4A4}
+#crashScreen h2{font-size:18px;font-weight:400;color:#FFE0B0;letter-spacing:.04em}
+#crashScreen p{margin-top:9px;font-size:9px;color:#FFC2AD}
+#touchControls{position:absolute;inset:auto 0 7px;z-index:4;display:none;align-items:flex-end;justify-content:space-between;padding:0 9px;pointer-events:none}
+#touchControls.active{display:flex}
+.touch-left{display:flex;gap:8px}
+.touch-btn{width:46px;height:46px;border:3px solid rgba(255,243,214,.88);background:rgba(59,39,43,.58);color:#FFF3D6;box-shadow:3px 3px 0 rgba(59,39,43,.35);font:inherit;font-size:17px;pointer-events:auto;touch-action:none}
+.touch-btn.jump{width:54px;background:rgba(255,166,108,.68);color:#442A2C;font-size:14px}
+.touch-btn.pressed{transform:translate(2px,2px);background:rgba(255,216,126,.82);color:#442A2C;box-shadow:1px 1px 0 rgba(59,39,43,.35)}
+@media (pointer:fine){#touchControls{display:none!important}}
+@media (max-height:230px){.panel{padding:10px 14px 11px}.keys{margin-top:7px}.start-btn{margin-top:8px;padding:6px 20px}.sub{font-size:8px}h1{margin-bottom:5px}}
+</style>
+</head>
+<body>
+<div id="game">
+  <canvas id="c" width="384" height="216" tabindex="0" aria-label="小猪快跑游戏画面"></canvas>
+
+  <div class="screen" id="startScreen">
+    <div class="panel">
+      <p class="eyebrow">18 秒 · 五段风景 · 一次日出</p>
+      <h1>小猪快跑</h1>
+      <p class="sub">从大海跑到日出<br>地面障碍要跳，空中障碍别跳</p>
+      <button class="start-btn" id="startBtn" type="button">出发</button>
+      <p class="keys">← → / A D 移动 · 空格 / W / ↑ 跳跃<br>回车开始 · 磕碰三次自动重来</p>
+    </div>
+  </div>
+
+  <div class="screen" id="resultScreen" hidden>
+    <div class="panel">
+      <p class="eyebrow">SUNRISE REACHED</p>
+      <h1 class="result-title">追到日出了</h1>
+      <p class="result-meta" id="resultMeta">用时 18.0s · 磕碰 0 次</p>
+      <p class="result-copy" id="resultCopy">一路顺风，风都在帮你</p>
+      <button class="start-btn" id="againBtn" type="button">再跑一次</button>
+      <p class="keys">按回车也可以重新出发</p>
+    </div>
+  </div>
+
+  <div class="screen" id="crashScreen" hidden>
+    <div class="panel">
+      <h2>摔了三次，重来一次</h2>
+      <p>1 秒后自动回到大海</p>
+    </div>
+  </div>
+
+  <div id="touchControls" aria-label="触屏操作">
+    <div class="touch-left">
+      <button class="touch-btn" id="leftBtn" type="button" aria-label="向左">◀</button>
+      <button class="touch-btn" id="rightBtn" type="button" aria-label="向右">▶</button>
+    </div>
+    <button class="touch-btn jump" id="jumpBtn" type="button" aria-label="跳跃">跳</button>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1064,3 +1064,15 @@ body[data-page="main"] .sec-art img{
   body[data-page="main"] .sec-head.has-art{grid-template-columns:minmax(0,1fr)}
   body[data-page="main"] .sec-head.has-art .sec-art{width:100%;max-width:none;justify-self:stretch;margin:14px 0 0}
 }
+
+/* ---------------- 旅行：正文右侧嵌入小猪跑酷 ---------------- */
+.px-game__screen--wide{aspect-ratio:16/9}
+@media (min-width:1080px){
+  body[data-page="travel"] #travelIntro .with-margin{display:grid;grid-template-columns:minmax(0,40em) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start}
+  body[data-page="travel"] #travelIntro .with-margin .prose{max-width:none}
+  body[data-page="travel"] #travelIntro .with-margin::after{display:none}
+  body[data-page="travel"] #travelIntro .px-game{position:sticky;top:96px;margin-top:0}
+}
+@media (max-width:760px){
+  body[data-page="travel"] .px-game__hint{padding-left:68px}
+}
