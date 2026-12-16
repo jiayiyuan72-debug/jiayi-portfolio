@@ -34,6 +34,7 @@
     position: fixed; inset: 0; display: block; width: 100%; height: 100%;
     image-rendering: pixelated;
     image-rendering: crisp-edges;
+    touch-action: none;
   }
 
   #ui { position: fixed; inset: 0; pointer-events: none; z-index: 10; }
@@ -943,7 +944,15 @@
     }
   }
   window.addEventListener('pointermove', onPointerMove, { passive: true });
-  window.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+  window.addEventListener('pointerdown', onPointerMove, { passive: true });
+  function onTouchAim(e) {
+    const t = e.touches[0] || e.changedTouches[0];
+    if (!t) return;
+    onPointerMove(t);
+    if (e.cancelable && !e.target.closest?.('button')) e.preventDefault();
+  }
+  window.addEventListener('touchstart', onTouchAim, { passive: false });
+  window.addEventListener('touchmove', onTouchAim, { passive: false });
 
   function updateAim(dt) {
     const { baseX, baseY } = geom();
