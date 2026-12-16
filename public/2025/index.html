@@ -61,11 +61,26 @@
     <div class="cover-art">
       <img class="px-planet" src="/2025/_shared/px/earth.png" alt="" width="95" height="96" aria-hidden="true">
 
-      <div class="px-stage-kui">
-        <div class="kui-bubble" role="status" aria-live="polite">嗨，我是小葵</div>
-        <button class="kui" type="button" aria-label="和小葵打招呼">
-          <img src="/2025/_shared/px/kui-idle.png" alt="像素风的小葵，举着一朵向日葵" width="86" height="132">
-        </button>
+      <div class="dressup" id="dressup">
+        <div class="dressup__bar"><i></i><i></i><i></i><span>XIAOKUI · DRESS UP</span><b>✕</b></div>
+        <div class="dressup__body">
+          <div class="dressup__stage">
+            <div class="kui-bubble" role="status" aria-live="polite">嗨，我是小葵</div>
+            <button class="kui dressup__doll" type="button" aria-label="和小葵打招呼"></button>
+          </div>
+          <div class="dressup__panel">
+            <div class="dressup__tabs" role="tablist" aria-label="换装分类"></div>
+            <div class="dressup__opts"></div>
+            <div class="dressup__info"></div>
+          </div>
+        </div>
+        <div class="dressup__foot">
+          <span>NAME: 小葵 · MOOD: HAPPY</span>
+          <div class="dressup__acts">
+            <button type="button" class="dressup__btn" data-act="random">随机一套</button>
+            <button type="button" class="dressup__btn" data-act="reset">重置</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -120,6 +135,7 @@
 
 <script src="/2025/_shared/app.js"></script>
 <script src="/2025/_shared/kui.js"></script>
+<script src="/2025/_shared/dressup.js"></script>
 <script src="/2025/_shared/pixel.js"></script>
 <script>
 (function () {
