@@ -98,6 +98,25 @@
       dog.style.backgroundImage = DOG;
       host.appendChild(dog);
     }
+
+    /* 侧栏像素小图标：爱心 / 星星 / 音符 */
+    var HEART = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 6' shape-rendering='crispEdges'%3E%3Cg fill='%23E8646F'%3E%3Crect x='1' y='0' width='2' height='1'/%3E%3Crect x='5' y='0' width='2' height='1'/%3E%3Crect x='0' y='1' width='8' height='2'/%3E%3Crect x='1' y='3' width='6' height='1'/%3E%3Crect x='2' y='4' width='4' height='1'/%3E%3Crect x='3' y='5' width='2' height='1'/%3E%3C/g%3E%3Crect x='1' y='1' width='1' height='1' fill='%23FF9AA5'/%3E%3C/svg%3E\")";
+    var STAR = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cg fill='%23F5C04E'%3E%3Crect x='3' y='0' width='2' height='2'/%3E%3Crect x='2' y='2' width='4' height='1'/%3E%3Crect x='0' y='3' width='8' height='2'/%3E%3Crect x='1' y='5' width='6' height='1'/%3E%3Crect x='2' y='6' width='4' height='1'/%3E%3Crect x='1' y='7' width='2' height='1'/%3E%3Crect x='5' y='7' width='2' height='1'/%3E%3C/g%3E%3C/svg%3E\")";
+    var NOTE = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cg fill='%237FA8E0'%3E%3Crect x='4' y='0' width='3' height='1'/%3E%3Crect x='5' y='1' width='2' height='1'/%3E%3Crect x='4' y='1' width='1' height='5'/%3E%3Crect x='2' y='5' width='3' height='2'/%3E%3Crect x='1' y='6' width='1' height='1'/%3E%3C/g%3E%3C/svg%3E\")";
+    var sets = {
+      cover: [STAR, HEART, NOTE, STAR],
+      main: [STAR, NOTE, HEART, STAR],
+      travel: [NOTE, STAR, HEART, NOTE],
+      friends: [HEART, STAR, NOTE, HEART],
+      wall: [HEART, NOTE, STAR, HEART]
+    };
+    var list = sets[page] || sets.main;
+    ['i-l1', 'i-l2', 'i-r1', 'i-r2'].forEach(function (cls, i) {
+      var el = document.createElement('i');
+      el.className = 'px-icon ' + cls;
+      el.style.backgroundImage = list[i];
+      host.appendChild(el);
+    });
   }
 
   function boot() {

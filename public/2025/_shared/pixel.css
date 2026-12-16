@@ -285,6 +285,31 @@ body[data-theme="night"] .sheet{
 
 .lv-art--mail{width:64px;height:auto;image-rendering:pixelated}
 
+/* 力量源泉：插图挪到文字右侧，正好填掉留白 */
+.px-friends-scene--side{margin:clamp(16px,3vh,40px) auto 0}
+@media (min-width:1080px){
+  .with-margin--friends{display:grid;grid-template-columns:minmax(0,40em) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start}
+  .with-margin--friends .prose{max-width:none}
+  .px-friends-scene--side{position:sticky;top:96px;margin-top:0}
+}
+
+/* 复古双描边：纸张外再套一圈细框 */
+@media (min-width:900px){
+  .sheet{outline:3px solid var(--px-ink);outline-offset:8px}
+}
+
+/* 侧栏小图标：爱心 / 星星 / 音符（像素素材） */
+.px-icon{
+  position:fixed;z-index:1;width:32px;height:32px;pointer-events:none;
+  background-repeat:no-repeat;background-size:100% 100%;image-rendering:pixelated;
+  animation:pxFloat 5s steps(10,end) infinite alternate;
+}
+.px-icon.i-l1{left:max(12px,calc(50% - 692px));top:24%}
+.px-icon.i-l2{left:max(12px,calc(50% - 686px));top:62%;animation-delay:-2s}
+.px-icon.i-r1{right:max(12px,calc(50% - 692px));top:26%;animation-delay:-1s}
+.px-icon.i-r2{right:max(12px,calc(50% - 686px));top:64%;animation-delay:-3s}
+@media (max-width:1320px){.px-icon{display:none}}
+
 /* 撕纸字 -> 像素字（去掉纸片与抖动） */
 .torn{display:inline;line-height:inherit}
 .torn-char{
