@@ -29,10 +29,10 @@
   --px-shadow:rgba(59,39,23,.22);
 
   --px-bd:4px;
-  /* 像素字体只用于大字号与纯英文/数字：12px 的整数倍才清晰 */
+  /* 像素字体全站使用；12px 整数倍最清晰，正文用 14px 也可读 */
   --px-pixel:"Fusion","PingFang SC","Hiragino Sans GB",monospace;
   --px-body:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
-  --px-font:var(--px-body);
+  --px-font:var(--px-pixel);
 
   /* 覆盖旧变量，让原有布局直接吃到像素配色 */
   --ink:var(--px-ink);
@@ -480,7 +480,8 @@ body[data-theme="night"] .cover-title .ct-l2{
     background-image:url("/2025/_shared/px/car-night.png");
     background-size:cover;background-position:center;
   }
-  body[data-page="friends"] .with-margin::after{background-image:url("/2025/_shared/px/friends-scene.png");background-size:90% auto}
+  /* 力量源泉只保留一张插图，不再叠加右侧海报 */
+  body[data-page="friends"] .with-margin::after{display:none}
   body[data-page="wall"] .with-margin::after{background-image:url("/2025/_shared/px/earth.png");background-size:70% auto}
 }
 .prose{
@@ -500,7 +501,7 @@ body[data-theme="night"] .cover-title .ct-l2{
 }
 .prose p{font-size:14px;line-height:2.1;margin:0 0 1.4em;letter-spacing:.02em}
 .prose p:first-child{
-  font-family:var(--px-body);font-size:14px;line-height:2.1;
+  font-family:var(--px-font);font-size:14px;line-height:2.1;
   border-bottom:2px dashed var(--rule-soft);padding-bottom:1em;
 }
 .prose p:last-child{margin-bottom:.2em}
@@ -560,13 +561,18 @@ body[data-theme="night"] .theme-btn{background:var(--px-yellow);color:#2A1707;bo
 .bleed{margin-left:calc(-1 * var(--pad) + 2px);margin-right:calc(-1 * var(--pad) + 2px)}
 .pwall{columns:4;column-gap:clamp(10px,1.4vw,16px);margin-top:clamp(8px,1.4vw,14px)}
 .pshot{
-  background:var(--px-paper);padding:8px 8px 10px;margin:0 0 clamp(12px,1.6vw,18px);
-  border:var(--px-bd) solid var(--px-ink);box-shadow:0 5px 0 var(--px-shadow);
+  background:var(--px-paper);padding:6px;margin:0 0 clamp(12px,1.6vw,18px);
+  border:4px solid var(--px-ink);
+  box-shadow:6px 6px 0 var(--px-shadow);
   rotate:0!important;
   transition:transform .12s steps(2,end),box-shadow .12s steps(2,end);
 }
-.pshot:hover{transform:translateY(-3px);box-shadow:0 8px 0 var(--px-shadow);rotate:0!important}
-.pshot img{image-rendering:auto;filter:none!important;transition:none}
+.pshot:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--px-shadow);rotate:0!important}
+.pshot img{
+  image-rendering:auto;filter:none!important;transition:none;
+  display:block;width:100%;height:auto;  /* 竖图保持竖构图，不裁成横图 */
+  border:2px solid var(--px-ink);background:var(--px-paper-2);
+}
 .pshot::after{display:none!important}
 .pshot::before{display:none!important}
 .wall-head{margin-bottom:14px}
@@ -620,7 +626,7 @@ body[data-theme="night"] .theme-btn{background:var(--px-yellow);color:#2A1707;bo
   min-height:clamp(280px,40vh,420px);
   display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(10px,2vw,26px);
   padding:clamp(12px,2.4vw,26px);
-  background:url("/2025/_shared/px/travel-scene.png") center/cover no-repeat;
+  background:url("/2025/_shared/px/travel-collage.png") center/cover no-repeat;
   image-rendering:pixelated;
 }
 .scene::before{
@@ -653,6 +659,17 @@ body[data-theme="night"] .theme-btn{background:var(--px-yellow);color:#2A1707;bo
 .px-dust i:nth-child(3){left:24px;bottom:2px;animation-delay:.36s}
 @keyframes pxDust{0%{opacity:.9;transform:translate(0,0)}100%{opacity:0;transform:translate(-10px,-16px)}}
 
+/* 小葵不再站在插画上，改在页面左下角 */
+#travelIntro{position:relative}
+.px-kui-corner{
+  position:absolute;left:clamp(14px,3vw,44px);bottom:0;z-index:6;
+  width:clamp(44px,5vw,64px);pointer-events:none;
+}
+.px-kui-corner img{width:100%;display:block;image-rendering:pixelated;
+  filter:drop-shadow(4px 4px 0 rgba(59,39,23,.18))}
+/* 送花按钮往右让出小人的位置 */
+body[data-page="travel"] .sun-send{margin-left:clamp(64px,8vw,104px)}
+
 /* 旧的奔跑场景与小狗：像素版里不再出现 */
 .scene-art,.dog,.fly,.scene-vignette{display:none!important}
 
@@ -663,8 +680,8 @@ body[data-theme="night"] .theme-btn{background:var(--px-yellow);color:#2A1707;bo
   background:var(--px-paper-2)!important;padding:clamp(18px,3vw,34px) 0 8px!important;
 }
 .band::before{display:none!important}
-.energy{width:min(940px,100%);margin:0 auto;display:grid;place-items:center;aspect-ratio:auto!important}
-.px-friends-scene{width:100%;max-width:920px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:14px}
+.energy{width:min(720px,100%);margin:0 auto;display:grid;place-items:center;aspect-ratio:auto!important}
+.px-friends-scene{width:100%;max-width:680px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:14px}
 .px-friends-scene img{
   width:100%;display:block;image-rendering:pixelated;
   border:var(--px-bd) solid var(--px-ink);box-shadow:10px 10px 0 var(--px-shadow);

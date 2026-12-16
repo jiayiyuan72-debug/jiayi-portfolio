@@ -98,12 +98,6 @@
       dog.style.backgroundImage = DOG;
       host.appendChild(dog);
     }
-    if (page === 'main') {
-      var sign = document.createElement('div');
-      sign.className = 'px-sign';
-      sign.innerHTML = '<i>333</i><i>999</i>';
-      host.appendChild(sign);
-    }
   }
 
   function boot() {
