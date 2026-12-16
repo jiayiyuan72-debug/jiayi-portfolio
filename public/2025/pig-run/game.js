@@ -506,10 +506,15 @@ function drawHeart(x, y, filled) {
   }));
   if (filled) rect(x + 4, y + 2, 2, 2, '#FFD5CE');
 }
+function speedBoost() {
+  return 1 + clamp((pig.x - 42) / 200, 0, 1) * 0.12;
+}
 function drawHUD() {
   for (let i = 0; i < 3; i++) drawHeart(10 + i * 18, 9, i < 3 - bumps);
   text(time.toFixed(2) + 's', W / 2, 8, 11, '#FFF5DA', 'center');
   if (penaltyNotice > 0) text('+0.5s', W / 2, 23, 7, '#FFD07A', 'center');
+  const boostPercent = Math.round((speedBoost() - 1) * 100);
+  if (mode === 'running' && boostPercent > 0) text('加速 +' + boostPercent + '%', 12, H - 23, 7, '#FFF0A8', 'left');
   text(`${String(sceneIndex + 1).padStart(2, '0')} / ${scenes[sceneIndex].name}`, W - 104, 11, 8, '#FFF1D2', 'right');
   const bx = 12;
   const bw = W - 24;
@@ -835,7 +840,7 @@ function update(dt) {
   }
   invincible = Math.max(0, invincible - dt);
   slow = Math.max(0, slow - dt);
-  const speed = lerp(74, 122, progress) * (slow > 0 ? 0.52 : 1);
+  const speed = lerp(74, 122, progress) * speedBoost() * (slow > 0 ? 0.52 : 1);
   world += speed * dt;
   if (keys.left) pig.x -= MOVE_SPEED * dt;
   if (keys.right) pig.x += MOVE_SPEED * dt;
