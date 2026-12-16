@@ -702,16 +702,9 @@ body[data-theme="night"] .theme-btn{background:var(--px-yellow);color:#2A1707;bo
 .px-dust i:nth-child(3){left:24px;bottom:2px;animation-delay:.36s}
 @keyframes pxDust{0%{opacity:.9;transform:translate(0,0)}100%{opacity:0;transform:translate(-10px,-16px)}}
 
-/* 小葵不再站在插画上，改在页面左下角 */
+/* 旅行正文不再放左下角小人 */
 #travelIntro{position:relative}
-.px-kui-corner{
-  position:absolute;left:clamp(14px,3vw,44px);bottom:0;z-index:6;
-  width:clamp(44px,5vw,64px);pointer-events:none;
-}
-.px-kui-corner img{width:100%;display:block;image-rendering:pixelated;
-  filter:drop-shadow(4px 4px 0 rgba(59,39,23,.18))}
-/* 送花按钮往右让出小人的位置 */
-body[data-page="travel"] .sun-send{margin-left:clamp(64px,8vw,104px)}
+body[data-page="travel"] .sun-send{margin-left:0}
 
 /* 旧的奔跑场景与小狗：像素版里不再出现 */
 .scene-art,.dog,.fly,.scene-vignette{display:none!important}
@@ -1068,10 +1061,12 @@ body[data-page="main"] .sec-art img{
 /* ---------------- 旅行：正文右侧嵌入小猪跑酷 ---------------- */
 .px-game__screen--wide{aspect-ratio:16/9}
 @media (min-width:1080px){
-  body[data-page="travel"] #travelIntro .with-margin{display:grid;grid-template-columns:minmax(0,40em) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start}
+  body[data-page="travel"] #travelIntro .with-margin{display:grid;grid-template-columns:minmax(0,40em) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:stretch}
   body[data-page="travel"] #travelIntro .with-margin .prose{max-width:none}
   body[data-page="travel"] #travelIntro .with-margin::after{display:none}
-  body[data-page="travel"] #travelIntro .px-game{position:sticky;top:96px;margin-top:0}
+  body[data-page="travel"] #travelIntro .px-game{position:static;display:flex;flex-direction:column;margin-top:0}
+  body[data-page="travel"] #travelIntro .px-game__screen{flex:1;min-height:0;aspect-ratio:auto}
+  body[data-page="travel"] #travelIntro .px-game__hint{flex-shrink:0}
 }
 @media (max-width:760px){
   body[data-page="travel"] .px-game__hint{padding-left:68px}
@@ -1088,6 +1083,7 @@ body[data-page="friends"] .friend-quiz-section .wall-head h2{font-size:clamp(20p
 body[data-page="friends"] .friend-quiz-section .wall-head .hint{max-width:12em;text-align:right}
 .px-game__screen--quiz{aspect-ratio:4/5;background:#F8DDB9}
 @media (min-width:1080px){
+  body[data-page="friends"] .with-margin--friends{align-items:stretch}
   body[data-page="friends"] .friend-quiz-section{margin-top:0}
 }
 @media (max-width:760px){
