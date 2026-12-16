@@ -461,7 +461,14 @@
       this.nextNoteAt = this.ctx.currentTime + 1.4;
     }
     resume() {
-      if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+      if (!this.ctx) return;
+      if (this.ctx.state === 'suspended') this.ctx.resume();
+      // iOS 需要在直接触摸事件中播放一次静音缓冲，才会解锁音频输出
+      const buffer = this.ctx.createBuffer(1, 1, this.ctx.sampleRate);
+      const source = this.ctx.createBufferSource();
+      source.buffer = buffer;
+      source.connect(this.master);
+      source.start(0);
     }
     setMuted(m) {
       this.muted = m;
@@ -944,15 +951,23 @@
     }
   }
   window.addEventListener('pointermove', onPointerMove, { passive: true });
-  window.addEventListener('pointerdown', onPointerMove, { passive: true });
+  function onPointerDown(e) {
+    onPointerMove(e);
+    if (e.pointerId !== undefined) {
+      try { cvs.setPointerCapture(e.pointerId); } catch (_) {}
+    }
+  }
+  cvs.addEventListener('pointerdown', onPointerDown, { passive: true });
+  cvs.addEventListener('pointermove', onPointerMove, { passive: true });
   function onTouchAim(e) {
     const t = e.touches[0] || e.changedTouches[0];
     if (!t) return;
     onPointerMove(t);
-    if (e.cancelable && !e.target.closest?.('button')) e.preventDefault();
+    if (e.cancelable) e.preventDefault();
   }
-  window.addEventListener('touchstart', onTouchAim, { passive: false });
-  window.addEventListener('touchmove', onTouchAim, { passive: false });
+  cvs.addEventListener('touchstart', onTouchAim, { passive: false });
+  cvs.addEventListener('touchmove', onTouchAim, { passive: false });
+  cvs.addEventListener('touchend', onTouchAim, { passive: false });
 
   function updateAim(dt) {
     const { baseX, baseY } = geom();
@@ -2128,17 +2143,27 @@
   G.headAngle = -Math.PI / 2;
   G.targetAngle = -Math.PI / 2;
 
-  document.getElementById('startBtn').addEventListener('click', startGame);
-  document.getElementById('againBtn').addEventListener('click', () => {
-    resultEl.classList.remove('show');
-    startGame();
-  });
-  soundBtn.addEventListener('click', () => {
+  const startBtn = document.getElementById('startBtn');
+  const againBtn = document.getElementById('againBtn');
+  startBtn.addEventListener('click', startGame);
+  againBtn.addEventListener('click', startGame);
+  function toggleSound() {
     const m = !sound.muted;
     sound.setMuted(m);
     soundBtn.classList.toggle('muted', m);
     if (!m) { sound.init(); sound.resume(); }
-  });
+  }
+  soundBtn.addEventListener('click', toggleSound);
+  function bindTouchButton(button, action) {
+    button.addEventListener('touchend', e => {
+      e.preventDefault();
+      e.stopPropagation();
+      action();
+    }, { passive: false });
+  }
+  bindTouchButton(startBtn, startGame);
+  bindTouchButton(againBtn, startGame);
+  bindTouchButton(soundBtn, toggleSound);
 
   requestAnimationFrame(frame);
 })();
