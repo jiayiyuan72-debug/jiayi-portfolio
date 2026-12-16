@@ -903,3 +903,58 @@ body[data-theme="night"] .note-item.is-wish .text{color:#5A3218}
 /* 关卡卡片：右上角只留小元素，不再放大插图 */
 .px-level-grid a{position:relative}
 .lv-el{position:absolute;right:12px;top:12px;width:22px;height:22px;image-rendering:pixelated;opacity:.95}
+
+/* ===== 换装面板：暖色衣帽间，填满右上区域 ===== */
+.dressup{width:min(100%,460px);background:var(--px-paper);box-shadow:10px 10px 0 var(--px-shadow)}
+.dressup__bar{background:var(--px-yellow)}
+.dressup__body{grid-template-columns:190px 1fr}
+.dressup__stage{
+  min-height:290px;padding:30px 14px 0;border-right:3px solid var(--px-ink);
+  background:
+    linear-gradient(to bottom, rgba(0,0,0,0) 68%, #E8C79A 68%, #E8C79A 100%),
+    radial-gradient(#EFD9AE 1.5px, transparent 1.6px) 0 0/14px 14px,
+    #FFF1D6;
+}
+.dressup__stage::before{content:"";position:absolute;left:0;right:0;bottom:0;height:32%;
+  background:repeating-linear-gradient(to bottom,transparent 0 12px,rgba(59,39,23,.12) 12px 13px);pointer-events:none}
+.dressup__stage::after{content:"";position:absolute;left:50%;bottom:6px;transform:translateX(-50%);
+  width:120px;height:14px;background:#EF6F51;box-shadow:inset 0 3px 0 #F8A38B,inset 0 -3px 0 #C9523A;z-index:1}
+.dressup__doll{width:150px;position:relative;z-index:2;filter:drop-shadow(4px 4px 0 rgba(59,39,23,.15))}
+.dressup__stage .kui-bubble{top:8px;background:var(--px-paper);z-index:3}
+.dressup__panel{background:#FFF9EA}
+.dressup__opts button{background:#FFFDF4;border-color:#D9B48A}
+.dressup__opts button.on{background:var(--px-yellow);border-color:var(--px-ink)}
+.dressup__tabs button.on{background:#EF6F51;color:#FFFCF0}
+.dressup__info{color:#7A5A3A}
+.dressup__foot{background:#FFF1D6}
+@media(min-width:1080px){.cover-art{max-width:480px}}
+/* 面板内的气泡改为文档流，避免绝对定位溢出到标题上 */
+.dressup__stage{display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.dressup__stage .kui-bubble{position:static;transform:none;opacity:1;white-space:nowrap;
+  font-size:11px;padding:4px 8px;margin:0 0 10px;right:auto;left:auto;box-shadow:3px 3px 0 var(--px-shadow)}
+
+/* ===== 换装面板排版：网格对齐 ===== */
+.dressup__panel{gap:10px;padding:12px}
+.dressup__tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.dressup__tabs button{padding:5px 0;text-align:center;white-space:nowrap;font-size:11px}
+.dressup__opts{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;align-content:start}
+.dressup__opts button{padding:6px 0;text-align:center;white-space:nowrap;font-size:11px}
+.dressup__info{display:grid;grid-template-columns:3em 1fr;gap:3px 10px;font-size:10px;line-height:1.8;margin-top:auto;padding-top:10px;border-top:2px dashed #E3CBA6}
+.dressup__info .di-t{grid-column:1/-1;letter-spacing:.12em;margin-bottom:2px}
+.dressup__info .di-k{color:#A98B62}
+.dressup__info .di-v{color:#2A1E12}
+.dressup__foot{flex-wrap:nowrap;white-space:nowrap;font-size:10px;gap:10px}
+.dressup__foot .dressup__acts{flex:none}
+.dressup__btn{white-space:nowrap}
+@media (max-width:900px){
+  .dressup__body{grid-template-columns:150px 1fr}
+  .dressup__doll{width:122px}
+  .dressup__stage{min-height:260px;padding:24px 8px 0}
+  .dressup__tabs button{font-size:10px;padding:5px 0}
+  .dressup__opts button{font-size:10px;padding:5px 0}
+  .dressup__panel{padding:10px}
+  .dressup__foot span{font-size:9px}
+}
+/* DOLL INFO 沿用文本行：标签均为两字，天然对齐 */
+.dressup__info{display:block;border-top:2px dashed #E3CBA6;padding-top:10px;line-height:2}
+.dressup__info b{display:block;letter-spacing:.12em;margin-bottom:2px}
