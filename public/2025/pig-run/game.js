@@ -12,7 +12,7 @@ const pauseBtn = document.getElementById('pauseBtn');
 const W = 384;
 const H = 216;
 const GROUND = 158;
-const DURATION = 18;
+const TARGET_DISTANCE = 1764;
 const PIG_W = 22;
 const PIG_H = 20;
 const MOVE_SPEED = 108;
@@ -22,10 +22,10 @@ ctx.imageSmoothingEnabled = false;
 
 const scenes = [
   { name: '大海', en: '浪花给你让路', start: 0, ground: ['buoy'], air: ['gull'] },
-  { name: '沙滩', en: '沙子软乎乎', start: 4.3, ground: ['crab', 'bucket'], air: [] },
-  { name: '雨林', en: '叶子在招手', start: 8.5, ground: ['stump'], air: ['vine'] },
-  { name: '城市', en: '穿过小灯火', start: 12.6, ground: ['cone'], air: ['sign'] },
-  { name: '日出', en: '太阳在前面', start: 16, ground: ['rock'], air: [] }
+  { name: '沙滩', en: '沙子软乎乎', start: 4.3 / 18, ground: ['crab', 'bucket'], air: [] },
+  { name: '雨林', en: '叶子在招手', start: 8.5 / 18, ground: ['stump'], air: ['vine'] },
+  { name: '城市', en: '穿过小灯火', start: 12.6 / 18, ground: ['cone'], air: ['sign'] },
+  { name: '日出', en: '太阳在前面', start: 16 / 18, ground: ['rock'], air: [] }
 ];
 const obstacleNames = {
   buoy: '浮标', gull: '海鸥', crab: '螃蟹', bucket: '沙桶', stump: '树桩',
@@ -36,6 +36,7 @@ let mode = 'title';
 let time = 0;
 let world = 0;
 let runClock = 0;
+let sceneElapsed = 0;
 let bumps = 0;
 let sceneIndex = 0;
 let obstacles = [];
@@ -52,6 +53,10 @@ let lastFrame = performance.now();
 const pig = { x: 42, y: GROUND - PIG_H, vy: 0, onGround: true, jumps: 0 };
 const keys = { left: false, right: false };
 const isTouch = matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 0;
+const NICK_KEY = 'xk-pig-runner-nickname';
+let resultToken = 0;
+let currentScoreMs = 0;
+let submittingScore = false;
 
 let audioCtx = null;
 function initAudio() {
@@ -272,7 +277,7 @@ function drawCity() {
 }
 function drawSunrise() {
   sky('#D97878', '#FFE9AC');
-  const p = clamp((time - 16) / 2, 0, 1);
+  const p = clamp((world / TARGET_DISTANCE - scenes[4].start) / (1 - scenes[4].start), 0, 1);
   const sy = lerp(GROUND - 8, 78, p);
   ctx.save();
   ctx.globalAlpha = 0.28;
@@ -360,10 +365,9 @@ function drawScene(index, alpha = 1) {
   ctx.restore();
 }
 function drawBackground() {
-  const elapsed = time - scenes[sceneIndex].start;
-  if (sceneIndex > 0 && elapsed < 0.65) {
+  if (sceneIndex > 0 && sceneElapsed < 0.65) {
     drawScene(sceneIndex - 1, 1);
-    drawScene(sceneIndex, elapsed / 0.65);
+    drawScene(sceneIndex, sceneElapsed / 0.65);
   } else {
     drawScene(sceneIndex, 1);
   }
@@ -371,7 +375,7 @@ function drawBackground() {
 
 function drawStreaks() {
   if (mode !== 'running') return;
-  const p = time / DURATION;
+  const p = world / TARGET_DISTANCE;
   ctx.save();
   ctx.globalAlpha = 0.22 + p * 0.18;
   for (let i = 0; i < 10; i++) {
@@ -503,7 +507,7 @@ function drawHeart(x, y, filled) {
 }
 function drawHUD() {
   for (let i = 0; i < 3; i++) drawHeart(10 + i * 18, 9, i < 3 - bumps);
-  text(time.toFixed(1) + 's', W / 2, 8, 12, '#FFF5DA', 'center');
+  text(time.toFixed(2) + 's', W / 2, 8, 11, '#FFF5DA', 'center');
   text(`${String(sceneIndex + 1).padStart(2, '0')} / ${scenes[sceneIndex].name}`, W - 104, 11, 8, '#FFF1D2', 'right');
   const bx = 12;
   const bw = W - 24;
@@ -513,11 +517,11 @@ function drawHUD() {
   grad.addColorStop(0, '#F38EA3');
   grad.addColorStop(1, '#FFB25E');
   ctx.fillStyle = grad;
-  ctx.fillRect(bx, by, Math.round(bw * clamp(time / DURATION, 0, 1)), 4);
-  scenes.slice(1).forEach(s => rect(bx + bw * s.start / DURATION, by - 1, 1, 6, 'rgba(255,246,220,.7)'));
+  ctx.fillRect(bx, by, Math.round(bw * clamp(world / TARGET_DISTANCE, 0, 1)), 4);
+  scenes.slice(1).forEach(s => rect(bx + bw * s.start, by - 1, 1, 6, 'rgba(255,246,220,.7)'));
 }
 function drawBanner() {
-  const local = time - scenes[sceneIndex].start;
+  const local = sceneElapsed;
   if (local >= 2.15 || mode === 'title') return;
   let a = 1;
   if (local < 0.45) a = local / 0.45;
@@ -602,9 +606,9 @@ function hitObstacle(o) {
     slow = 0.75;
   }
 }
-function sceneForTime(t) {
+function sceneForProgress(progress) {
   let idx = 0;
-  for (let i = 1; i < scenes.length; i++) if (t >= scenes[i].start) idx = i;
+  for (let i = 1; i < scenes.length; i++) if (progress >= scenes[i].start) idx = i;
   return idx;
 }
 function resultMessage(n) {
@@ -613,20 +617,119 @@ function resultMessage(n) {
   if (n === 2) return '跌跌撞撞，也没把太阳跟丢';
   return '摔成小猪饼，太阳还是等到你啦';
 }
+function savedNickname() {
+  try { return localStorage.getItem(NICK_KEY) || ''; } catch { return ''; }
+}
+function renderBoard(scores) {
+  const list = document.getElementById('leaderboardList');
+  list.textContent = '';
+  if (!scores.length) {
+    const li = document.createElement('li');
+    li.className = 'empty';
+    li.textContent = '还没有名次，等你来写第一笔';
+    list.appendChild(li);
+    return;
+  }
+  scores.slice(0, 5).forEach((score, index) => {
+    const li = document.createElement('li');
+    const rank = document.createElement('span');
+    const name = document.createElement('span');
+    const ms = document.createElement('span');
+    rank.textContent = String(index + 1).padStart(2, '0');
+    name.textContent = score.nickname;
+    name.className = 'name';
+    ms.textContent = (score.ms / 1000).toFixed(2) + 's';
+    ms.className = 'score';
+    li.append(rank, name, ms);
+    list.appendChild(li);
+  });
+}
+async function fetchBoard() {
+  const response = await fetch('/api/pig-run/leaderboard', { cache: 'no-store' });
+  if (!response.ok) throw new Error('榜单暂时没连上');
+  const json = await response.json();
+  return json.data || [];
+}
+async function prepareLeaderboard(token) {
+  const ask = document.getElementById('rankAsk');
+  const status = document.getElementById('rankStatus');
+  ask.hidden = true;
+  document.getElementById('nickForm').hidden = true;
+  status.textContent = '';
+  try {
+    const scores = await fetchBoard();
+    if (token !== resultToken || mode !== 'finished') return;
+    renderBoard(scores);
+    const qualifies = scores.length < 5 || currentScoreMs < scores[scores.length - 1].ms;
+    if (qualifies) {
+      const nickname = savedNickname();
+      document.getElementById('rankQuestion').textContent = nickname
+        ? `这次能上榜，要用「${nickname}」留下成绩吗？`
+        : '这次能上榜，要留下成绩吗？';
+      ask.hidden = false;
+    } else {
+      status.textContent = '离前五还差一点，再追一次试试';
+    }
+  } catch (error) {
+    if (token !== resultToken || mode !== 'finished') return;
+    renderBoard([]);
+    status.textContent = '榜单暂时没连上，成绩先替你留在这一局';
+  }
+}
+async function submitScore(nickname) {
+  const name = nickname.trim();
+  const status = document.getElementById('rankStatus');
+  if (!name || name.length > 12) {
+    status.textContent = '昵称写 1–12 个字符就好';
+    return;
+  }
+  if (submittingScore) return;
+  submittingScore = true;
+  const token = resultToken;
+  status.textContent = '正在把名字写上追光榜…';
+  document.getElementById('rankYes').disabled = true;
+  try {
+    const response = await fetch('/api/pig-run/leaderboard', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ nickname: name, ms: currentScoreMs })
+    });
+    const json = await response.json();
+    if (!response.ok) throw new Error(json.error || '上榜失败，请再试一次');
+    try { localStorage.setItem(NICK_KEY, name); } catch {}
+    if (token !== resultToken || mode !== 'finished') return;
+    renderBoard(json.data || []);
+    document.getElementById('rankAsk').hidden = true;
+    document.getElementById('nickForm').hidden = true;
+    status.textContent = json.rank ? `上榜啦，你是第 ${json.rank} 名` : '成绩收到啦，但这次刚好没进前五';
+  } catch (error) {
+    if (token !== resultToken || mode !== 'finished') return;
+    status.textContent = error.message;
+    document.getElementById('rankAsk').hidden = true;
+    document.getElementById('nickForm').hidden = false;
+  } finally {
+    submittingScore = false;
+    document.getElementById('rankYes').disabled = false;
+  }
+}
 function finishGame() {
   mode = 'finished';
-  time = DURATION;
+  world = TARGET_DISTANCE;
+  currentScoreMs = Math.round(time * 1000);
+  const token = ++resultToken;
   touchControls.classList.remove('active');
   gameTools.hidden = true;
   pauseScreen.hidden = true;
-  document.getElementById('resultMeta').textContent = `跑了 ${time.toFixed(1)}s · 小猪磕碰 ${bumps} 次`;
+  document.getElementById('resultMeta').textContent = `本次成绩 ${(currentScoreMs / 1000).toFixed(2)}s · 磕碰 ${bumps} 次`;
   document.getElementById('resultCopy').textContent = resultMessage(bumps);
+  document.getElementById('leaderboardList').innerHTML = '<li class="empty">正在读取榜单…</li>';
   resultScreen.hidden = false;
   for (let i = 0; i < 38; i++) particles.push({
     x: rand(90, 340), y: rand(28, 92), vx: rand(-55, 55), vy: rand(-85, -20),
     life: rand(0.9, 1.8), size: 2 + (i % 2), color: ['#FFF0A5', '#FFC58E', '#F59AA5'][i % 3]
   });
   sfx.finish();
+  prepareLeaderboard(token);
 }
 function togglePause() {
   if (mode === 'running') {
@@ -646,10 +749,13 @@ function togglePause() {
 }
 function startGame() {
   initAudio();
+  resultToken++;
+  submittingScore = false;
   mode = 'running';
   time = 0;
   world = 0;
   runClock = 0;
+  sceneElapsed = 0;
   bumps = 0;
   sceneIndex = 0;
   obstacles = [];
@@ -674,6 +780,9 @@ function startGame() {
   resultScreen.hidden = true;
   crashScreen.hidden = true;
   pauseScreen.hidden = true;
+  document.getElementById('rankAsk').hidden = true;
+  document.getElementById('nickForm').hidden = true;
+  document.getElementById('rankStatus').textContent = '';
   pauseBtn.textContent = '暂停';
   gameTools.hidden = false;
   if (isTouch) touchControls.classList.add('active');
@@ -704,10 +813,13 @@ function update(dt) {
     world += dt * 8;
     return;
   }
-  time = Math.min(DURATION, time + dt);
-  const nextScene = sceneForTime(time);
+  time += dt;
+  sceneElapsed += dt;
+  const progress = clamp(world / TARGET_DISTANCE, 0, 1);
+  const nextScene = sceneForProgress(progress);
   if (nextScene !== sceneIndex) {
     sceneIndex = nextScene;
+    sceneElapsed = 0;
     sfx.scene();
   }
   oinkTimer -= dt;
@@ -717,7 +829,6 @@ function update(dt) {
   }
   invincible = Math.max(0, invincible - dt);
   slow = Math.max(0, slow - dt);
-  const progress = time / DURATION;
   const speed = lerp(74, 122, progress) * (slow > 0 ? 0.52 : 1);
   world += speed * dt;
   if (keys.left) pig.x -= MOVE_SPEED * dt;
@@ -753,7 +864,7 @@ function update(dt) {
       }
     }
   }
-  if (time >= DURATION && mode === 'running') finishGame();
+  if (world >= TARGET_DISTANCE && mode === 'running') finishGame();
 }
 function render() {
   ctx.save();
@@ -782,6 +893,7 @@ function frame(now) {
 
 const controlledKeys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'Space', 'KeyA', 'KeyD', 'KeyW', 'Enter', 'KeyP', 'KeyR', 'Escape'];
 window.addEventListener('keydown', e => {
+  if (e.target.closest?.('input, textarea')) return;
   if (controlledKeys.includes(e.code)) e.preventDefault();
   if (e.code === 'Enter') {
     if (!e.repeat && (mode === 'title' || mode === 'finished')) startGame();
@@ -810,6 +922,25 @@ document.getElementById('againBtn').addEventListener('click', startGame);
 document.getElementById('restartBtn').addEventListener('click', startGame);
 document.getElementById('pauseBtn').addEventListener('click', togglePause);
 document.getElementById('resumeBtn').addEventListener('click', togglePause);
+document.getElementById('rankYes').addEventListener('click', () => {
+  const nickname = savedNickname();
+  if (nickname) {
+    submitScore(nickname);
+  } else {
+    document.getElementById('rankAsk').hidden = true;
+    document.getElementById('nickForm').hidden = false;
+    document.getElementById('nickInput').focus();
+  }
+});
+document.getElementById('rankNo').addEventListener('click', () => {
+  document.getElementById('rankAsk').hidden = true;
+  document.getElementById('nickForm').hidden = true;
+  document.getElementById('rankStatus').textContent = '好，这次成绩就自己收好啦';
+});
+document.getElementById('nickForm').addEventListener('submit', event => {
+  event.preventDefault();
+  submitScore(document.getElementById('nickInput').value);
+});
 function bindHold(id, key) {
   const btn = document.getElementById(id);
   const down = e => {

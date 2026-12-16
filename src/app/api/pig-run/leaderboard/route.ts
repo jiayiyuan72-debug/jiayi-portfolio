@@ -1,0 +1,82 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { supabaseAdmin } from '@/lib/supabase/admin';
+
+export const dynamic = 'force-dynamic';
+
+const BUCKET = 'portfolio-media';
+const PATH = 'scores/pig-run.json';
+const MAX_SCORES = 5;
+
+type Score = {
+  id: string;
+  nickname: string;
+  ms: number;
+  created_at: string;
+};
+
+function sortedTop(scores: Score[]) {
+  return scores
+    .filter((score) => typeof score.nickname === 'string' && Number.isFinite(score.ms))
+    .sort((a, b) => a.ms - b.ms || a.created_at.localeCompare(b.created_at))
+    .slice(0, MAX_SCORES);
+}
+
+async function readScores(): Promise<Score[]> {
+  const { data, error } = await supabaseAdmin.storage.from(BUCKET).download(PATH);
+  if (error) {
+    if (error.message.toLowerCase().includes('not found')) return [];
+    throw error;
+  }
+  const parsed = JSON.parse(await data.text());
+  return Array.isArray(parsed) ? parsed : [];
+}
+
+async function writeScores(scores: Score[]) {
+  const { error } = await supabaseAdmin.storage.from(BUCKET).upload(
+    PATH,
+    Buffer.from(JSON.stringify(scores)),
+    { contentType: 'application/json', upsert: true, cacheControl: '0' }
+  );
+  if (error) throw error;
+}
+
+export async function GET() {
+  try {
+    const scores = sortedTop(await readScores());
+    return NextResponse.json(
+      { data: scores },
+      { headers: { 'Cache-Control': 'no-store' } }
+    );
+  } catch (error: any) {
+    console.error('GET /api/pig-run/leaderboard error:', error);
+    return NextResponse.json({ error: error.message }, { status: 500 });
+  }
+}
+
+export async function POST(request: NextRequest) {
+  try {
+    const body = await request.json();
+    const nickname = String(body.nickname || '').trim();
+    const ms = Math.round(Number(body.ms));
+    if (!nickname || nickname.length > 12) {
+      return NextResponse.json({ error: '昵称需要是 1–12 个字符' }, { status: 400 });
+    }
+    if (!Number.isFinite(ms) || ms < 5000 || ms > 120000) {
+      return NextResponse.json({ error: '成绩时间无效' }, { status: 400 });
+    }
+
+    const entry: Score = {
+      id: crypto.randomUUID(),
+      nickname,
+      ms,
+      created_at: new Date().toISOString(),
+    };
+    const scores = sortedTop([...(await readScores()), entry]);
+    await writeScores(scores);
+    const rank = scores.findIndex((score) => score.id === entry.id) + 1;
+    return NextResponse.json({ data: scores, rank: rank || null }, { status: 201 });
+  } catch (error: any) {
+    console.error('POST /api/pig-run/leaderboard error:', error);
+    return NextResponse.json({ error: error.message }, { status: 500 });
+  }
+}
