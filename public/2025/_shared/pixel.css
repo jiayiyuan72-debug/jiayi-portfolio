@@ -1076,3 +1076,12 @@ body[data-page="main"] .sec-art img{
 @media (max-width:760px){
   body[data-page="travel"] .px-game__hint{padding-left:68px}
 }
+
+/* ---------------- 力量源泉：朋友默契测评 ---------------- */
+body[data-page="friends"] .friend-quiz-section{margin:clamp(30px,5vw,58px) 0}
+body[data-page="friends"] .friend-quiz{width:min(100%,760px);margin:22px auto 0}
+.px-game__screen--quiz{aspect-ratio:4/3;background:#F8DDB9}
+@media (max-width:760px){
+  body[data-page="friends"] .friend-quiz-section{margin-top:36px}
+  .px-game__screen--quiz{aspect-ratio:4/5}
+}

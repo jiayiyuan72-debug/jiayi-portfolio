@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F6B8C4">
+  <title>小葵朋友默契测评 · 五道脑洞题</title>
+  <link rel="preload" as="font" type="font/woff2" href="/2025/_shared/fusion-pixel.woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="machine">
+    <header class="machine-bar"><span>FRIEND LINK · 05</span><span class="machine-stars">✦ ✦ ✦</span></header>
+    <section class="screen start-screen" id="startScreen">
+      <div class="pixel-orbit" aria-hidden="true"><span>YOU</span><b>×</b><span>KUI</span></div>
+      <p class="eyebrow">小葵朋友默契测评</p><h1>你有多懂小葵？</h1>
+      <p class="intro">五道不太正经的脑洞题<br>没有送分题，只有你的第一直觉</p>
+      <label class="name-label" for="playerName">朋友代号（可以不写）</label>
+      <input id="playerName" maxlength="12" autocomplete="nickname" placeholder="怎么称呼你？">
+      <button class="primary-btn" id="startBtn" type="button">开始测默契</button>
+      <button class="text-btn" id="inviteBtn" type="button">先把链接分享给朋友</button>
+    </section>
+    <section class="screen quiz-screen" id="quizScreen" hidden>
+      <div class="quiz-meta"><span id="questionCount">QUESTION 01 / 05</span><span id="questionTag">友情突发事件</span></div>
+      <div class="progress-track"><i id="progressFill"></i></div>
+      <h2 id="questionText"></h2><div class="options" id="options"></div>
+      <p class="quiz-tip">别分析太多，第一直觉通常最诚实</p>
+    </section>
+    <section class="screen result-screen" id="resultScreen" hidden>
+      <p class="eyebrow" id="resultName">这位朋友 × 小葵</p>
+      <div class="score-line"><strong id="scoreNumber">0</strong><span>%</span></div>
+      <div class="score-blocks" id="scoreBlocks" aria-label="答对题数"></div>
+      <h2 id="resultTitle"></h2><p class="result-copy" id="resultCopy"></p>
+      <div class="result-actions"><button class="primary-btn" id="shareBtn" type="button">分享我的成绩</button><button class="secondary-btn" id="retryBtn" type="button">再测一次</button></div>
+      <details class="answer-details"><summary>拆开看看 · 五题答案对照</summary><div id="answerReview"></div></details>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status"></div><script src="./game.js"></script>
+</body></html>
