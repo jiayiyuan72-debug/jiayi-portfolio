@@ -1048,3 +1048,17 @@ body[data-theme="night"] .note-item.is-wish .text{color:#5A3218}
   body[data-page="main"] .with-margin::after{display:none}
   body[data-page="main"] .px-game{position:sticky;top:96px;margin-top:0}
 }
+
+/* ---------------- 主旋律：标题右侧向日葵花田插画 ---------------- */
+body[data-page="main"] .sec-head.has-art{grid-template-columns:minmax(0,1fr) minmax(0,.52fr)}
+body[data-page="main"] .sec-art{max-width:320px;margin-bottom:6px}
+body[data-page="main"] .sec-art img{
+  width:100%;height:auto;
+  border:3px solid var(--px-ink);
+  box-shadow:6px 6px 0 var(--px-shadow);
+  background:var(--px-paper);
+}
+@media (max-width:760px){
+  body[data-page="main"] .sec-head.has-art{grid-template-columns:minmax(0,1fr)}
+  body[data-page="main"] .sec-art{max-width:230px;margin-top:14px}
+}
