@@ -73,10 +73,23 @@
   }
 
   function buildScan() {
-    var s = document.createElement('div');
-    s.className = 'px-scan';
-    s.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(s);
+    // 扫描线会压在小字上，看起来像乱码，这里不再注入
+    return;
+  }
+
+  /* 背景小装饰：两只像素蝴蝶 */
+  function buildDeco() {
+    var fly = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cg fill='%23F79B3E'%3E%3Crect x='1' y='2' width='2' height='2'/%3E%3Crect x='5' y='2' width='2' height='2'/%3E%3Crect x='2' y='1' width='1' height='1'/%3E%3Crect x='5' y='1' width='1' height='1'/%3E%3Crect x='0' y='4' width='2' height='1'/%3E%3Crect x='6' y='4' width='2' height='1'/%3E%3C/g%3E%3Crect x='3' y='2' width='2' height='4' fill='%233B2717'/%3E%3C/svg%3E\")";
+    var fly = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cg fill='%23F79B3E'%3E%3Crect x='1' y='2' width='2' height='2'/%3E%3Crect x='5' y='2' width='2' height='2'/%3E%3Crect x='2' y='1' width='1' height='1'/%3E%3Crect x='5' y='1' width='1' height='1'/%3E%3Crect x='0' y='4' width='2' height='1'/%3E%3Crect x='6' y='4' width='2' height='1'/%3E%3C/g%3E%3Crect x='3' y='2' width='2' height='4' fill='%233B2717'/%3E%3C/svg%3E\")";
+    var host = document.createElement('div');
+    host.className = 'px-deco';
+    host.setAttribute('aria-hidden', 'true');
+    host.innerHTML =
+      '<i class="px-fly px-f1"></i><i class="px-fly px-f2"></i>';
+    document.body.appendChild(host);
+    var flies = host.querySelectorAll('.px-fly');
+    flies[0].style.backgroundImage = fly;
+    flies[1].style.backgroundImage = fly;
   }
 
   function boot() {
@@ -84,6 +97,7 @@
     buildHud();
     if (document.body.getAttribute('data-page') !== 'cover') buildStars();
     buildScan();
+    buildDeco();
   }
 
   if (document.readyState === 'loading') {

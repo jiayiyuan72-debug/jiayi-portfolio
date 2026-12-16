@@ -81,7 +81,7 @@
 
       <div class="compose-form">
         <div class="switch" role="tablist" aria-label="留言类型">
-          <button class="is-on" type="button" data-type="msg" role="tab" aria-selected="true">给 2025 的一句话</button>
+          <button class="is-on" type="button" data-type="msg" role="tab" aria-selected="true">给 2026 的一句话</button>
           <button type="button" data-type="wish" role="tab" aria-selected="false">给 2026 的愿望</button>
         </div>
 
@@ -175,6 +175,9 @@
     return new Intl.DateTimeFormat('zh-CN', { month: 'long', day: 'numeric' }).format(d);
   }
 
+  /* 先隐藏历史留言：服务端数据保留，之后把开关改回 false 即可恢复 */
+  var HIDE_EXISTING = true;
+
   function render() {
     var list = all.filter(function (m) {
       if (filter === 'wish') return isWish(m);
@@ -187,7 +190,7 @@
 
     if (!list.length) {
       listEl.innerHTML = '<div class="wall-empty">' +
-        (all.length ? '这个分类还空着。' : '还没有人留言，你可以是第一个。') +
+        (all.length ? '这个分类还空着。' : '留言墙正在重新布置，第一封留给你。') +
         '</div>';
       return;
     }
@@ -208,6 +211,7 @@
       .then(function (r) { return r.json(); })
       .then(function (body) {
         all = (body && body.data) || [];
+        if (HIDE_EXISTING) all = [];
         render();
       })
       .catch(function () {
