@@ -175,8 +175,19 @@
     return new Intl.DateTimeFormat('zh-CN', { month: 'long', day: 'numeric' }).format(d);
   }
 
-  /* 正常展示全部留言，不再隐藏历史或新提交内容 */
-  var HIDE_EXISTING = false;
+  /* 页面只展示 2026 年 12 月起的留言，旧数据仍保留在后台 */
+  var SHOW_MESSAGES_AFTER = Date.parse('2026-12-01T00:00:00+08:00');
+
+  function canManage(m) {
+    return !!xk.messageOwner(m.id) || (!!xk.getNick() && m.nickname === xk.getNick());
+  }
+  function manageButtons(m) {
+    if (!canManage(m)) return '';
+    return '<div class="note-actions">' +
+      '<button type="button" data-action="edit" data-id="' + esc(m.id) + '">编辑</button>' +
+      '<button type="button" class="danger" data-action="delete" data-id="' + esc(m.id) + '">删除</button>' +
+      '</div>';
+  }
 
   function render() {
     var list = all.filter(function (m) {
@@ -202,6 +213,7 @@
         '<div class="who"><b>' + esc(initial) + ' · ' + esc(m.nickname) + '</b>' +
         (wish ? '<span class="wish-tag">2027</span>' : '') +
         '<span class="when">' + timeAgo(m.created_at) + '</span></div>' +
+        manageButtons(m) +
         '</article>';
     }).join('');
   }
@@ -210,14 +222,85 @@
     fetch('/api/messages/public', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (body) {
-        all = (body && body.data) || [];
-        if (HIDE_EXISTING) all = [];
+        all = ((body && body.data) || []).filter(function (m) {
+          return Date.parse(m.created_at) >= SHOW_MESSAGES_AFTER;
+        });
         render();
       })
       .catch(function () {
         loadingEl.textContent = '留言暂时没有取回来，稍后再刷新试试';
       });
   }
+
+  function findMessage(id) {
+    return all.find(function (m) { return String(m.id) === String(id); });
+  }
+  function ownerBody(m) {
+    return { ownerToken: xk.messageOwner(m.id), nickname: m.nickname };
+  }
+  function parseResponse(res) {
+    return res.json().then(function (body) {
+      if (!res.ok) throw new Error(body.error || '操作没有完成，请稍后再试');
+      return body;
+    });
+  }
+  function startEdit(id, article) {
+    var m = findMessage(id);
+    if (!m) return;
+    article.innerHTML = '<label class="edit-label">编辑这条留言' +
+      '<textarea class="edit-input" maxlength="190" rows="4">' + esc(bodyOf(m)) + '</textarea></label>' +
+      '<div class="note-actions"><button type="button" data-action="save" data-id="' + esc(id) + '">保存</button>' +
+      '<button type="button" data-action="cancel" data-id="' + esc(id) + '">取消</button></div>';
+    article.querySelector('.edit-input').focus();
+  }
+  listEl.addEventListener('click', function (event) {
+    var btn = event.target.closest('button[data-action]');
+    if (!btn) return;
+    var id = btn.getAttribute('data-id');
+    var action = btn.getAttribute('data-action');
+    var m = findMessage(id);
+    var article = btn.closest('.note-item');
+    if (action === 'edit' && m) { startEdit(id, article); return; }
+    if (action === 'cancel') { render(); return; }
+    if (!m) return;
+
+    if (action === 'save') {
+      var text = article.querySelector('.edit-input').value.trim();
+      if (!text) { xk.toast('留言不能为空', true); return; }
+      var payload = isWish(m) ? WISH_PREFIX + text : text;
+      btn.disabled = true;
+      fetch('/api/messages/' + encodeURIComponent(id), {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.assign(ownerBody(m), { message: payload }))
+      }).then(parseResponse).then(function (body) {
+        m.message = body.data.message;
+        render();
+        xk.toast('这条留言改好啦');
+      }).catch(function (err) {
+        btn.disabled = false;
+        xk.toast(err.message, true);
+      });
+    }
+
+    if (action === 'delete') {
+      if (!window.confirm('确定删除这条留言吗？删除后不能恢复。')) return;
+      btn.disabled = true;
+      fetch('/api/messages/' + encodeURIComponent(id), {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(ownerBody(m))
+      }).then(parseResponse).then(function () {
+        all = all.filter(function (item) { return String(item.id) !== String(id); });
+        xk.removeMessageOwner(id);
+        render();
+        xk.toast('这条留言已经删除');
+      }).catch(function (err) {
+        btn.disabled = false;
+        xk.toast(err.message, true);
+      });
+    }
+  });
 
   document.querySelectorAll('[data-type]').forEach(function (btn) {
     btn.addEventListener('click', function () {

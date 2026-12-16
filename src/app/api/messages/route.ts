@@ -55,15 +55,21 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: '留言不超过200个字符' }, { status: 400 });
     }
 
+    const ownerToken = typeof body.owner_token === 'string' && /^[a-f0-9-]{16,64}$/i.test(body.owner_token)
+      ? body.owner_token
+      : '';
+
     const { data, error } = await supabaseAdmin
       .from('visitor_messages')
       .insert({
         nickname: body.nickname.trim(),
         message: body.message.trim(),
-        visitor_ip: request.headers.get('x-forwarded-for') || '',
+        visitor_ip: ownerToken
+          ? `owner:${ownerToken}`
+          : (request.headers.get('x-forwarded-for') || ''),
         is_read: false,
       })
-      .select()
+      .select('id, nickname, message, created_at')
       .single();
 
     if (error) throw error;

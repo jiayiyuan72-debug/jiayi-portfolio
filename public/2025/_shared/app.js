@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var KEY = { theme: 'xk_theme', nick: 'xk_nickname', sunAll: 'xk_sun_all' };
+  var KEY = { theme: 'xk_theme', nick: 'xk_nickname', sunAll: 'xk_sun_all', owners: 'xk_message_owners_v1' };
   var REDUCE = false;
   try { REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
 
@@ -16,6 +16,22 @@
     try { var v = sessionStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; }
   }
   function setSession(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+
+  function ownerMap() {
+    try { return JSON.parse(get(KEY.owners, '{}')) || {}; } catch (e) { return {}; }
+  }
+  function messageOwner(id) { return id ? (ownerMap()[id] || '') : ''; }
+  function saveMessageOwner(id, token) {
+    if (!id || !token) return;
+    var owners = ownerMap();
+    owners[id] = token;
+    set(KEY.owners, JSON.stringify(owners));
+  }
+  function removeMessageOwner(id) {
+    var owners = ownerMap();
+    delete owners[id];
+    set(KEY.owners, JSON.stringify(owners));
+  }
 
   /* ---------- 天色 ---------- */
   var THEMES = ['dusk', 'night', 'dawn'];
@@ -383,13 +399,21 @@
 
   /* ---------- 提交留言 ---------- */
   function submitMessage(nickname, message) {
+    var ownerToken = '';
+    if (window.crypto && window.crypto.randomUUID) {
+      ownerToken = window.crypto.randomUUID();
+    } else {
+      while (ownerToken.length < 32) ownerToken += Math.random().toString(16).slice(2);
+      ownerToken = ownerToken.slice(0, 32);
+    }
     return fetch('/api/messages', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ nickname: nickname, message: message })
+      body: JSON.stringify({ nickname: nickname, message: message, owner_token: ownerToken })
     }).then(function (res) {
       return res.json().then(function (body) {
         if (!res.ok) throw new Error(body.error || '提交失败');
+        if (body.data && body.data.id) saveMessageOwner(body.data.id, ownerToken);
         return body.data;
       });
     });
@@ -726,6 +750,8 @@
     setNick: setNick,
     renderNick: renderNick,
     submitMessage: submitMessage,
+    messageOwner: messageOwner,
+    removeMessageOwner: removeMessageOwner,
     applyTheme: applyTheme,
     buildSunflower: buildSunflower,
     renderPhotos: renderPhotos,
