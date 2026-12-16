@@ -44,6 +44,7 @@ let particles = [];
 let spawnTimer = 0.7;
 let invincible = 0;
 let flash = 0;
+let penaltyNotice = 0;
 let shake = 0;
 let slow = 0;
 let crashTimer = 0;
@@ -508,6 +509,7 @@ function drawHeart(x, y, filled) {
 function drawHUD() {
   for (let i = 0; i < 3; i++) drawHeart(10 + i * 18, 9, i < 3 - bumps);
   text(time.toFixed(2) + 's', W / 2, 8, 11, '#FFF5DA', 'center');
+  if (penaltyNotice > 0) text('+0.5s', W / 2, 23, 7, '#FFD07A', 'center');
   text(`${String(sceneIndex + 1).padStart(2, '0')} / ${scenes[sceneIndex].name}`, W - 104, 11, 8, '#FFF1D2', 'right');
   const bx = 12;
   const bw = W - 24;
@@ -590,6 +592,8 @@ function collide(a, b) {
 function hitObstacle(o) {
   o.hit = true;
   bumps++;
+  time += 0.5;
+  penaltyNotice = 0.9;
   sfx.hit();
   flash = 0.25;
   shake = 0.3;
@@ -720,7 +724,7 @@ function finishGame() {
   touchControls.classList.remove('active');
   gameTools.hidden = true;
   pauseScreen.hidden = true;
-  document.getElementById('resultMeta').textContent = `本次成绩 ${(currentScoreMs / 1000).toFixed(2)}s · 磕碰 ${bumps} 次`;
+  document.getElementById('resultMeta').textContent = `本次成绩 ${(currentScoreMs / 1000).toFixed(2)}s · 磕碰 ${bumps} 次${bumps ? ` · 罚时 +${(bumps * 0.5).toFixed(1)}s` : ''}`;
   document.getElementById('resultCopy').textContent = resultMessage(bumps);
   document.getElementById('leaderboardList').innerHTML = '<li class="empty">正在读取榜单…</li>';
   resultScreen.hidden = false;
@@ -763,6 +767,7 @@ function startGame() {
   spawnTimer = isTouch ? 1.75 : 1.4;
   invincible = 0;
   flash = 0;
+  penaltyNotice = 0;
   shake = 0;
   slow = 0;
   crashTimer = 0;
@@ -802,6 +807,7 @@ function update(dt) {
   if (mode === 'paused') return;
   runClock += dt;
   flash = Math.max(0, flash - dt);
+  penaltyNotice = Math.max(0, penaltyNotice - dt);
   shake = Math.max(0, shake - dt);
   updateParticles(dt);
   if (mode === 'crashed') {
