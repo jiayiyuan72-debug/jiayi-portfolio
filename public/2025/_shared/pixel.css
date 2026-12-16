@@ -958,3 +958,41 @@ body[data-theme="night"] .note-item.is-wish .text{color:#5A3218}
 /* DOLL INFO 沿用文本行：标签均为两字，天然对齐 */
 .dressup__info{display:block;border-top:2px dashed #E3CBA6;padding-top:10px;line-height:2}
 .dressup__info b{display:block;letter-spacing:.12em;margin-bottom:2px}
+
+/* ===== 衣帽间立体感：描边、投影、道具、斜光 ===== */
+.dressup{box-shadow:inset 2px 2px 0 #FFFFFF,inset -2px -2px 0 #E3CBA6,10px 10px 0 var(--px-shadow)}
+.dressup__stage{
+  background:
+    linear-gradient(to bottom, rgba(0,0,0,0) 66%, #D9B48A 66%, #D9B48A 68%, #E8C79A 68%, #E8C79A 100%),
+    radial-gradient(#EFD9AE 1.5px, transparent 1.6px) 0 0/14px 14px,
+    linear-gradient(160deg,#FFF6E2 0%,#FFE9C0 100%);
+}
+.room-lights{position:absolute;top:4px;left:6px;width:calc(100% - 12px);height:14px;z-index:1;
+  filter:drop-shadow(0 0 3px rgba(245,192,78,.85))}
+.room-plant{position:absolute;left:8px;bottom:10px;width:26px;z-index:2;filter:drop-shadow(2px 2px 0 rgba(59,39,23,.18))}
+.room-mirror{position:absolute;right:8px;bottom:10px;width:30px;z-index:2;filter:drop-shadow(2px 2px 0 rgba(59,39,23,.18))}
+.dressup__doll{width:132px;
+  filter:drop-shadow(1px 0 0 #3B2717) drop-shadow(-1px 0 0 #3B2717)
+         drop-shadow(0 1px 0 #3B2717) drop-shadow(0 -1px 0 #3B2717)
+         drop-shadow(5px 5px 0 rgba(59,39,23,.18))}
+.dressup__doll::after{content:"";position:absolute;left:50%;bottom:-3px;transform:translateX(-50%);
+  width:64%;height:5px;background:rgba(59,39,23,.22)}
+.dressup__stage::after{outline:2px solid #C9523A;outline-offset:-2px}
+.dressup__tabs button,.dressup__opts button{box-shadow:inset 1px 1px 0 #FFFFFF,inset -1px -1px 0 rgba(59,39,23,.15)}
+.dressup__tabs button.on,.dressup__opts button.on{box-shadow:inset 2px 2px 0 rgba(59,39,23,.22)}
+.dressup__btn{box-shadow:inset 1px 1px 0 #FFF3C4,0 3px 0 var(--px-ink)}
+@media (max-width:900px){
+  .dressup__doll{width:112px}
+  .room-plant{width:20px;left:5px}
+  .room-mirror{width:22px;right:5px}
+}
+
+/* ===== 人物为绝对主角：放大、呼吸浮动 ===== */
+#dressup .dressup__stage{min-height:320px}
+#dressup .dressup__doll{width:172px}
+#dressup .dressup__doll svg{animation:dollBob 2.6s steps(2,end) infinite}
+@keyframes dollBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media (max-width:900px){
+  #dressup .dressup__stage{min-height:290px}
+  #dressup .dressup__doll{width:140px}
+}
