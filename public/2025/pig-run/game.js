@@ -45,7 +45,7 @@ let slow = 0;
 let crashTimer = 0;
 let jumpQueued = false;
 let lastFrame = performance.now();
-const pig = { x: 42, y: GROUND - PIG_H, vy: 0, onGround: true };
+const pig = { x: 42, y: GROUND - PIG_H, vy: 0, onGround: true, jumps: 0 };
 const keys = { left: false, right: false };
 const isTouch = matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 0;
 
@@ -70,7 +70,7 @@ function tone(freq, duration, type = 'square', volume = 0.055, endFreq = freq, d
   osc.stop(now + duration + 0.03);
 }
 const sfx = {
-  jump() { tone(480, 0.1, 'square', 0.045, 790); },
+  jump(second = false) { tone(second ? 610 : 480, 0.1, 'square', 0.045, second ? 960 : 790); },
   hit() { tone(145, 0.2, 'sawtooth', 0.07, 65); },
   scene() { tone(440, 0.18, 'sine', 0.035, 570); tone(660, 0.22, 'sine', 0.025, 720, 0.1); },
   finish() { [523, 659, 784].forEach((f, i) => tone(f, 0.22, 'square', 0.045, f * 1.03, i * 0.15)); }
@@ -442,11 +442,16 @@ function spawnObstacle(startX = W + 22) {
   });
 }
 function requestJump() {
-  if (mode !== 'running' || !pig.onGround) return;
-  pig.vy = JUMP_SPEED;
+  if (mode !== 'running') return;
+  if (pig.onGround) pig.jumps = 0;
+  if (pig.jumps >= 2) return;
+  const second = !pig.onGround;
+  pig.vy = second ? -168 : JUMP_SPEED;
   pig.onGround = false;
-  sfx.jump();
-  for (let i = 0; i < 5; i++) particles.push({ x: pig.x + rand(2, 20), y: GROUND, vx: rand(-20, 8), vy: rand(-35, -12), life: 0.35, size: 2, color: '#F7D6A0' });
+  pig.jumps++;
+  sfx.jump(second);
+  const dustY = second ? pig.y + PIG_H : GROUND;
+  for (let i = 0; i < 5; i++) particles.push({ x: pig.x + rand(2, 20), y: dustY, vx: rand(-20, 8), vy: rand(-35, -12), life: 0.35, size: 2, color: second ? '#FFF0D0' : '#F7D6A0' });
 }
 function collide(a, b) {
   return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
@@ -509,6 +514,7 @@ function startGame() {
   pig.y = GROUND - PIG_H;
   pig.vy = 0;
   pig.onGround = true;
+  pig.jumps = 0;
   keys.left = keys.right = false;
   spawnObstacle(245);
   spawnObstacle(395);
@@ -567,6 +573,7 @@ function update(dt) {
       pig.y = GROUND - PIG_H;
       pig.vy = 0;
       pig.onGround = true;
+      pig.jumps = 0;
     }
   }
   spawnTimer -= dt;
