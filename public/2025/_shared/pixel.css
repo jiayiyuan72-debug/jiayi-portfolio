@@ -1077,11 +1077,21 @@ body[data-page="main"] .sec-art img{
   body[data-page="travel"] .px-game__hint{padding-left:68px}
 }
 
-/* ---------------- 力量源泉：朋友默契测评 ---------------- */
-body[data-page="friends"] .friend-quiz-section{margin:clamp(30px,5vw,58px) 0}
-body[data-page="friends"] .friend-quiz{width:min(100%,760px);margin:22px auto 0}
-.px-game__screen--quiz{aspect-ratio:4/3;background:#F8DDB9}
+/* ---------------- 力量源泉：标题插画 + 正文右侧默契测评 ---------------- */
+body[data-page="friends"] .sec-head.has-art{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(16px,2.4vw,32px);align-items:center}
+body[data-page="friends"] .sec-art{width:100%;max-width:none;justify-self:stretch;margin:0}
+body[data-page="friends"] .sec-art img{width:100%;height:auto;border:3px solid var(--px-ink);box-shadow:6px 6px 0 var(--px-shadow);background:var(--px-paper)}
+body[data-page="friends"] .friend-quiz-section{margin:32px 0 0}
+body[data-page="friends"] .friend-quiz{width:100%;margin:16px auto 0}
+body[data-page="friends"] .friend-quiz-section .wall-head{align-items:flex-end;gap:12px}
+body[data-page="friends"] .friend-quiz-section .wall-head h2{font-size:clamp(20px,2vw,28px)}
+body[data-page="friends"] .friend-quiz-section .wall-head .hint{max-width:12em;text-align:right}
+.px-game__screen--quiz{aspect-ratio:4/5;background:#F8DDB9}
+@media (min-width:1080px){
+  body[data-page="friends"] .friend-quiz-section{margin-top:0}
+}
 @media (max-width:760px){
-  body[data-page="friends"] .friend-quiz-section{margin-top:36px}
-  .px-game__screen--quiz{aspect-ratio:4/5}
+  body[data-page="friends"] .sec-head.has-art{grid-template-columns:minmax(0,1fr)}
+  body[data-page="friends"] .sec-head.has-art .sec-art{width:100%;max-width:none;justify-self:stretch;margin:14px 0 0}
+  body[data-page="friends"] .friend-quiz-section .wall-head .hint{max-width:none}
 }
