@@ -175,8 +175,8 @@
     return new Intl.DateTimeFormat('zh-CN', { month: 'long', day: 'numeric' }).format(d);
   }
 
-  /* 先隐藏历史留言：服务端数据保留，之后把开关改回 false 即可恢复 */
-  var HIDE_EXISTING = true;
+  /* 正常展示全部留言，不再隐藏历史或新提交内容 */
+  var HIDE_EXISTING = false;
 
   function render() {
     var list = all.filter(function (m) {
