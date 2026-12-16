@@ -1014,3 +1014,37 @@ body[data-theme="night"] .note-item.is-wish .text{color:#5A3218}
 /* 人物背后一圈柔光，和背景拉开层次 */
 #dressup .dressup__doll::before{content:"";position:absolute;inset:-6% -14%;
   background:radial-gradient(ellipse at center,rgba(255,248,228,.8),rgba(255,248,228,0) 70%);z-index:-1}
+
+/* ---------------- 主旋律：正文右侧嵌入小游戏 ---------------- */
+.px-game{
+  margin-top:22px;
+  background:var(--px-paper);
+  border:3px solid var(--px-ink);
+  box-shadow:8px 8px 0 var(--px-shadow);
+}
+.px-game__bar{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 12px;
+  background:var(--px-yellow);
+  border-bottom:3px solid var(--px-ink);
+  font-size:11px;letter-spacing:.08em;color:var(--px-ink);
+}
+.px-game__dots{display:inline-flex;gap:5px}
+.px-game__dots i{width:9px;height:9px;background:var(--px-paper);border:2px solid var(--px-ink)}
+.px-game__dots i:nth-child(2){background:#FF9D5C}
+.px-game__dots i:nth-child(3){background:#C2714E}
+.px-game__title{flex:1;text-align:center}
+.px-game__x{font-size:12px}
+.px-game__screen{position:relative;aspect-ratio:4/5;background:#2A1418}
+.px-game__screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.px-game__hint{
+  margin:0;padding:10px 14px 12px;
+  font-size:11px;line-height:1.9;letter-spacing:.04em;color:var(--px-ink-soft);
+  border-top:3px solid var(--px-ink);
+}
+@media (min-width:1080px){
+  body[data-page="main"] .with-margin{display:grid;grid-template-columns:minmax(0,40em) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start}
+  body[data-page="main"] .with-margin .prose{max-width:none}
+  body[data-page="main"] .with-margin::after{display:none}
+  body[data-page="main"] .px-game{position:sticky;top:96px;margin-top:0}
+}
