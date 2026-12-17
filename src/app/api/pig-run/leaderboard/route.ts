@@ -90,7 +90,9 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: '成绩时间无效' }, { status: 400 });
     }
 
-    const all = dedupe(await readScores());
+    // 原始记录全部保留，只在展示时按昵称取最快的一条，绝不覆盖旧成绩
+    const raw = await readScores();
+    const all = dedupe(raw);
     const key = nickKey(nickname);
     const existingIndex = all.findIndex((score) => nickKey(score.nickname) === key);
     const existing = existingIndex >= 0 ? all[existingIndex] : null;
@@ -107,16 +109,16 @@ export async function POST(request: NextRequest) {
     }
 
     const entry: Score = {
-      id: existing?.id || crypto.randomUUID(),
+      id: crypto.randomUUID(),
       nickname,
       ms,
-      created_at: existing?.created_at || new Date().toISOString(),
+      created_at: new Date().toISOString(),
     };
-    if (existingIndex >= 0) all[existingIndex] = entry;
-    else all.push(entry);
+    raw.push(entry);
 
-    await writeScores(all);
-    const scores = sortedTop(all);
+    // 保留最近 500 条历史成绩，排行榜只展示每人最快的一条
+    await writeScores(raw.slice(-500));
+    const scores = sortedTop(raw);
     const rank = scores.findIndex((score) => score.id === entry.id) + 1;
     return NextResponse.json(
       { data: scores, rank: rank || null, updated: true, bestMs: ms },
