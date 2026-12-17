@@ -6,4 +6,4 @@ window.XK_PLACES=[
   {key:"lianyungang",name:"连云港",en:"LIANYUNGANG",note:"一场淡紫色的日出",count:7},
   {key:"suzhou",name:"苏州",en:"SUZHOU",note:"小桥流水上唱「爱只是爱」",count:4}
 ];
-window.XK_PHOTOS={friends:["f01.jpg", "f02.jpg", "f03.jpg", "f04.jpg", "f05.jpg", "f06.jpg", "f07.jpg", "f08.jpg", "f09.jpg", "f10.jpg", "f11.jpg", "f12.jpg", "f13.jpg", "f14.jpg", "f15.jpg", "f16.jpg", "f17.jpg", "f18.jpg", "f19.jpg", "f20.jpg", "f21.jpg", "f22.jpg", "f23.jpg", "f24.jpg", "f25.jpg", "f26.jpg", "f27.jpg", "f28.jpg"]};
+window.XK_PHOTOS={friends:["f01.jpg", "f02.jpg", "f03.jpg", "f04.jpg", "f05.jpg", "f06.jpg", "f07.jpg", "f08.jpg", "f09.jpg", "f10.jpg", "f11.jpg", "f12.jpg", "f13.jpg", "f14.jpg", "f15.jpg", "f16.jpg", "f17.jpg", "f18.jpg", "f19.jpg", "f20.jpg", "f21.jpg", "f22.jpg", "f23.jpg", "f24.jpg", "f25.jpg", "f26.jpg", "f27.jpg", "f28.jpg", "f29.jpg"]};
