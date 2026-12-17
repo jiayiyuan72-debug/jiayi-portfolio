@@ -121,6 +121,75 @@ function showResult() {
     review.appendChild(item);
   });
   showScreen('result');
+  publishQuizScore(score);
+}
+function renderQuizBoard(listId, rows, mineId) {
+  const list = document.getElementById(listId);
+  list.textContent = '';
+  if (!rows || !rows.length) {
+    const li = document.createElement('li');
+    li.className = 'empty';
+    li.textContent = '还没有人上榜，来当第一个';
+    list.appendChild(li);
+    return;
+  }
+  rows.slice(0, 5).forEach((row, index) => {
+    const li = document.createElement('li');
+    if (mineId && row.id === mineId) li.className = 'is-mine';
+    const rank = document.createElement('span');
+    rank.className = 'rank';
+    rank.textContent = String(index + 1).padStart(2, '0');
+    const name = document.createElement('span');
+    name.className = 'name';
+    name.textContent = row.nickname;
+    const score = document.createElement('span');
+    score.className = 'score';
+    score.textContent = row.score + '%';
+    li.append(rank, name, score);
+    list.appendChild(li);
+  });
+}
+async function loadQuizBoard() {
+  try {
+    const response = await fetch('/api/friend-quiz/leaderboard', { cache: 'no-store' });
+    if (!response.ok) return null;
+    const json = await response.json();
+    return json.data || [];
+  } catch (_) {
+    return null;
+  }
+}
+async function publishQuizScore(score) {
+  const board = document.getElementById('resultBoard');
+  const note = document.getElementById('boardNote');
+  board.hidden = false;
+  if (!playerName) {
+    note.textContent = '这次没有留代号，成绩没有上榜';
+    renderQuizBoard('resultBoardList', await loadQuizBoard());
+    return;
+  }
+  note.textContent = '正在把成绩写上默契榜…';
+  renderQuizBoard('resultBoardList', []);
+  try {
+    const response = await fetch('/api/friend-quiz/leaderboard', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ nickname: playerName, score })
+    });
+    const json = await response.json();
+    if (!response.ok) throw new Error(json.error || '榜单暂时没连上');
+    renderQuizBoard('resultBoardList', json.data, json.mine && json.mine.id);
+    if (json.first) {
+      note.textContent = json.rank ? `第一次成绩已收录 · 当前第 ${json.rank} 名` : '第一次成绩已收录';
+    } else {
+      note.textContent = `你之前已经测过了，只记录第一次的 ${json.mine.score}%`;
+    }
+    document.getElementById('startBoard').hidden = false;
+    renderQuizBoard('startBoardList', json.data);
+  } catch (error) {
+    renderQuizBoard('resultBoardList', await loadQuizBoard());
+    note.textContent = `${error.message}，这次成绩没有写入`;
+  }
 }
 let toastTimer;
 function toast(text) {
@@ -164,3 +233,8 @@ document.getElementById('shareBtn').addEventListener('click', () => {
   shareText(`${playerName || '我'}在小葵默契测评拿到 ${score}%：${title}！你能超过我吗？`);
 });
 document.getElementById('inviteBtn').addEventListener('click', () => shareText('来测测你有多懂小葵！五道脑洞题，看看你们的默契能到多少。'));
+loadQuizBoard().then(rows => {
+  if (!rows) return;
+  document.getElementById('startBoard').hidden = false;
+  renderQuizBoard('startBoardList', rows);
+});

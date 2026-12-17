@@ -14,9 +14,35 @@ type Score = {
   created_at: string;
 };
 
+function nickKey(nickname: string) {
+  return nickname.trim().toLowerCase();
+}
+
+function validScores(scores: unknown): Score[] {
+  if (!Array.isArray(scores)) return [];
+  return scores.filter((score): score is Score =>
+    score && typeof score.nickname === 'string' && Number.isFinite(score.ms) &&
+    typeof score.id === 'string' && typeof score.created_at === 'string'
+  );
+}
+
+/** 每位玩家只保留一条成绩：取最快的一次，成绩相同取更早的一次 */
+function dedupe(scores: Score[]) {
+  const best = new Map<string, Score>();
+  for (const score of scores) {
+    const key = nickKey(score.nickname);
+    if (!key) continue;
+    const current = best.get(key);
+    if (!current || score.ms < current.ms ||
+      (score.ms === current.ms && score.created_at < current.created_at)) {
+      best.set(key, score);
+    }
+  }
+  return [...best.values()];
+}
+
 function sortedTop(scores: Score[]) {
-  return scores
-    .filter((score) => typeof score.nickname === 'string' && Number.isFinite(score.ms))
+  return dedupe(scores)
     .sort((a, b) => a.ms - b.ms || a.created_at.localeCompare(b.created_at))
     .slice(0, MAX_SCORES);
 }
@@ -27,8 +53,7 @@ async function readScores(): Promise<Score[]> {
     if (error.message.toLowerCase().includes('not found')) return [];
     throw error;
   }
-  const parsed = JSON.parse(await data.text());
-  return Array.isArray(parsed) ? parsed : [];
+  return validScores(JSON.parse(await data.text()));
 }
 
 async function writeScores(scores: Score[]) {
@@ -65,16 +90,38 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: '成绩时间无效' }, { status: 400 });
     }
 
+    const all = dedupe(await readScores());
+    const key = nickKey(nickname);
+    const existingIndex = all.findIndex((score) => nickKey(score.nickname) === key);
+    const existing = existingIndex >= 0 ? all[existingIndex] : null;
+
+    if (existing && existing.ms <= ms) {
+      const scores = sortedTop(all);
+      const rank = scores.findIndex((score) => score.id === existing.id) + 1;
+      return NextResponse.json({
+        data: scores,
+        rank: rank || null,
+        updated: false,
+        bestMs: existing.ms,
+      });
+    }
+
     const entry: Score = {
-      id: crypto.randomUUID(),
+      id: existing?.id || crypto.randomUUID(),
       nickname,
       ms,
-      created_at: new Date().toISOString(),
+      created_at: existing?.created_at || new Date().toISOString(),
     };
-    const scores = sortedTop([...(await readScores()), entry]);
-    await writeScores(scores);
+    if (existingIndex >= 0) all[existingIndex] = entry;
+    else all.push(entry);
+
+    await writeScores(all);
+    const scores = sortedTop(all);
     const rank = scores.findIndex((score) => score.id === entry.id) + 1;
-    return NextResponse.json({ data: scores, rank: rank || null }, { status: 201 });
+    return NextResponse.json(
+      { data: scores, rank: rank || null, updated: true, bestMs: ms },
+      { status: 201 }
+    );
   } catch (error: any) {
     console.error('POST /api/pig-run/leaderboard error:', error);
     return NextResponse.json({ error: error.message }, { status: 500 });

@@ -377,12 +377,14 @@ function drawBackground() {
 function drawStreaks() {
   if (mode !== 'running') return;
   const p = world / TARGET_DISTANCE;
+  const rush = clamp((speedBoost() - 1) / 0.5, 0, 1);
   ctx.save();
-  ctx.globalAlpha = 0.22 + p * 0.18;
-  for (let i = 0; i < 10; i++) {
-    const x = wrapX(i * 61 + 17, 1.35 + (i % 3) * 0.2, W + 90);
-    const y = 38 + (i * 31 % 111);
-    rect(x, y, 9 + (i % 4) * 5 + p * 8, 2, '#FFF4D7');
+  ctx.globalAlpha = 0.2 + p * 0.16 + rush * 0.24;
+  const count = 10 + Math.round(rush * 10);
+  for (let i = 0; i < count; i++) {
+    const x = wrapX(i * 61 + 17, 1.35 + (i % 3) * 0.2 + rush * 1.1, W + 90);
+    const y = 34 + (i * 31 % 116);
+    rect(x, y, 9 + (i % 4) * 5 + p * 8 + rush * 16, 2, '#FFF4D7');
   }
   ctx.restore();
 }
@@ -507,14 +509,17 @@ function drawHeart(x, y, filled) {
   if (filled) rect(x + 4, y + 2, 2, 2, '#FFD5CE');
 }
 function speedBoost() {
-  return 1 + clamp((pig.x - 42) / 200, 0, 1) * 0.12;
+  return 1 + clamp((pig.x - 42) / 200, 0, 1) * 0.5;
 }
 function drawHUD() {
   for (let i = 0; i < 3; i++) drawHeart(10 + i * 18, 9, i < 3 - bumps);
   text(time.toFixed(2) + 's', W / 2, 8, 11, '#FFF5DA', 'center');
   if (penaltyNotice > 0) text('+0.5s', W / 2, 23, 7, '#FFD07A', 'center');
   const boostPercent = Math.round((speedBoost() - 1) * 100);
-  if (mode === 'running' && boostPercent > 0) text('加速 +' + boostPercent + '%', 12, H - 23, 7, '#FFF0A8', 'left');
+  if (mode === 'running' && boostPercent > 0) {
+    text('冲刺 +' + boostPercent + '%', 12, H - 23, 8, '#FFF0A8', 'left');
+    rect(12, H - 12, Math.round(46 * boostPercent / 50), 2, '#FFF0A8');
+  }
   text(`${String(sceneIndex + 1).padStart(2, '0')} / ${scenes[sceneIndex].name}`, W - 104, 11, 8, '#FFF1D2', 'right');
   const bx = 12;
   const bw = W - 24;
@@ -669,13 +674,21 @@ async function prepareLeaderboard(token) {
     const scores = await fetchBoard();
     if (token !== resultToken || mode !== 'finished') return;
     renderBoard(scores);
+    const nickname = savedNickname();
+    const mine = nickname
+      ? scores.find(s => s.nickname.trim().toLowerCase() === nickname.trim().toLowerCase())
+      : null;
     const qualifies = scores.length < 5 || currentScoreMs < scores[scores.length - 1].ms;
-    if (qualifies) {
-      const nickname = savedNickname();
-      document.getElementById('rankQuestion').textContent = nickname
-        ? `这次能上榜，要用「${nickname}」留下成绩吗？`
-        : '这次能上榜，要留下成绩吗？';
+    const improves = !mine || currentScoreMs < mine.ms;
+    if (qualifies && improves) {
+      document.getElementById('rankQuestion').textContent = mine
+        ? `比你的 ${(mine.ms / 1000).toFixed(2)}s 更快，要刷新「${nickname}」的成绩吗？`
+        : nickname
+          ? `这次能上榜，要用「${nickname}」留下成绩吗？`
+          : '这次能上榜，要留下成绩吗？';
       ask.hidden = false;
+    } else if (mine && !improves) {
+      status.textContent = `你最快的一条是 ${(mine.ms / 1000).toFixed(2)}s，这次没有超过它`;
     } else {
       status.textContent = '离前五还差一点，再追一次试试';
     }
@@ -710,7 +723,11 @@ async function submitScore(nickname) {
     renderBoard(json.data || []);
     document.getElementById('rankAsk').hidden = true;
     document.getElementById('nickForm').hidden = true;
-    status.textContent = json.rank ? `上榜啦，你是第 ${json.rank} 名` : '成绩收到啦，但这次刚好没进前五';
+    if (json.updated === false) {
+      status.textContent = `你已经有更快的 ${(json.bestMs / 1000).toFixed(2)}s，这次没有覆盖`;
+    } else {
+      status.textContent = json.rank ? `上榜啦，你是第 ${json.rank} 名` : '成绩收到啦，但这次刚好没进前五';
+    }
   } catch (error) {
     if (token !== resultToken || mode !== 'finished') return;
     status.textContent = error.message;
