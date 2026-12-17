@@ -7,7 +7,7 @@
 
   var LEVELS = [
     { key: 'main', k: 'A', name: '主旋律' },
-    { key: 'travel', k: 'B', name: '旅行' },
+    { key: 'travel', k: 'B', name: '安全出口' },
     { key: 'friends', k: 'C', name: '力量源泉' },
     { key: 'wall', k: 'D', name: '留言墙' }
   ];
