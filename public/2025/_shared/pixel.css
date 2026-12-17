@@ -794,8 +794,6 @@ body[data-page="travel"] .sun-send{margin-left:0}
 .note-actions button:hover{background:var(--px-yellow)}
 .note-actions button.danger{background:#F6B8B0}
 .note-actions button:disabled{opacity:.5;cursor:wait}
-.edit-label{display:block;font-family:var(--px-font);font-size:10px;color:var(--px-ink-soft)}
-.edit-input{display:block;width:100%;margin-top:7px;padding:8px;border:2px solid var(--px-ink);background:#FFFCED;color:var(--px-ink);font-family:var(--px-font);font-size:12px;line-height:1.7;resize:vertical}
 .note-item.is-wish{background:var(--px-yellow-2);border-left:var(--px-bd) solid var(--px-coral)}
 .note-item.is-wish .text{color:#7A3A1E}
 body[data-theme="night"] .note-item.is-wish .text{color:#5A3218}

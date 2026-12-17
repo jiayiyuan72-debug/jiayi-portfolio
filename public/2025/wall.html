@@ -184,7 +184,6 @@
   function manageButtons(m) {
     if (!canManage(m)) return '';
     return '<div class="note-actions">' +
-      '<button type="button" data-action="edit" data-id="' + esc(m.id) + '">编辑</button>' +
       '<button type="button" class="danger" data-action="delete" data-id="' + esc(m.id) + '">删除</button>' +
       '</div>';
   }
@@ -244,62 +243,29 @@
       return body;
     });
   }
-  function startEdit(id, article) {
-    var m = findMessage(id);
-    if (!m) return;
-    article.innerHTML = '<label class="edit-label">编辑这条留言' +
-      '<textarea class="edit-input" maxlength="190" rows="4">' + esc(bodyOf(m)) + '</textarea></label>' +
-      '<div class="note-actions"><button type="button" data-action="save" data-id="' + esc(id) + '">保存</button>' +
-      '<button type="button" data-action="cancel" data-id="' + esc(id) + '">取消</button></div>';
-    article.querySelector('.edit-input').focus();
-  }
   listEl.addEventListener('click', function (event) {
     var btn = event.target.closest('button[data-action]');
     if (!btn) return;
     var id = btn.getAttribute('data-id');
     var action = btn.getAttribute('data-action');
     var m = findMessage(id);
-    var article = btn.closest('.note-item');
-    if (action === 'edit' && m) { startEdit(id, article); return; }
-    if (action === 'cancel') { render(); return; }
-    if (!m) return;
+    if (!m || action !== 'delete') return;
 
-    if (action === 'save') {
-      var text = article.querySelector('.edit-input').value.trim();
-      if (!text) { xk.toast('留言不能为空', true); return; }
-      var payload = isWish(m) ? WISH_PREFIX + text : text;
-      btn.disabled = true;
-      fetch('/api/messages/' + encodeURIComponent(id), {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(Object.assign(ownerBody(m), { message: payload }))
-      }).then(parseResponse).then(function (body) {
-        m.message = body.data.message;
-        render();
-        xk.toast('这条留言改好啦');
-      }).catch(function (err) {
-        btn.disabled = false;
-        xk.toast(err.message, true);
-      });
-    }
-
-    if (action === 'delete') {
-      if (!window.confirm('确定删除这条留言吗？删除后不能恢复。')) return;
-      btn.disabled = true;
-      fetch('/api/messages/' + encodeURIComponent(id), {
-        method: 'DELETE',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(ownerBody(m))
-      }).then(parseResponse).then(function () {
-        all = all.filter(function (item) { return String(item.id) !== String(id); });
-        xk.removeMessageOwner(id);
-        render();
-        xk.toast('这条留言已经删除');
-      }).catch(function (err) {
-        btn.disabled = false;
-        xk.toast(err.message, true);
-      });
-    }
+    if (!window.confirm('确定删除这条留言吗？删除后不能恢复。')) return;
+    btn.disabled = true;
+    fetch('/api/messages/' + encodeURIComponent(id), {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(ownerBody(m))
+    }).then(parseResponse).then(function () {
+      all = all.filter(function (item) { return String(item.id) !== String(id); });
+      xk.removeMessageOwner(id);
+      render();
+      xk.toast('这条留言已经删除');
+    }).catch(function (err) {
+      btn.disabled = false;
+      xk.toast(err.message, true);
+    });
   });
 
   document.querySelectorAll('[data-type]').forEach(function (btn) {

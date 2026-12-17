@@ -58,7 +58,6 @@ export async function POST(request: NextRequest) {
     const ownerToken = typeof body.owner_token === 'string' && /^[a-f0-9-]{16,64}$/i.test(body.owner_token)
       ? body.owner_token
       : '';
-    const requestIp = (request.headers.get('x-forwarded-for') || '').split(',')[0].trim();
 
     const { data, error } = await supabaseAdmin
       .from('visitor_messages')
@@ -66,8 +65,8 @@ export async function POST(request: NextRequest) {
         nickname: body.nickname.trim(),
         message: body.message.trim(),
         visitor_ip: ownerToken
-          ? `owner:${ownerToken}${requestIp ? `|${requestIp}` : ''}`
-          : requestIp,
+          ? `owner:${ownerToken}`
+          : (request.headers.get('x-forwarded-for') || ''),
         is_read: false,
       })
       .select('id, nickname, message, created_at')
