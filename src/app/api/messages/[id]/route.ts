@@ -13,13 +13,16 @@ async function isOwner(request: NextRequest, id: string, body: any) {
 
   const ownerToken = String(body.ownerToken || '');
   const storedValue = String(data.visitor_ip || '');
-  if (ownerToken && storedValue === `owner:${ownerToken}`) return true;
+  const [tokenPart, ipPart = ''] = storedValue.split('|');
 
-  // 旧留言没有所有者令牌，仅允许同昵称且提交网络一致的用户管理
+  // 原设备：令牌直接匹配
+  if (ownerToken && tokenPart === `owner:${ownerToken}`) return true;
+
+  // 换了浏览器或清了缓存时令牌会丢，昵称一致且出口 IP 一致也认作本人
+  const storedIp = (ipPart || (tokenPart.startsWith('owner:') ? '' : tokenPart)).split(',')[0].trim();
   const requestIp = String(request.headers.get('x-forwarded-for') || '').split(',')[0].trim();
-  const storedIp = storedValue.split(',')[0].trim();
-  return !storedValue.startsWith('owner:') && !!requestIp && requestIp === storedIp &&
-    data.nickname === String(body.nickname || '').trim();
+  const nickname = String(body.nickname || '').trim();
+  return !!requestIp && !!storedIp && !!nickname && requestIp === storedIp && data.nickname === nickname;
 }
 
 function errorResponse(error: any) {
