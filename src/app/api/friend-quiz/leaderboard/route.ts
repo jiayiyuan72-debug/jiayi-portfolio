@@ -5,7 +5,7 @@ export const dynamic = 'force-dynamic';
 
 const BUCKET = 'portfolio-media';
 const PATH = 'scores/friend-quiz.json';
-const MAX_SCORES = 5;
+const MAX_SCORES = 200;
 
 type QuizScore = {
   id: string;

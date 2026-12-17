@@ -10,7 +10,10 @@
 .answer-details{margin-top:20px;border:3px solid var(--line);background:#FFFCED;text-align:left}.answer-details summary{padding:10px 12px;background:#F0D5B4;text-align:center;font-size:10px;cursor:pointer}.review-item{display:grid;grid-template-columns:26px 1fr;gap:8px;padding:10px 12px;border-top:2px dashed #D8BC96}.review-item .mark{font-size:10px;color:var(--soft)}.review-item strong{display:block;font-size:10px;line-height:1.6}.review-item p{margin:4px 0 0;font-size:9px;line-height:1.65;color:var(--soft)}.review-item .your-answer{color:#A45E57}.review-item.is-wrong{background:#FFF0E4}
 .mini-board{margin:22px auto 0;max-width:360px;border:3px solid var(--line);background:#FFFCED;text-align:left}
 .mini-board__title{margin:0;padding:7px 10px;background:#F0D5B4;border-bottom:2px solid var(--line);font-size:9px;letter-spacing:.1em;text-align:center}
-.mini-board__list{margin:0;padding:6px 10px;list-style:none}
+.mini-board__list{margin:0;padding:6px 10px;list-style:none;height:132px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.mini-board__list::-webkit-scrollbar{width:8px}
+.mini-board__list::-webkit-scrollbar-track{background:#F3E1C6}
+.mini-board__list::-webkit-scrollbar-thumb{background:#C9A47C;border:2px solid #F3E1C6}
 .mini-board__list li{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;padding:4px 0;font-size:9px;line-height:1.6;color:var(--ink)}
 .mini-board__list li+li{border-top:1px dashed #E0C7A6}
 .mini-board__list li.is-mine{color:#B0566C}

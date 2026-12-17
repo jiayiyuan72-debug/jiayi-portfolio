@@ -133,7 +133,7 @@ function renderQuizBoard(listId, rows, mineId) {
     list.appendChild(li);
     return;
   }
-  rows.slice(0, 5).forEach((row, index) => {
+  rows.forEach((row, index) => {
     const li = document.createElement('li');
     if (mineId && row.id === mineId) li.className = 'is-mine';
     const rank = document.createElement('span');
