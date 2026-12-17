@@ -35,6 +35,7 @@ const obstacleNames = {
 let mode = 'title';
 let time = 0;
 let world = 0;
+let viewWorld = 0;
 let runClock = 0;
 let sceneElapsed = 0;
 let bumps = 0;
@@ -180,7 +181,7 @@ function sky(top, bottom) {
   ctx.fillRect(0, 0, W, GROUND);
 }
 function wrapX(base, speed, span = W + 100) {
-  return ((base - world * speed) % span + span) % span - 50;
+  return ((base - viewWorld * speed) % span + span) % span - 50;
 }
 function hash(n) {
   const x = Math.sin(n * 91.731) * 43758.5453;
@@ -377,12 +378,12 @@ function drawBackground() {
 function drawStreaks() {
   if (mode !== 'running') return;
   const p = world / TARGET_DISTANCE;
-  const rush = clamp((speedBoost() - 1) / 0.5, 0, 1);
+  const rush = posRush();
   ctx.save();
   ctx.globalAlpha = 0.2 + p * 0.16 + rush * 0.24;
   const count = 10 + Math.round(rush * 10);
   for (let i = 0; i < count; i++) {
-    const x = wrapX(i * 61 + 17, 1.35 + (i % 3) * 0.2 + rush * 1.1, W + 90);
+    const x = wrapX(i * 61 + 17, 1.35 + (i % 3) * 0.2 + rush * 0.9, W + 90);
     const y = 34 + (i * 31 % 116);
     rect(x, y, 9 + (i % 4) * 5 + p * 8 + rush * 16, 2, '#FFF4D7');
   }
@@ -508,8 +509,14 @@ function drawHeart(x, y, filled) {
   }));
   if (filled) rect(x + 4, y + 2, 2, 2, '#FFD5CE');
 }
+function posRush() {
+  return clamp((pig.x - 42) / 200, 0, 1);
+}
 function speedBoost() {
-  return 1 + clamp((pig.x - 42) / 200, 0, 1) * 0.5;
+  return 1 + posRush() * 0.12;
+}
+function viewRush() {
+  return 1 + posRush() * 0.7;
 }
 function drawHUD() {
   for (let i = 0; i < 3; i++) drawHeart(10 + i * 18, 9, i < 3 - bumps);
@@ -518,7 +525,7 @@ function drawHUD() {
   const boostPercent = Math.round((speedBoost() - 1) * 100);
   if (mode === 'running' && boostPercent > 0) {
     text('冲刺 +' + boostPercent + '%', 12, H - 23, 8, '#FFF0A8', 'left');
-    rect(12, H - 12, Math.round(46 * boostPercent / 50), 2, '#FFF0A8');
+    rect(12, H - 12, Math.round(46 * boostPercent / 12), 2, '#FFF0A8');
   }
   text(`${String(sceneIndex + 1).padStart(2, '0')} / ${scenes[sceneIndex].name}`, W - 104, 11, 8, '#FFF1D2', 'right');
   const bx = 12;
@@ -780,6 +787,7 @@ function startGame() {
   mode = 'running';
   time = 0;
   world = 0;
+  viewWorld = 0;
   runClock = 0;
   sceneElapsed = 0;
   bumps = 0;
@@ -839,6 +847,7 @@ function update(dt) {
   }
   if (mode !== 'running') {
     world += dt * 8;
+    viewWorld += dt * 8;
     return;
   }
   time += dt;
@@ -859,6 +868,7 @@ function update(dt) {
   slow = Math.max(0, slow - dt);
   const speed = lerp(74, 122, progress) * speedBoost() * (slow > 0 ? 0.52 : 1);
   world += speed * dt;
+  viewWorld += speed * viewRush() * dt;
   if (keys.left) pig.x -= MOVE_SPEED * dt;
   if (keys.right) pig.x += MOVE_SPEED * dt;
   pig.x = clamp(pig.x, 22, 242);
